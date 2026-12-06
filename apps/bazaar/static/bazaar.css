@@ -51,3 +51,16 @@ a.nav-cta { color: var(--accent-ink, #fff); }
   .mosaic { grid-template-columns: 1fr; }
   .tile.tall { grid-row: auto; min-height: 180px; }
 }
+.market-cover { padding-bottom: 1rem; }
+.market-cover .hero-grid.split { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+.market-cover h1 { max-width: 16ch; }
+.market-cover .mosaic { transform: none !important; }
+@media (min-width: 900px) {
+  .market-cover .mosaic {
+    min-height: 0;
+    grid-template-columns: 1.55fr 1fr .9fr;
+    grid-template-rows: 1fr;
+  }
+  .market-cover .tile { min-height: 12.5rem; }
+  .market-cover .tile.tall { grid-row: auto; }
+}

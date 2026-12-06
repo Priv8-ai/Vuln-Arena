@@ -4,7 +4,7 @@ require __DIR__.'/layout.php';
 db();
 ledger_open('Ledgerly — Billing for practices that close on time', 'home');
 ?>
-<section class="hero" id="content">
+<section class="hero close-desk" id="content">
   <div class="hero-grid split">
     <div>
       <p class="eyebrow">Practice finance</p>

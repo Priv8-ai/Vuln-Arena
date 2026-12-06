@@ -21,3 +21,22 @@
 .form-stack input,.form-stack textarea,.form-stack select{display:block}
 .form-stack .btn{margin-top:.9rem}
 h1,h2,[id]{scroll-margin-top:5.5rem}
+.practices-intro .hero-grid.split { grid-template-columns: minmax(0, 1fr); }
+.practices-intro h1 { font-weight: 500; max-width: 17ch; }
+.practices-intro .practice-index a { align-items: flex-start; }
+@media (min-width: 900px) {
+  .practices-intro .practice-index {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border);
+  }
+  .practices-intro .practice-index a {
+    flex-direction: column;
+    gap: .35rem;
+    border-bottom: 0;
+  }
+  .practices-intro .practice-index a + a {
+    padding-inline-start: 1.35rem;
+    border-inline-start: 1px solid var(--border);
+  }
+}

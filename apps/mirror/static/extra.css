@@ -34,3 +34,23 @@
 .form-stack input,.form-stack textarea,.form-stack select{display:block}
 .form-stack .btn{margin-top:.9rem}
 h1,h2,[id]{scroll-margin-top:5.5rem}
+.route-overview .hero-grid.split { grid-template-columns: minmax(0, 1fr); gap: 1.55rem; }
+.route-overview h1 { max-width: 16ch; }
+.route-overview .hero-visual {
+  min-height: 0;
+  transform: none !important;
+  border-radius: 0;
+  border-inline-start: 4px solid var(--accent);
+}
+@media (min-width: 900px) {
+  .route-overview .hero-grid > :first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: center;
+  }
+  .route-overview .eyebrow { grid-column: 1 / -1; }
+  .route-overview .hero-actions { grid-column: 2; grid-row: 3; }
+  .route-overview h1 { grid-row: 2 / span 2; margin-bottom: 0; }
+  .route-overview .lede { margin-bottom: .85rem; }
+}

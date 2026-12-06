@@ -38,3 +38,16 @@ a.nav-cta { color: var(--accent-ink, #14110A); }
 .prose { max-width: 40rem; }
 .prose p { font-size: 1.05rem; }
 ::selection { background: #C9A96A; color: #14110A; }
+.locker-entry .hero-grid.split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 53rem; }
+.locker-entry .hero-grid > :first-child { text-align: center; }
+.locker-entry .gold-rule, .locker-entry .lede { margin-inline: auto; }
+.locker-entry .hero-actions { justify-content: center; }
+.locker-entry .hero-visual {
+  width: min(100%, 42rem);
+  justify-self: center;
+  min-height: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--accent);
+  transform: none !important;
+}

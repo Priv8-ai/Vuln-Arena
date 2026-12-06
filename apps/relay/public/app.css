@@ -74,3 +74,18 @@ pre.sample {
 .foot-note { max-width: var(--max); margin: 1.4rem auto 0; padding: 0 clamp(1rem, 3vw, 2rem); }
 .api-index { font-size: .92rem; }
 .feature h3 { font-family: var(--font-display); }
+.route-console .hero-grid { align-items: stretch; }
+.route-console .terminal { transform: none !important; }
+.route-console .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 900px) {
+  .route-console .hero-grid.split { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 0; }
+  .route-console .hero-grid > :first-child {
+    align-content: center;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border: 1px solid var(--border);
+    border-inline-end: 0;
+    background: var(--surface);
+  }
+  .route-console .terminal { border-radius: 0; padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .route-console h1 { font-size: clamp(2.6rem, 4.5vw, 3.8rem); }
+}

@@ -158,7 +158,7 @@ func render(w http.ResponseWriter, title, desc, active, main string) {
 
 func home(w http.ResponseWriter, r *http.Request) {
 	render(w, "Backlog", "File conversion warehouse. Jobs wait on the floor until a worker takes them.", "/", `
-<section class="hero">
+<section class="hero warehouse-entry">
   <div class="hero-grid">
     <div>
       <p class="bay">Bay 4 · Aisle C</p>
@@ -528,4 +528,21 @@ const extraCSS = `.skip{position:absolute;left:-999px}
 .form-stack input,.form-stack textarea,.form-stack select{display:block}
 .form-stack .btn{margin-top:.9rem}
 h1,h2,[id]{scroll-margin-top:5.5rem}
+.warehouse-entry { padding-bottom: 1.4rem; }
+.warehouse-entry .hero-grid > div {
+  border-inline-start: 6px solid var(--accent);
+  padding-inline-start: clamp(.9rem, 2.7vw, 2rem);
+}
+.warehouse-entry h1 { max-width: 18ch; }
+.warehouse-entry + .section .floor { border-radius: 0; }
+@media (min-width: 900px) {
+  .warehouse-entry .hero-grid > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+  }
+  .warehouse-entry .bay { grid-column: 1 / -1; }
+  .warehouse-entry .lede { grid-column: 1; margin-bottom: 0; }
+  .warehouse-entry .hero-actions { grid-column: 2; grid-row: 2 / span 2; align-self: end; }
+}
 `

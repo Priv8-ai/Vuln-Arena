@@ -63,3 +63,13 @@ pre.sample {
 .foot-note { max-width: var(--max); margin: 1.4rem auto 0; padding: 0 clamp(1rem, 3vw, 2rem); }
 .feature h3 { font-family: var(--font-display); }
 .form-stack input { max-width: 100%; }
+.pipeline-intro .hero-grid.split { grid-template-columns: minmax(0, 1fr); }
+.pipeline-intro h1 { max-width: 17ch; }
+.pipeline-intro .rail { gap: 0; border-block: 1px solid var(--border); }
+.pipeline-intro .stage { border-radius: 0; border: 0; border-inline-start: 3px solid var(--accent); }
+.pipeline-intro .stage + .stage { border-top: 1px solid var(--border); }
+@media (min-width: 860px) {
+  .pipeline-intro .stage { border-inline-start: 1px solid var(--border); border-top: 3px solid var(--accent); }
+  .pipeline-intro .stage + .stage { border-top: 3px solid var(--accent); }
+  .pipeline-intro .stage:last-child { border-inline-end: 1px solid var(--border); }
+}

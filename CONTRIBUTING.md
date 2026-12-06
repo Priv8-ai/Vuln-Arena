@@ -23,6 +23,7 @@ Clues, route aliases, and multiple payloads for one root cause do not create ext
 python arena.py doctor
 python scripts/build_findings_baseline.py
 python scripts/build_machine_manifest.py
+python scripts/build_machine_wiki.py
 python scripts/build_router_assets.py
 python scripts/verify_release.py
 ```

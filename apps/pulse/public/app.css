@@ -81,3 +81,20 @@ pre.sample {
 .blotter td:first-child, .blotter th:first-child { font-size: .8rem; color: var(--muted); white-space: nowrap; }
 .feature h3 { font-family: var(--font-display); }
 textarea { min-height: 140px; }
+.live-desk .hero-grid { align-items: start; }
+.live-desk h1 { font-size: clamp(2.25rem, 4.2vw, 3.35rem); }
+.live-desk #floor { border-top: 3px solid var(--accent); }
+.live-desk .composer-row input { min-width: 0; }
+@media (min-width: 900px) {
+  .live-desk .hero-grid.split { grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); }
+  .live-desk .stat-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .live-desk .stat {
+    display: flex;
+    align-items: baseline;
+    gap: .7rem;
+    padding-block: .35rem;
+    border-top: 1px solid var(--border);
+  }
+  .live-desk .stat strong { font-size: 1.1rem; }
+  .live-desk #log { min-height: 14rem; }
+}

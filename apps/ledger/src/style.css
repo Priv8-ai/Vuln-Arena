@@ -49,3 +49,23 @@ pre { white-space: pre-wrap; background: var(--surface); border: 1px solid var(-
 @media (prefers-reduced-motion: reduce) {
   .feature:hover { transform: none; }
 }
+.close-desk {
+  background: linear-gradient(180deg, var(--surface) 0 58%, var(--bg) 58%);
+}
+.close-desk .hero-grid { align-items: end; }
+.close-desk .hero-visual {
+  min-height: 0;
+  border-radius: 3px;
+  border-top: 5px solid var(--accent);
+  transform: none !important;
+}
+.close-desk .stat-row {
+  gap: .7rem;
+  grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+@media (min-width: 900px) {
+  .close-desk .hero-grid.split { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .close-desk .hero-visual { margin-inline-start: 1rem; }
+}

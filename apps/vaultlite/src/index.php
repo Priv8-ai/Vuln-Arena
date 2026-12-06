@@ -2,7 +2,7 @@
 require __DIR__.'/layout.php';
 vault_open('Lockbox — Private object custody', 'home');
 ?>
-<section class="hero" id="content">
+<section class="hero locker-entry" id="content">
   <div class="hero-grid split">
     <div>
       <hr class="gold-rule">

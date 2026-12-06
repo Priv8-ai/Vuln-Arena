@@ -23,7 +23,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-          cache: pip
       - name: Install verifier dependency
         run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
       - name: Run release gates
@@ -46,7 +45,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-          cache: pip
       - name: Install verifier dependency
         run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
       - name: Create ephemeral proof seed

@@ -162,7 +162,7 @@ func render(w http.ResponseWriter, title, desc, active, main string) {
 
 func home(w http.ResponseWriter, r *http.Request) {
 	render(w, "Northstar Edge", "Edge proxy for partner routes, legacy hops, and header overrides.", "/", `
-<section class="hero">
+<section class="hero route-overview">
   <div class="hero-grid split">
     <div>
       <p class="eyebrow">Edge proxy</p>

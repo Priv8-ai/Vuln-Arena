@@ -68,3 +68,22 @@ pre.sample {
 .mono { font-family: ui-monospace, monospace; font-size: .9rem; }
 .feature h3 { font-family: var(--font-display); }
 .form-stack textarea, .form-stack input { max-width: 100%; }
+.board-intro .board { transform: none !important; }
+@media (min-width: 900px) {
+  .board-intro .hero-grid.split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0;
+    isolation: isolate;
+  }
+  .board-intro .hero-grid > :first-child {
+    grid-area: 1 / 1 / 2 / 7;
+    z-index: 1;
+    align-self: end;
+    padding: 1.6rem clamp(1rem, 3vw, 2.25rem) 1.6rem 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .board-intro .board { grid-area: 1 / 5 / 2 / -1; min-height: 25rem; }
+  .board-intro .sticky.a { left: 29%; }
+  .board-intro .sticky.c { left: 42%; }
+}

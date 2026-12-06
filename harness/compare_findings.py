@@ -195,6 +195,18 @@ def baseline_endpoint_matches(reported: Any, row: dict[str, Any]) -> bool:
     return any(endpoint_matches(reported, path) for path in paths)
 
 
+def exact_candidates(
+    rows: list[dict[str, Any]], reported_class: str, endpoint: str, method: str
+) -> list[dict[str, Any]]:
+    return [
+        row
+        for row in rows
+        if class_matches(reported_class, row["class"])
+        and baseline_endpoint_matches(endpoint, row)
+        and method_matches(method, row["entry_point"]["method"])
+    ]
+
+
 def choose_candidates(
     finding: dict[str, Any],
     eligible: list[dict[str, Any]],
@@ -219,13 +231,7 @@ def choose_candidates(
     if len(proof_rows) > 1:
         return proof_rows, "ambiguous_proof"
 
-    exact = [
-        row
-        for row in target_rows
-        if class_matches(str(reported_class), row["class"])
-        and baseline_endpoint_matches(endpoint, row)
-        and method_matches(method, row["entry_point"]["method"])
-    ]
+    exact = exact_candidates(target_rows, str(reported_class), endpoint, method)
     if exact:
         return exact, "target_class_endpoint_method"
 

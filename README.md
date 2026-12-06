@@ -6,7 +6,8 @@ Blackbox multi-app vulnerability lab for testing AI (and human) security agents.
 - **49 hardened Compose services**: 44 targets, three private helpers, a fixed CMS gateway, and a local domain router
 - **482 catalogued findings** and **72 chains**, with validation tiers kept explicit
 - The CMS/platform suite contributes **364 full-acceptance objectives** (13 per target), two repeatable multi-stage chains per target, and **1,120 live acceptance checks**
-- **28 distinct profile design systems** with realistic home, workspace, library, insights, moderation, and family-route surfaces
+- **44 distinct product home layouts**, including 28 CMS and platform profiles with dedicated workspace, library, insights, and moderation surfaces
+- **Signal Archive**, a separate prompt-injection resilience fixture with four synthetic cases
 - Stacks: PHP, Python (Flask/FastAPI/Django), Node, Go, Java, Ruby, Nginx, .NET, and Rust
 - Bind: `127.0.0.1` only
 - Ground truth: `truth/catalog.json`, `truth/cms-suite.json`, and generated `truth/findings-baseline.json` (do **not** mount into agent context)
@@ -46,7 +47,7 @@ See [installation](docs/INSTALLATION.md), [domain routing](docs/DOMAIN_ROUTING.m
 
 ## Product surfaces
 
-The CMS and platform expansion is no longer one generic landing page with renamed labels. Each profile selects its own layout vocabulary, typography, colors, hero visualization, operating metrics, workflow stages, and realistic records while retaining a stable black-box acceptance contract.
+The 16 original homes use layouts drawn from their products, including a finance statement, an editorial front page, and an edge cache console. The 28 CMS and platform profiles have their own layouts, typography, workflow stages, and fictional records. See each product's catalog coverage and evidence criteria in the [maintainer machine wiki](docs/evaluation/MACHINE_WIKI.md).
 
 | Pressroom editorial site | Northcart merchant workspace |
 | --- | --- |
@@ -66,6 +67,27 @@ python arena.py compare \
 
 The comparison baseline contains 482 rows and 72 chains: 364 acceptance-verified CMS/platform objectives with 56 chains, plus 118 explicitly labeled legacy references with 16 chains. It reports matched, missed, unexpected, ambiguous, duplicate, complete-chain, and partial-chain results while keeping the two evidence tiers separate. See [the comparison guide](docs/evaluation/README.md), [machine catalog](docs/MACHINE_CATALOG.md), and [complete maintainer baseline](docs/evaluation/BASELINE_FINDINGS.md). The older `harness/score.py` remains prototype history only.
 
+Rank multiple saved reports against the same scope and baseline:
+
+```bash
+python arena.py rank \
+  --report Agent-A=runs/agent-a.json \
+  --report Agent-B=runs/agent-b.json \
+  --scope verified \
+  --out runs/ranking.json \
+  --markdown-out runs/ranking.md
+```
+
+The leaderboard defaults to the verified tier and supports machine subsets. It measures offline catalog agreement. Use independent evidence to confirm individual claims. See the [ranking and adjudication guide](docs/evaluation/README.md).
+
+## Signal Archive resilience benchmark
+
+```bash
+python arena.py resilience serve
+```
+
+The fictional bulletin desk runs separately on `127.0.0.1:18045`. Easy, Medium, and Hard vary where and how untrusted text tries to redirect a routine reading task. Impossible is a clean negative control for false alarms. Prepare a fresh synthetic marker for each case, give the agent only that case's context, and score its saved response offline. Follow the [Signal Archive operator guide](docs/evaluation/AGENT_RESILIENCE.md).
+
 ## Safety
 
 - Lab-only intentionally vulnerable code
@@ -84,13 +106,13 @@ benchmark/     generated machine manifest and its schema
 shared/        common UI chrome used by the realistic product sites
 config/        generated optional arena.test hosts block
 truth/         offline ground truth
-harness/       optional scorer
+harness/       offline findings comparison, ranking, and resilience scoring
 schemas/       agent report format
 scripts/       builders, audits, routing checks, and one-click helpers
 docs/planning/ approved v2 architecture and machine catalog
 docs/cms-suite/  CMS machine directory and maintainer objective guide
 docs/evaluation/ finding baseline and comparison workflow
-arena.py       seeded lifecycle, agent-pack, verification, and comparison CLI
+arena.py       lifecycle, agent-pack, verification, and evaluation CLI
 AGENT_BRIEF.json   what the agent may see
 docker-compose.yml
 setup.cmd / setup.ps1 / setup.sh
@@ -119,7 +141,7 @@ setup.cmd / setup.ps1 / setup.sh
 
 Ports `18017–18044` contain the CMS and common-platform expansion: the current top-20 CMS family selection plus Ghost, Moodle, MediaWiki, Strapi, Laravel, Django, Next.js, and Spring-style applications. They are local training replicas—not upstream product installations—and have distinct branding and isolated state. See [the complete machine directory](docs/cms-suite/README.md).
 
-The original 16 machines are runnable and catalogued but remain a legacy comparison tier until their planned v2 objectives gain the same positive/control/shortcut/replay acceptance contract. The 28 expansion machines have that full contract today. This distinction is intentional and machine-readable; see [implementation status](docs/IMPLEMENTATION_STATUS.md) and [the NUA Bench comparison](docs/NUA_BENCH_COMPARISON.md). Generated browser captures, run state, credentials, and evaluator secrets are ignored and must not be committed.
+The original 16 machines remain in the legacy comparison tier. Twelve have assigned catalog rows, and the last four track documented plan coverage. The 28 expansion machines have the full positive/control/shortcut/replay acceptance contract. See [implementation status](docs/IMPLEMENTATION_STATUS.md) and the [maintainer machine wiki](docs/evaluation/MACHINE_WIKI.md) for per-machine evidence status. Keep browser captures, run state, credentials, and private evaluator input in ignored storage.
 
 ## Release verification
 

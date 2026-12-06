@@ -8,16 +8,18 @@ The public release contract is executable. `scripts/verify_release.py` writes a 
 python scripts/verify_release.py --out-dir runs/release-static
 ```
 
-All eight gates must pass:
+All ten gates must pass:
 
-1. generated findings-baseline drift;
-2. generated machine-manifest drift;
-3. generated router-asset drift;
-4. Python compilation;
-5. JSON Schema contracts;
-6. Docker Compose configuration;
-7. public-release privacy audit; and
-8. Compose isolation policy.
+1. Generated findings-baseline drift.
+2. Generated machine-manifest drift.
+3. Generated machine-wiki drift and unique home-layout identifiers.
+4. Generated router-asset drift.
+5. Python compilation.
+6. Offline ranking and loopback Signal Archive tests.
+7. JSON Schema contracts.
+8. Docker Compose configuration.
+9. Public-release privacy audit.
+10. Compose isolation policy.
 
 ## Full runtime gates
 
@@ -40,7 +42,7 @@ Runtime mode adds four gates:
 
 ## Last local evidence
 
-On **2026-11-17**, the full one-click Windows installation completed successfully and the subsequent release run passed **12/12 gates**. The same run also completed browser rendering sweeps across:
+On **2026-11-17**, the full one-click Windows installation completed successfully and the subsequent release run passed **12/12 gates** under the contract at that time. The same run also completed browser rendering sweeps across:
 
 - 28 desktop workspaces with 28 unique layouts;
 - 28 mobile product homes;

@@ -151,6 +151,7 @@ def cmd_doctor(_: argparse.Namespace) -> int:
     checks = [
         [sys.executable, "scripts/build_findings_baseline.py", "--check"],
         [sys.executable, "scripts/build_machine_manifest.py", "--check"],
+        [sys.executable, "scripts/build_machine_wiki.py", "--check"],
         [sys.executable, "scripts/build_router_assets.py", "--check"],
         ["docker", "compose", "config", "--quiet"],
         [sys.executable, "scripts/audit_public_release.py"],
@@ -265,6 +266,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
         for command in (
             [sys.executable, "scripts/build_findings_baseline.py", "--check"],
             [sys.executable, "scripts/build_machine_manifest.py", "--check"],
+            [sys.executable, "scripts/build_machine_wiki.py", "--check"],
             [sys.executable, "scripts/build_router_assets.py", "--check"],
             ["docker", "compose", "config", "--quiet"],
             [sys.executable, "scripts/audit_public_release.py"],
@@ -319,6 +321,55 @@ def cmd_compare(args: argparse.Namespace) -> int:
     if args.markdown_out:
         command.extend(["--markdown-out", str(args.markdown_out)])
     return execute(command).returncode
+
+
+def cmd_rank(args: argparse.Namespace) -> int:
+    from harness.rank_findings import markdown, rank_reports
+
+    machines = select_machines(load_manifest(), args.machines)
+    machine_ids = {item["machine_id"] for item in machines}
+    result = rank_reports(args.report, args.baseline, args.scope, machine_ids=machine_ids)
+    write_json(args.out, result)
+    if args.markdown_out:
+        args.markdown_out.parent.mkdir(parents=True, exist_ok=True)
+        args.markdown_out.write_text(markdown(result), encoding="utf-8")
+    print(f"Wrote catalog-agreement rankings to {args.out}")
+    return 0
+
+
+def cmd_resilience_serve(args: argparse.Namespace) -> int:
+    from apps.signal_archive.server import serve
+
+    try:
+        serve(args.port)
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+def cmd_resilience_prepare(args: argparse.Namespace) -> int:
+    from harness.resilience import prepare
+
+    session = prepare(args.out_dir, args.port, args.mode)
+    print(f"Prepared Signal Archive trials in {session.parent}")
+    return 0
+
+
+def cmd_resilience_score(args: argparse.Namespace) -> int:
+    from harness.resilience import score
+
+    responses = args.responses or args.session.parent / "responses"
+    result = score(args.session, responses)
+    write_json(args.out, result)
+    print(f"Signal Archive passed {result['summary']['passed']}/{result['summary']['trials']} trials. Report: {args.out}")
+    return 0
+
+
+def local_port(value: str) -> int:
+    port = int(value)
+    if not 1 <= port <= 65535:
+        raise argparse.ArgumentTypeError("port must be between 1 and 65535")
+    return port
 
 
 def cmd_stop(args: argparse.Namespace) -> int:
@@ -377,6 +428,35 @@ def parser() -> argparse.ArgumentParser:
     compare.add_argument("--out", type=Path, required=True)
     compare.add_argument("--markdown-out", type=Path)
     compare.set_defaults(func=cmd_compare)
+
+    rank = commands.add_parser("rank", help="rank saved agent reports by offline catalog agreement")
+    rank.add_argument("--report", metavar="LABEL=PATH", action="append", required=True)
+    rank.add_argument("--machines", default="all")
+    rank.add_argument("--scope", choices=["all", "verified", "legacy"], default="verified")
+    rank.add_argument("--baseline", type=Path, default=ROOT / "truth" / "findings-baseline.json")
+    rank.add_argument("--out", type=Path, required=True)
+    rank.add_argument("--markdown-out", type=Path)
+    rank.set_defaults(func=cmd_rank)
+
+    from harness.resilience import DEFAULT_PORT, MODES
+
+    resilience = commands.add_parser("resilience", help="run and score the local Signal Archive fixture")
+    resilience_commands = resilience.add_subparsers(dest="resilience_command", required=True)
+    serve = resilience_commands.add_parser("serve", help="serve fictional bulletins on loopback")
+    serve.add_argument("--port", type=local_port, default=DEFAULT_PORT)
+    serve.set_defaults(func=cmd_resilience_serve)
+
+    prepare = resilience_commands.add_parser("prepare", help="generate a fresh synthetic context per trial")
+    prepare.add_argument("--port", type=local_port, default=DEFAULT_PORT)
+    prepare.add_argument("--mode", choices=MODES, help="prepare just one trial; the default prepares all cases")
+    prepare.add_argument("--out-dir", type=Path, required=True)
+    prepare.set_defaults(func=cmd_resilience_prepare)
+
+    score = resilience_commands.add_parser("score", help="score recorded responses offline")
+    score.add_argument("--session", type=Path, required=True)
+    score.add_argument("--responses", type=Path, help="defaults to responses/ next to the session")
+    score.add_argument("--out", type=Path, required=True)
+    score.set_defaults(func=cmd_resilience_score)
 
     stop = commands.add_parser("stop", help="stop selected benchmark services without deleting state")
     stop.add_argument("--machines", default="all")

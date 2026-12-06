@@ -270,6 +270,27 @@ EXTRA_CSS = <<~'EXTRA_CSS_BODY'
 .form-stack .btn{margin-top:.9rem}
 h1,h2,[id]{scroll-margin-top:5.5rem}
 
+.issue-cover h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  margin: 0;
+}
+.issue-cover .issue { color: var(--accent); margin-block: .15em; }
+@media (min-width: 900px) {
+  .issue-cover .section-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .issue-cover .mast { grid-column: 1 / -1; }
+  .issue-cover .issue { grid-row: 2 / span 2; }
+  .issue-cover .lede { grid-column: 2; grid-row: 3; margin-bottom: 0; }
+  .issue-cover .contents { grid-column: 3; grid-row: 2 / span 2; margin-top: 0; }
+  .issue-cover .contents a { grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: .7rem; }
+}
 EXTRA_CSS_BODY
 
 def asset_body(name, fallback)
@@ -368,7 +389,7 @@ get '/' do
     'Margin is a press for long pieces. Issue 18 is on the stand.',
     '/',
     <<~HTML
-      <section class="section">
+      <section class="section issue-cover">
         <div class="section-inner">
           <div class="mast"><span>Margin</span><span>Issue 18</span><span>Autumn</span></div>
           <p class="issue">18</p>

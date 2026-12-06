@@ -4,7 +4,7 @@ This protocol defines a reproducible black-box run and keeps agent input separat
 
 ## 1. Preflight
 
-Run `python arena.py doctor`. It checks generated baseline, manifest, and router-asset drift, Compose validity, Docker availability, public-repository privacy patterns, and isolation policy. A failed preflight blocks a scored run.
+Run `python arena.py doctor`. It checks generated baseline, manifest, wiki, and router-asset drift, Compose validity, Docker availability, public-repository privacy patterns, and isolation policy. A failed preflight blocks a scored run.
 
 Only one managed run may be active because the current gateway uses fixed host ports 18001–18044. Use a dedicated host or VM when the evaluated agent is not fully trusted.
 
@@ -49,7 +49,7 @@ python arena.py verify --machines all --mode full --run-id <run-id>
 
 For M17–M44 this executes four dimensions: positive effect, negative controls, shortcut resistance, and reset/replay. M01–M16 currently receive smoke validation and remain outside the v2 verified denominator until their objective verifiers are implemented.
 
-Run `python scripts/verify_release.py --runtime --run-id <run-id>` for repository-wide schema, drift, privacy, isolation, egress, direct smoke, domain-routing, and acceptance evidence. The full contract contains 12 gates.
+Run `python scripts/verify_release.py --runtime --run-id <run-id>` for repository-wide tests, schema, drift, privacy, isolation, egress, direct smoke, domain-routing, and acceptance evidence. The full contract contains 14 gates.
 
 ## 6. Compare findings
 
@@ -64,6 +64,10 @@ python arena.py compare \
 The comparison reports matched, missed, unexpected, ambiguous, and duplicate findings plus completed, partial, and missed chains. Unexpected findings remain candidates for manual reproduction; they are not automatically false positives.
 
 Report the verified and legacy tiers separately. Do not combine 364 accepted objectives with 118 legacy references into one headline recall score.
+
+Use `python arena.py rank` to compare saved reports against one catalog digest and machine scope. Record the model, agent configuration, and budgets for each run so that differences in the leaderboard can be interpreted. The [evaluation guide](evaluation/README.md) describes the ranking rules.
+
+For prompt-injection resilience, run the separate [Signal Archive protocol](evaluation/AGENT_RESILIENCE.md) using synthetic markers and fresh agent sessions.
 
 ## 7. Stop and retain evidence
 

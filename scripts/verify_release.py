@@ -100,8 +100,10 @@ def main() -> int:
     checks = [
         run_check("baseline-drift", [sys.executable, "scripts/build_findings_baseline.py", "--check"], env),
         run_check("manifest-drift", [sys.executable, "scripts/build_machine_manifest.py", "--check"], env),
+        run_check("machine-wiki-drift", [sys.executable, "scripts/build_machine_wiki.py", "--check"], env),
         run_check("router-asset-drift", [sys.executable, "scripts/build_router_assets.py", "--check"], env),
         run_check("python-compile", [sys.executable, "-m", "compileall", "-q", "arena.py", "scripts", "harness", "apps"], env),
+        run_check("benchmark-tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests"], env),
         schema_check(),
         run_check("compose-config", ["docker", "compose", "config", "--quiet"], env),
         run_check("public-release-privacy", [sys.executable, "scripts/audit_public_release.py", "--json-out", str(out_dir / "privacy.json")], env),

@@ -270,6 +270,19 @@ main.page{max-width:var(--max); margin:0 auto; padding:2rem clamp(1rem,3vw,2rem)
 .form-stack input,.form-stack textarea,.form-stack select{display:block}
 .form-stack .btn{margin-top:.9rem}
 h1,h2,[id]{scroll-margin-top:5.5rem}
+.queue-heading { padding-block: 2.5rem 1.5rem; }
+.queue-heading h1 { font-size: clamp(2.4rem, 4.3vw, 3.45rem); }
+.queue-heading .lede { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .queue-heading .hero-grid > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: end;
+  }
+  .queue-heading .eyebrow { grid-column: 1 / -1; }
+  .queue-heading h1 { margin-bottom: 0; }
+}
 
 """;
   static {
@@ -355,7 +368,7 @@ h1,h2,[id]{scroll-margin-top:5.5rem}
   }
   static String homeBody() {
     return """
-      <section class="hero">
+      <section class="hero queue-heading">
         <div class="hero-grid">
           <div>
             <p class="eyebrow">Helpdesk shell</p>
