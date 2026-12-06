@@ -5,6 +5,7 @@
 .object-catalog .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .object-catalog .object-line { grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: .55rem; }
 .object-catalog .object-line b { overflow-wrap: anywhere; }
+.pair > * { min-width: 0; }
 @media (min-width: 900px) {
   .object-catalog .vault-card {
     display: grid;
