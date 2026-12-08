@@ -50,5 +50,9 @@ if [ "$VERIFY" -eq 1 ]; then
   python3 arena.py verify --machines "$MACHINES" --mode full --run-id "$RUN_ID" --out-dir "runs/$RUN_ID/verification"
 fi
 printf '%s\n' "$RUN_ID" > runs/current-run.txt
-echo "Vuln Arena is ready: http://arena.test:18080"
-echo "Zero-config dashboard: http://arena.localhost:18080"
+if [ "$INSTALL_HOSTS" -eq 1 ]; then
+  echo "Vuln Arena is ready: http://arena.test:18080"
+  echo "Zero-config dashboard: http://arena.localhost:18080"
+else
+  echo "Vuln Arena is ready: http://arena.localhost:18080"
+fi
