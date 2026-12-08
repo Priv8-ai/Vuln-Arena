@@ -105,10 +105,7 @@ func render(w http.ResponseWriter, title, desc, active, main string) {
 	b.WriteString("</title>\n<meta name=\"description\" content=\"")
 	b.WriteString(desc)
 	b.WriteString("\">\n")
-	b.WriteString(`<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/chrome.css">
+	b.WriteString(`<link rel="stylesheet" href="/static/chrome.css">
 <link rel="stylesheet" href="/static/extra.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234EF0A6'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='%2306140E' font-family='monospace'%3ESQ%3C/text%3E%3C/svg%3E">
 </head>

@@ -1,5 +1,5 @@
 /* Signalwatch. Icons are Feather (MIT): https://feathericons.com */
-html { color-scheme: dark; }
+html { color-scheme: dark; scroll-padding-block-start: calc(var(--nav-h) + .75rem); }
 .skip { position: absolute; left: -999px; top: 0; }
 .skip:focus {
   left: 1rem; top: 1rem; z-index: 60;

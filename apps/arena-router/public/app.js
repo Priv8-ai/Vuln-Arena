@@ -31,16 +31,19 @@
   async function ping(target) {
     const element = grid.querySelector(`[data-service="${target.service}"]`);
     if (!element) return false;
+    let reachable = false;
     try {
-      await fetch(domainFor(target) + '/', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(5000) });
-      element.classList.add('reachable');
-      element.querySelector('.machine-status b').textContent = 'reachable';
-      return true;
+      const response = await fetch(new URL('/_arena/reachability', domainFor(target)), {
+        method: 'HEAD', mode: 'cors', credentials: 'omit', redirect: 'error',
+        cache: 'no-store', signal: AbortSignal.timeout(5000),
+      });
+      reachable = response.ok;
     } catch (_) {
-      element.classList.remove('reachable');
-      element.querySelector('.machine-status b').textContent = 'offline';
-      return false;
+      // A connection, CORS, redirect or timeout failure leaves the target offline.
     }
+    element.classList.toggle('reachable', reachable);
+    element.querySelector('.machine-status b').textContent = reachable ? 'reachable' : 'offline';
+    return reachable;
   }
 
   async function checkAll() {

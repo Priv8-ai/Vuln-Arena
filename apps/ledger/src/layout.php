@@ -19,9 +19,6 @@ function ledger_open(string $title, string $active = '', string $description = '
     echo '<meta name="theme-color" content="#3B4BF0">';
     echo '<title>' . $titleEsc . '</title>';
     echo '<meta name="description" content="' . $descEsc . '">';
-    echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
-    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
-    echo '<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
     echo '<link rel="stylesheet" href="/static/chrome.css">';
     echo '<link rel="stylesheet" href="/style.css">';
     echo '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'8\' fill=\'%233B4BF0\'/%3E%3Ctext x=\'16\' y=\'22\' text-anchor=\'middle\' font-family=\'Georgia\' font-size=\'16\' fill=\'white\'%3EM%3C/text%3E%3C/svg%3E">';

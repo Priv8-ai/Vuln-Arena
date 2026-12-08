@@ -22,6 +22,8 @@ arena-router (fixed allowlist)
 
 `.arena.test` is an optional explicit hosts-file mode generated in `config/hosts.arena.test`. The setup scripts install and remove its marked block without touching unrelated entries.
 
+The dashboard checks each visible machine with a `HEAD` request to its router-owned `/_arena/reachability` endpoint. The router checks the fixed upstream's public home, and the dashboard marks the machine reachable only after a successful HTTP response. The endpoint accepts the local dashboard origins.
+
 ## Generated source of truth
 
 `scripts/build_router_assets.py` reads `benchmark/manifest.json` plus `apps/cms-suite/experiences.json` and generates:

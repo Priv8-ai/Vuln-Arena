@@ -1,5 +1,5 @@
 /* Foundry CI. Icons are Feather (MIT): https://feathericons.com */
-html { color-scheme: dark; }
+html { color-scheme: dark; scroll-padding-block-start: calc(var(--nav-h) + .75rem); }
 body {
   background-image: radial-gradient(ellipse 70% 42% at 50% -8%, rgba(255, 107, 44, .2), transparent 62%);
   background-attachment: fixed;

@@ -22,9 +22,6 @@ function vault_open(string $title, string $active = '', string $description = ''
     echo '<meta name="theme-color" content="#0B0B0C">';
     echo '<title>' . $titleEsc . '</title>';
     echo '<meta name="description" content="' . $descEsc . '">';
-    echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
-    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
-    echo '<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">';
     echo '<link rel="stylesheet" href="/assets/chrome.css">';
     echo '<link rel="stylesheet" href="/assets/site.css">';
     echo '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'6\' fill=\'%23C9A96A\'/%3E%3Ctext x=\'16\' y=\'22\' text-anchor=\'middle\' font-family=\'Georgia\' font-size=\'16\' fill=\'%2314110A\'%3EV%3C/text%3E%3C/svg%3E">';

@@ -10,6 +10,7 @@
   font-weight: 600;
 }
 .site-nav { height: auto; min-height: var(--nav-h); flex-wrap: wrap; padding-top: .7rem; padding-bottom: .7rem; }
+@media (max-width: 760px) { .site-nav { position: relative; } }
 .skip { position: absolute; left: -999px; top: .5rem; }
 .skip:focus { left: 1rem; z-index: 60; background: var(--surface); color: var(--ink); padding: .5rem .8rem; border-radius: 8px; }
 .page-hero { padding: clamp(2.6rem, 6vw, 4.6rem) clamp(1rem, 3vw, 2rem) .25rem; }
