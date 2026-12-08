@@ -1,39 +1,47 @@
-<!doctype html>
-<html lang="en" data-layout="{{ experience.layout }}" style="--accent:{{ profile.accent }};--accent-2:{{ experience.accent2 }}">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>{{ experience.tertiary }} insights — {{ profile.brand }}</title><link rel="stylesheet" href="/static/app.css"><link rel="stylesheet" href="/static/experience.css"></head>
-<body data-category="{{ profile.category }}" data-layout="{{ experience.layout }}" data-font="{{ experience.font }}" class="product-page">
-<a class="skip" href="#main">Skip to content</a>{% include "_nav.html" %}
-<main id="main" class="insights-page">
+{% extends "_base.html" %}
+{% set page_view = "insights" %}
+{% block title %}{{ experience.tertiary }} insights — {{ profile.brand }}{% endblock %}
+{% block content %}
+<main id="main" class="insights-page page-width">
   {% set periods = [
     ('week', '7 days', [42, 45, 38, 62, 71, 53, 68, 80, 66, 93, 89, 100], ['6 days ago', '4 days ago', '2 days ago', 'Today']),
     ('month', '30 days', [46, 64, 54, 78, 69, 88, 76, 92, 84, 96, 81, 100], ['Week 1', 'Week 2', 'Week 3', 'Today']),
     ('quarter', 'Quarter', [37, 45, 58, 55, 61, 76, 71, 80, 91, 85, 94, 100], ['Month 1', 'Month 2', 'Month 3', 'Today'])
   ] %}
-  <header class="insights-header">
-    <div><p class="eyebrow">{{ experience.tertiary }} intelligence</p><h1>Signals for the next decision.</h1><p>Operational clarity for {{ profile.brand }}, without turning the dashboard into noise.</p></div>
+  <header class="page-heading insights-header">
+    <div><p class="eyebrow">{{ profile.brand }} reporting</p><h1>{{ experience.tertiary }} insights</h1><p>Track {{ experience.primary|lower }} and review the latest workflow signals.</p></div>
     <div class="period-picker" role="group" aria-label="Throughput period">
       {% for key, label, heights, ticks in periods %}
       <button type="button" data-insights-button="{{ key }}" aria-pressed="{{ 'true' if key == 'month' else 'false' }}"{% if key == 'month' %} class="active"{% endif %}>{{ label }}</button>
       {% endfor %}
     </div>
   </header>
-  <section class="insight-metrics">{% for value, label in experience.metrics %}<article><small>{{ label }}</small><strong>{{ value }}</strong><span>↑ {{ 4 + loop.index * 3 }}.{{ loop.index }}%</span><div class="sparkline"><i style="height:32%"></i><i style="height:48%"></i><i style="height:41%"></i><i style="height:68%"></i><i style="height:57%"></i><i style="height:{{ 65 + loop.index * 7 }}%"></i></div></article>{% endfor %}</section>
+  <section class="insight-metrics metric-strip" aria-label="Summary metrics">
+    {% for value, label in experience.metrics %}<article><small>{{ label }}</small><strong>{{ value }}</strong><span class="metric-delta">↑ {{ 4 + loop.index * 3 }}.{{ loop.index }}%</span></article>{% endfor %}
+  </section>
   <section class="insight-grid">
     <article class="panel chart-panel">
-      <header><div><small>Sample throughput</small><h2>{{ experience.primary }} over time</h2></div><span class="legend"><i></i>Completed</span></header>
+      <header><div><small>Sample throughput</small><h2>{{ experience.primary }} over time</h2></div><span class="legend"><i aria-hidden="true"></i>Completed</span></header>
       {% for key, label, heights, ticks in periods %}
       <div data-insights-period="{{ key }}"{% if key != 'month' %} hidden{% endif %}>
-        <div class="bar-chart">{% for height in heights %}<i style="height:{{ height }}%"><span>{{ height }}</span></i>{% endfor %}</div>
+        <div class="bar-chart" role="img" aria-label="{{ label }} throughput: {{ heights|join(', ') }}">{% for height in heights %}<i style="height:{{ height }}%" title="{{ height }}"><span>{{ height }}</span></i>{% endfor %}</div>
         <div class="chart-axis">{% for tick in ticks %}<span>{{ tick }}</span>{% endfor %}</div>
       </div>
       {% endfor %}
     </article>
-    <article class="panel focus-panel"><small>Focus area</small><h2>{{ experience.rows[0] }}</h2><p>{{ experience.summary }}</p><dl>{% for stage in experience.stages %}<div><dt>{{ stage }}</dt><dd>{{ 91 - loop.index * 8 }}%</dd></div>{% endfor %}</dl><a class="button secondary" href="/workspace">Review workflow</a></article>
+    <article class="panel focus-panel">
+      <header><div><small>Focus area</small><h2>{{ experience.rows[0] }}</h2></div></header>
+      <dl>{% for stage in experience.stages %}<div><dt>{{ stage }}</dt><dd>{{ 91 - loop.index * 8 }}%</dd></div>{% endfor %}</dl>
+      <a class="button secondary" href="/workspace">Review workflow</a>
+    </article>
   </section>
   <section class="panel report-table">
     <header><div><small>Detailed signals</small><h2>{{ experience.tertiary }} report</h2></div><button type="button" class="button secondary" data-report-export>Export CSV</button></header>
     {% for row in experience.rows %}
-    <article data-report-row><b data-report-cell>{{ row }}</b><span data-report-cell>{{ experience.stages[loop.index0] }}</span><strong data-report-cell>{{ 63 + loop.index * 11 }}%</strong><i><em style="width:{{ 63 + loop.index * 11 }}%"></em></i><small data-report-cell>{{ ["Stable", "Improving", "Ready"][loop.index0] }}</small></article>
+    <article data-report-row>
+      <b data-report-cell>{{ row }}</b><span data-report-cell>{{ experience.stages[loop.index0] }}</span><strong data-report-cell>{{ 63 + loop.index * 11 }}%</strong><i aria-hidden="true"><em style="width:{{ 63 + loop.index * 11 }}%"></em></i><small data-report-cell>{{ ['Stable', 'Improving', 'Ready'][loop.index0] }}</small>
+    </article>
     {% endfor %}
   </section>
-</main>{% include "_footer.html" %}<script src="/static/app.js" defer></script></body></html>
+</main>
+{% endblock %}

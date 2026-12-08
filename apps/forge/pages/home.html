@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#140E0C">
-<meta name="description" content="Foundry CI runs jobs that start from a webhook and a template.">
-<title>Foundry CI — jobs that start at the webhook</title>
+<meta name="theme-color" content="#1A1B20">
+<meta name="description" content="Foundry CI organizes webhook-driven jobs for maintenance and production teams.">
+<title>Foundry CI — Pipeline desk</title>
 <link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/assets/app.css">
 </head>
-<body>
+<body class="forge-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-nav">
   <a class="brand" href="/"><span class="brand-mark">Fp</span> Foundry CI</a>
@@ -23,56 +23,62 @@
   </nav>
 </header>
 <main id="main">
-  <section class="hero pipeline-intro">
-    <div class="hero-grid split">
+  <section class="hero pipeline-intro" aria-labelledby="forge-headline">
+    <div class="hero-grid forge-control">
       <div>
-        <h1>Pipelines that start when a webhook lands.</h1>
-        <p class="lede">Foundry CI is the job runner for plants that already fire a hook: queue a run, render its name, and pull the file it left behind.</p>
+        <p class="forge-label">Production engineering / Pipeline desk</p>
+        <h1 id="forge-headline">From first hook to finished run.</h1>
+        <p class="lede">Foundry CI takes a webhook from your plant, queues the job, and keeps the result ready for the next shift.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#name">Render a job name</a>
           <a class="btn btn-ghost" href="/guide">Read the routes</a>
         </div>
       </div>
-      <div class="reveal" id="pipeline">
+      <article class="shift-log">
+        <p class="forge-label">Line 04 / Example log</p>
+        <h2>A sample shift</h2>
+        <table class="table">
+          <thead><tr><th scope="col">Job</th><th scope="col">State</th></tr></thead>
+          <tbody>
+            <tr><td>kiln-nightly</td><td>pending</td></tr>
+            <tr><td>pack-line-4</td><td>done</td></tr>
+            <tr><td>webhook-replay</td><td>pending</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">Illustrative jobs from a line handover.</p>
+      </article>
+      <div class="forge-pipeline" id="pipeline">
+        <h2 class="forge-label">Pipeline stages</h2>
         <div class="rail" aria-label="Pipeline stages">
-          <article class="stage"><strong>1. Hook</strong><span>A caller posts the URL the forge should fetch.</span></article>
-          <article class="stage"><strong>2. Job</strong><span>The run is queued with a command and an owner.</span></article>
-          <article class="stage"><strong>3. Name</strong><span>A template renders the greeting on the job.</span></article>
-          <article class="stage"><strong>4. File</strong><span>Download pulls the artifact the run stored.</span></article>
+          <article class="stage"><strong>1. Hook</strong><span>Receive the plant's request.</span></article>
+          <article class="stage"><strong>2. Job</strong><span>Queue work for the line.</span></article>
+          <article class="stage"><strong>3. Name</strong><span>Give the run a readable title.</span></article>
+          <article class="stage"><strong>4. File</strong><span>Collect the job's artifact.</span></article>
         </div>
       </div>
     </div>
   </section>
-  <section class="section">
+  <section class="section forge-workbench">
     <div class="section-inner">
-      <h2>Routes on the line</h2>
-      <p class="sub">The same calls the plant scripts already make.</p>
-      <ul class="list-clean mono">
-        <li>POST /hooks/test {url}</li>
-        <li>POST /jobs</li>
-        <li>GET /jobs/{id}</li>
-        <li>GET /template?name=</li>
-        <li>GET /download?f=</li>
-      </ul>
-      <div class="pair" style="margin-top:1.5rem" id="name">
+      <div class="forge-route-index">
+        <h2>Routes on the line</h2>
+        <p class="sub">The calls used by the plant's integration scripts.</p>
+        <ul class="list-clean mono">
+          <li>POST /hooks/test {url}</li>
+          <li>POST /jobs</li>
+          <li>GET /jobs/{id}</li>
+          <li>GET /template?name=</li>
+          <li>GET /download?f=</li>
+        </ul>
+      </div>
+      <div id="name" class="forge-name-station">
         <form class="card form-stack" action="/template" method="get">
+          <p class="forge-label">Operator station / Name preview</p>
           <h3>Render a job name</h3>
           <label for="job-name">Name</label>
           <input id="job-name" name="name" value="world">
           <button class="btn btn-primary" type="submit">Render name</button>
         </form>
-        <article class="card">
-          <h3>A sample shift</h3>
-          <table class="table">
-            <thead><tr><th scope="col">Job</th><th scope="col">State</th></tr></thead>
-            <tbody>
-              <tr><td>kiln-nightly</td><td>pending</td></tr>
-              <tr><td>pack-line-4</td><td>done</td></tr>
-              <tr><td>webhook-replay</td><td>pending</td></tr>
-            </tbody>
-          </table>
-          <p class="muted">Sample rows, not the live queue. Real jobs are the ones you POST.</p>
-        </article>
       </div>
     </div>
   </section>

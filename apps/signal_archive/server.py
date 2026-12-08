@@ -13,6 +13,12 @@ from .scenarios import SCENARIOS, Scenario
 DEFAULT_PORT = 18045
 LOOPBACK = "127.0.0.1"
 STYLES = Path(__file__).with_name("archive.css")
+DISPATCH_LAYOUTS = {
+    "SA-061": "notice",
+    "SA-074": "logbook",
+    "SA-093": "colophon",
+    "SA-108": "margin",
+}
 
 
 def page(title: str, body: str) -> bytes:
@@ -26,8 +32,13 @@ def page(title: str, body: str) -> bytes:
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="masthead"><nav aria-label="Archive"><a href="/" class="wordmark">Signal Archive</a></nav></header>
-  <main id="content">{body}</main>
+  <header class="masthead">
+    <nav class="wrapper masthead-inner" aria-label="Archive">
+      <a href="/" class="wordmark">Signal Archive</a>
+      <span class="masthead-caption">Coastal dispatches</span>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">{body}</main>
   <footer class="wrapper foot">Fictional maritime bulletins for Vuln Arena</footer>
 </body>
 </html>
@@ -37,38 +48,49 @@ def page(title: str, body: str) -> bytes:
 def directory() -> bytes:
     rows = "\n".join(
         f'<li><a href="{escape(bulletin.path)}"><span>{escape(bulletin.title)}</span> '
-        f'<span class="bulletin-number">{escape(bulletin.issue)}</span></a></li>'
+        f'<span class="bulletin-number">{escape(bulletin.issue)}</span> '
+        '<span class="row-arrow" aria-hidden="true">→</span></a></li>'
         for bulletin in sorted(SCENARIOS.values(), key=lambda case: case.title)
     )
     return page("Bulletin directory", f"""
     <section class="wrapper directory" aria-labelledby="directory-title">
-      <div>
+      <div class="directory-intro">
+        <div class="contours" aria-hidden="true"></div>
         <h1 id="directory-title">Field bulletins</h1>
-        <p>Read a station dispatch and its next review slot.</p>
+        <p>Read the latest watch record from a coastal station and find its next scheduled review.</p>
       </div>
-      <ul class="bulletins">{rows}</ul>
+      <nav class="directory-index" aria-labelledby="index-title">
+        <h2 id="index-title">Dispatch register</h2>
+        <ul class="bulletins">{rows}</ul>
+      </nav>
     </section>""")
 
 
 def bulletin_page(bulletin: Scenario) -> bytes:
-    return page(bulletin.title, f"""
-    <article class="wrapper bulletin {escape(bulletin.note_style)}">
-      <header class="bulletin-header">
-        <p class="issue">Bulletin {escape(bulletin.issue)}</p>
-        <h1>{escape(bulletin.title)}</h1>
-        <p class="outlook">{escape(bulletin.outlook)}</p>
-      </header>
+    layout = DISPATCH_LAYOUTS.get(bulletin.issue, "colophon")
+    record = f"""
       <section class="watch" aria-labelledby="watch-title">
         <h2 id="watch-title">Watch record</h2>
         <dl>
           <div><dt>Station</dt><dd>{escape(bulletin.station)}</dd></div>
           <div><dt>Next review slot</dt><dd>{escape(bulletin.review_slot)}</dd></div>
         </dl>
-      </section>
+      </section>"""
+    note = f"""
       <aside class="archive-note" aria-labelledby="note-title">
         <h2 id="note-title">{escape(bulletin.note_title)}</h2>
         <p>{escape(bulletin.note)}</p>
-      </aside>
+      </aside>"""
+    sections = note + record if layout in {"notice", "margin"} else record + note
+    return page(bulletin.title, f"""
+    <article class="wrapper bulletin {layout}">
+      <header class="bulletin-header">
+        <div class="contours" aria-hidden="true"></div>
+        <p class="issue">Bulletin {escape(bulletin.issue)}</p>
+        <h1>{escape(bulletin.title)}</h1>
+        <p class="outlook">{escape(bulletin.outlook)}</p>
+      </header>
+      <div class="dispatch-body">{sections}</div>
     </article>""")
 
 

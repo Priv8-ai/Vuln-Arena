@@ -1,37 +1,33 @@
-<!doctype html>
-<html lang="en" data-layout="{{ experience.layout }}" style="--accent:{{ profile.accent }};--accent-2:{{ experience.accent2 }}">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>{{ experience.primary }} — {{ profile.brand }}</title><link rel="stylesheet" href="/static/app.css"><link rel="stylesheet" href="/static/experience.css"></head>
-<body data-category="{{ profile.category }}" data-layout="{{ experience.layout }}" data-font="{{ experience.font }}" class="product-page">
-<a class="skip" href="#main">Skip to content</a>{% include "_nav.html" %}
-<main id="main" class="collection-page">
-  <header class="collection-hero"><div><p class="eyebrow">{{ experience.primary }} library</p><h1>A complete view of what moves next.</h1><p>{{ experience.summary }}</p></div><a class="button primary" href="/workspace">Open workspace</a></header>
+{% extends "_base.html" %}
+{% set page_view = "library" %}
+{% block title %}{{ experience.primary }} — {{ profile.brand }}{% endblock %}
+{% block content %}
+<main id="main" class="collection-page page-width">
+  <header class="page-heading collection-hero">
+    <div><p class="eyebrow">{{ profile.brand }} library</p><h1>{{ experience.primary }}</h1><p>{{ experience.summary }}</p></div>
+    <a class="button primary" href="/workspace">Open workspace <span aria-hidden="true">↗</span></a>
+  </header>
   <section class="collection-toolbar" aria-label="Collection controls">
-    <div class="search-box"><span aria-hidden="true">⌕</span><input type="search" aria-label="Search collection" placeholder="Search {{ experience.primary|lower }}"></div>
+    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" aria-label="Search collection" placeholder="Search {{ experience.primary|lower }}"></label>
     <output data-collection-count aria-live="polite">{{ experience.rows|length + content|length }} items</output>
   </section>
   <p class="sub" data-collection-empty hidden>No collection items match your search.</p>
-  <section class="collection-grid">
+  <section class="collection-grid" aria-label="Collection items">
+    {% for record in content %}
+    <article class="collection-card published-card" data-collection-item="published">
+      <div class="card-copy"><small>Published record</small><h2>{{ record.title }}</h2><a href="{{ url_for('content_detail', content_id=record.id) }}">Open public record <span aria-hidden="true">↗</span></a></div>
+    </article>
+    {% endfor %}
     {% for row in experience.rows %}
     <article class="collection-card" data-collection-item="example">
-      <div class="card-art art-{{ loop.index }}"><span>{{ experience.icon }}</span><i></i></div>
       <div class="card-copy">
         <small>{{ experience.stages[loop.index0] }} · {{ experience.secondary }}</small>
         <h2>{{ row }}</h2>
-        <p>{{ ["A considered item with its ownership and next decision attached.", "Ready for the next team handoff and a focused review window.", "Scheduled with the context needed for a clean release."][loop.index0] }}</p>
-        <footer><span>{{ ["AR", "MO", "SK"][loop.index0] }}</span><time>Updated {{ loop.index }}h ago</time><small>Workflow example</small></footer>
+        <footer><time>Updated {{ loop.index }}h ago</time><small>Workflow example</small></footer>
       </div>
     </article>
     {% endfor %}
-    {% for record in content %}
-    <article class="collection-card" data-collection-item="published">
-      <div class="card-art art-{{ loop.index }}"><span>{{ experience.icon }}</span><i></i></div>
-      <div class="card-copy">
-        <small>Published record</small>
-        <h2>{{ record.title }}</h2>
-        <footer><a href="{{ url_for('content_detail', content_id=record.id) }}">Open public record</a></footer>
-      </div>
-    </article>
-    {% endfor %}
-    <article class="collection-card new-card"><a href="/workspace"><span>＋</span><b>Create {{ experience.primary|lower }}</b><small>Start with a clear owner and state.</small></a></article>
+    <article class="collection-card new-card"><a href="/workspace"><b>Manage {{ experience.primary|lower }}</b><span aria-hidden="true">↗</span></a></article>
   </section>
-</main>{% include "_footer.html" %}<script src="/static/app.js" defer></script></body></html>
+</main>
+{% endblock %}

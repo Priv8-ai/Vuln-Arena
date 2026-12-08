@@ -1,9 +1,5 @@
 /* Foundry CI. Icons are Feather (MIT): https://feathericons.com */
 html { color-scheme: dark; scroll-padding-block-start: calc(var(--nav-h) + .75rem); }
-body {
-  background-image: radial-gradient(ellipse 70% 42% at 50% -8%, rgba(255, 107, 44, .2), transparent 62%);
-  background-attachment: fixed;
-}
 .skip { position: absolute; left: -999px; top: 0; }
 .skip:focus {
   left: 1rem; top: 1rem; z-index: 60;
@@ -63,13 +59,82 @@ pre.sample {
 .foot-note { max-width: var(--max); margin: 1.4rem auto 0; padding: 0 clamp(1rem, 3vw, 2rem); }
 .feature h3 { font-family: var(--font-display); }
 .form-stack input { max-width: 100%; }
-.pipeline-intro .hero-grid.split { grid-template-columns: minmax(0, 1fr); }
-.pipeline-intro h1 { max-width: 17ch; }
-.pipeline-intro .rail { gap: 0; border-block: 1px solid var(--border); }
-.pipeline-intro .stage { border-radius: 0; border: 0; border-inline-start: 3px solid var(--accent); }
-.pipeline-intro .stage + .stage { border-top: 1px solid var(--border); }
-@media (min-width: 860px) {
-  .pipeline-intro .stage { border-inline-start: 1px solid var(--border); border-top: 3px solid var(--accent); }
-  .pipeline-intro .stage + .stage { border-top: 3px solid var(--accent); }
-  .pipeline-intro .stage:last-child { border-inline-end: 1px solid var(--border); }
+[data-theme="forge"] {
+  --bg: #1a1b20;
+  --surface: #24262d;
+  --ink: #f6f3ed;
+  --muted: #bbb9b5;
+  --accent: #ff9b6a;
+  --accent-ink: #24130c;
+  --border: #44464f;
+  --font-display: "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+  --font-body: "Helvetica Neue", system-ui, sans-serif;
+  --radius: 0;
+  --radius-sm: 0;
+  --shadow: none;
+  --max: 76rem;
+}
+[data-theme="forge"] .site-nav {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[data-theme="forge"] .brand-mark,
+[data-theme="forge"] .btn,
+[data-theme="forge"] .nav-cta,
+[data-theme="forge"] .nav-toggle { border-radius: 0; box-shadow: none; }
+[data-theme="forge"] .nav-links .nav-cta { color: var(--accent-ink); }
+.forge-label {
+  color: var(--accent);
+  font: 650 .74rem/1.5 ui-monospace, monospace;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+.pipeline-intro {
+  padding-block-start: clamp(2.75rem, 7vw, 6rem);
+  background:
+    linear-gradient(125deg, #212329 36%, transparent 73%),
+    repeating-linear-gradient(90deg, transparent 0 59px, #30323a 59px 60px);
+  border-bottom: 1px solid var(--border);
+}
+.forge-control { gap: clamp(1.75rem, 4vw, 3.5rem); }
+.pipeline-intro h1 {
+  font-size: clamp(3rem, 7vw, 6.65rem);
+  letter-spacing: -.052em;
+  line-height: .92;
+  max-width: 10.5ch;
+  text-wrap: balance;
+}
+.pipeline-intro .lede { margin-block: 1.25rem; max-width: 38ch; }
+.shift-log {
+  background: #16171a;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  padding: clamp(1rem, 3vw, 1.65rem);
+  min-width: 0;
+}
+.shift-log h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin: 0; }
+.shift-log .table { font: .83rem/1.55 ui-monospace, monospace; font-variant-numeric: tabular-nums; margin-top: .8rem; }
+.shift-log .table :is(th, td) { padding-inline: 0 .5rem; overflow-wrap: anywhere; }
+.shift-log .table th { color: var(--muted); font-weight: 500; }
+.shift-log .table td:last-child { color: var(--accent); }
+.shift-log .muted { font-size: .78rem; margin: .8rem 0 0; }
+.forge-pipeline .forge-label { margin-block-end: .65rem; }
+.forge-pipeline .rail { gap: .35rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.forge-pipeline .stage { min-height: 0; border-top: 2px solid var(--accent); padding: .7rem .8rem; }
+.forge-pipeline .stage strong { font-size: .92rem; }
+.forge-pipeline .stage span { font-size: .81rem; }
+.forge-workbench .section-inner { display: grid; gap: 1.5rem; }
+.forge-route-index .sub { margin-bottom: .5rem; }
+.forge-route-index .list-clean li { overflow-wrap: anywhere; }
+.forge-name-station .form-stack { border-top: 3px solid var(--accent); }
+.forge-name-station .form-stack h3 { margin: 0; font-size: 1.35rem; }
+.forge-name-station .btn { margin-top: 1rem; }
+@media (min-width: 850px) {
+  .forge-control { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: end; }
+  .forge-pipeline { grid-column: 1 / -1; }
+  .forge-pipeline .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .forge-workbench .section-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 5rem; }
 }

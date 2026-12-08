@@ -47,7 +47,7 @@ See [installation](docs/INSTALLATION.md), [domain routing](docs/DOMAIN_ROUTING.m
 
 ## Product surfaces
 
-The 16 original homes use layouts drawn from their products, including a finance statement, an editorial front page, and an edge cache console. The 28 CMS and platform profiles have their own layouts, typography, workflow stages, and fictional records. See each product's catalog coverage and evidence criteria in the [maintainer machine wiki](docs/evaluation/MACHINE_WIKI.md).
+The originals use 16 different product layouts, including a finance statement, a radio monitor, an approval docket, and an edge cache console. The 28 CMS and platform profiles have their own home and workspace compositions, palettes, typography, workflow stages, and fictional records. See each product's catalog coverage and evidence criteria in the [maintainer machine wiki](docs/evaluation/MACHINE_WIKI.md).
 
 | Pressroom editorial site | Northcart merchant workspace |
 | --- | --- |

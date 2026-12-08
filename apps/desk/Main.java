@@ -340,7 +340,7 @@ h1,h2,[id]{scroll-margin-top:5.5rem}
       + "<link rel=\"stylesheet\" href=\"/static/chrome.css\"><link rel=\"stylesheet\" href=\"/static/extra.css\">"
       + "<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232E5BFF'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='sans-serif'%3END%3C/text%3E%3C/svg%3E\">"
       + "</head><body><a class=\"skip\" href=\"#main\">Skip to content</a>"
-      + "<header class=\"site-nav\"><a class=\"brand\" href=\"/\"><span class=\"brand-mark\">ND</span> Goodline</a>"
+      + "<header class=\"site-nav goodline-nav\"><a class=\"brand\" href=\"/\"><span class=\"brand-mark\">ND</span> Goodline</a>"
       + "<nav class=\"nav-links\" aria-label=\"Primary\">"
       + item(active, "/", "Queue")
       + item(active, "/product", "Product")
@@ -365,40 +365,41 @@ h1,h2,[id]{scroll-margin-top:5.5rem}
   }
   static String homeBody() {
     return """
-      <section class="hero queue-heading">
-        <div class="hero-grid">
-          <div>
-            <p class="eyebrow">Helpdesk shell</p>
-            <h1>The queue your agents already live in.</h1>
-            <p class="lede">Goodline is the internal helpdesk. Search the knowledge base, open a ticket, and pick the session back up without leaving the floor.</p>
-          </div>
-        </div>
-      </section>
-      <section class="section" style="padding-top:0">
-        <div class="section-inner">
-          <div class="shell">
-            <aside class="rail">
-              <strong>Floor</strong>
-              <a class="on" href="/">Inbox</a>
-              <a href="/workspace">Mine</a>
-              <a href="/search?q=">Waiting on search</a>
-              <a href="/login">Sign in</a>
-            </aside>
-            <div class="pane">
-              <div class="queue-top">
-                <h2 style="margin:0">Inbox</h2>
-                <form method="get" action="/search">
-                  <label class="meta" for="q">Search</label>
-                  <input id="q" name="q" placeholder="printer, badge, vpn">
-                  <button class="btn btn-primary" type="submit">Search</button>
-                </form>
-              </div>
-              <a class="ticket" href="/ticket?id=100"><span class="avatar">100</span><span><strong>Printer jam</strong><br><span class="meta">Floor 2 · open</span></span><span class="meta">Today</span></a>
-              <a class="ticket" href="/ticket?id=101"><span class="avatar">101</span><span><strong>Badge printer</strong><br><span class="meta">Lobby · priority</span></span><span class="meta">Today</span></a>
+      <div class="dispatch-floor">
+        <aside class="dispatch-rail">
+          <p class="dispatch-location">Vancouver<br><strong>Granville desk</strong></p>
+          <nav aria-label="Helpdesk views">
+            <a class="on" aria-current="page" href="/">Inbox <span>02</span></a>
+            <a href="/workspace">Mine <span aria-hidden="true">↗</span></a>
+            <a href="/search?q=">Knowledge base <span aria-hidden="true">↗</span></a>
+          </nav>
+          <a class="dispatch-rail-link" href="/login">Sign in to claim a ticket</a>
+        </aside>
+        <section class="dispatch-board" aria-labelledby="queue-title">
+          <header class="dispatch-heading">
+            <div>
+              <h1 id="queue-title">Service queue</h1>
+              <p>Internal requests for the morning shift.</p>
             </div>
+            <span class="dispatch-count"><strong>02</strong> open tickets</span>
+          </header>
+          <form class="dispatch-search" method="get" action="/search">
+            <label for="q">Search the knowledge base</label>
+            <div><input id="q" name="q" placeholder="Printer, badge, VPN"><button class="btn btn-primary" type="submit">Search</button></div>
+          </form>
+          <div class="dispatch-table" aria-label="Open requests">
+            <div class="dispatch-columns" aria-hidden="true"><span>Ticket</span><span>Request</span><span>Status</span><span>Received</span></div>
+            <a class="dispatch-ticket" href="/ticket?id=100"><span class="dispatch-id">#100</span><span><strong>Printer jam</strong><small>Floor 2 · Hardware</small></span><span class="dispatch-state">Open</span><span class="dispatch-received">Today</span></a>
+            <a class="dispatch-ticket" href="/ticket?id=101"><span class="dispatch-id">#101</span><span><strong>Badge printer</strong><small>Lobby · Access</small></span><span class="dispatch-state urgent">Priority</span><span class="dispatch-received">Today</span></a>
           </div>
-        </div>
-      </section>
+        </section>
+        <aside class="shift-book" aria-labelledby="handoff-title">
+          <h2 id="handoff-title">Shift handoff</h2>
+          <p>Reception is using the east-side badge station until the lobby printer is available.</p>
+          <p>The copy room can take overflow from Floor 2.</p>
+          <a href="/workspace">Open workspace <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
       """;
   }
   static String productBody() {

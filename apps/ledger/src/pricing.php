@@ -5,13 +5,13 @@ ledger_open('Pricing · Ledgerly', 'pricing', 'Ledgerly pricing for studio, prac
 <section class="page-hero" id="content">
   <div class="section-inner">
     <p class="eyebrow">Pricing</p>
-    <h1>Per practice. Not per seat.</h1>
-    <p class="lede">Invite the partner, the bookkeeper, and the client contact. The price follows the entities on the desk, not the number of people who need to see them.</p>
+    <h1>Rates for the practice desk.</h1>
+    <p class="lede">Invite the partner, the bookkeeper and the client contact. Your rate follows the entities whose books you keep.</p>
   </div>
 </section>
-<section class="section" style="padding-top:1rem">
+<section class="section ledger-rates">
   <div class="section-inner">
-    <div class="grid-3">
+    <div class="plan-list">
       <article class="card plan">
         <h3>Studio</h3>
         <span class="amount">$0</span>
@@ -47,7 +47,7 @@ ledger_open('Pricing · Ledgerly', 'pricing', 'Ledgerly pricing for studio, prac
         <a class="btn btn-ghost" href="/about.php">Talk to the house team</a>
       </article>
     </div>
-    <div class="card" style="margin-top:1.5rem;overflow:auto">
+    <div class="card rate-table">
       <table class="table">
         <thead>
           <tr><th></th><th>Studio</th><th>Practice</th><th>House</th></tr>

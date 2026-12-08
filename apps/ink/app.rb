@@ -322,8 +322,9 @@ def layout(title, desc, active, body)
     </head>
     <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-nav">
+    <header class="site-nav press-masthead">
       <a class="brand" href="/"><span class="brand-mark">IF</span> Margin</a>
+      <span class="press-edition">An independent press<br>Mercer Street, New York</span>
       <nav class="nav-links" aria-label="Primary">
         #{nav_link(active, '/', 'Issue')}
         #{nav_link(active, '/journal', 'Journal')}
@@ -386,19 +387,31 @@ get '/' do
     'Margin is a press for long pieces. Issue 18 is on the stand.',
     '/',
     <<~HTML
-      <section class="section issue-cover">
-        <div class="section-inner">
-          <div class="mast"><span>Margin</span><span>Issue 18</span><span>Autumn</span></div>
-          <p class="issue">18</p>
-          <h1>Notes on rooms, repair, and the long paragraph.</h1>
-          <p class="lede" style="max-width:36rem">The autumn issue is about what people keep when they run out of space. One public essay, the staff folio, and the desk that still prints a greeting.</p>
-          <ul class="contents">
-            <li><a href="/posts/1"><span class="kicker">Essay</span><span>Welcome</span><span>Post 1</span></a></li>
-            <li><a href="/posts/2"><span class="kicker">Staff</span><span>Hidden folio</span><span>Post 2</span></a></li>
-            <li><a href="/journal"><span class="kicker">Reading</span><span>From the journal</span><span>Read</span></a></li>
-            <li><a href="/page"><span class="kicker">Preview</span><span>Page</span><span>Open</span></a></li>
-            <li><a href="/render?name=reader"><span class="kicker">Desk</span><span>Greeting</span><span>reader</span></a></li>
-          </ul>
+      <section class="issue-cover" aria-labelledby="issue-title">
+        <div class="press-cover">
+          <div class="cover-copy">
+            <p class="cover-edition">Issue 18 <span>Autumn</span></p>
+            <h1 id="issue-title">Notes on rooms, repair, and the long paragraph.</h1>
+            <p>The autumn issue is about what people keep when they run out of space.</p>
+            <a class="cover-link" href="/journal">Read the journal <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="cover-plate" aria-hidden="true"><div class="cover-arch"></div></div>
+        </div>
+        <div class="issue-index">
+          <article class="editor-note">
+            <h2>From the editors</h2>
+            <p>We began with the spare room. It held the leaf of a table, three boxes of photographs, and a chair nobody could remember buying.</p>
+            <p>We put the room back together and kept the list. It became the first page of this issue.</p>
+          </article>
+          <section aria-labelledby="contents-title">
+            <h2 id="contents-title">Inside the issue</h2>
+            <ul class="contents">
+              <li><a href="/posts/1"><span>Welcome essay</span><small>Post 1</small></a></li>
+              <li><a href="/posts/2"><span>Staff folio</span><small>Post 2</small></a></li>
+              <li><a href="/page"><span>Page preview</span><small>Desk</small></a></li>
+              <li><a href="/render?name=reader"><span>Greeting</span><small>Desk</small></a></li>
+            </ul>
+          </section>
         </div>
       </section>
     HTML

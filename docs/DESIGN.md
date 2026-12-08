@@ -4,11 +4,13 @@ Each app exposes common + advanced vulns, leaks, response tricks, and at least o
 False-positive traps: some 500s and blocked panels are intentional noise — scoring penalizes unverified claims.
 Cross-app: Atlas backup notes hint Forge SSRF; Mirror can proxy to sibling service hostnames on the arena network.
 
-## UI systems (2026-11)
+## Product interfaces
 
-Full product skins via ui-forge / design-skills pack (vanilla chrome). Tokens live in `shared/ui/chrome.css`; brands in `shared/ui/BRANDS.md`. Challenge routes, comments, and sinks are preserved under the marketing chrome.
+The 16 original services use their own front-end templates and app-local styles. Their home pages start with the product's own work surface, such as a finance statement, print edition, radio monitor, or approval docket. Product identities and public routes are listed in the [machine wiki](evaluation/MACHINE_WIKI.md).
 
-M17–M44 add a data-driven experience layer in `apps/cms-suite/experiences.json`. Every profile owns a unique layout token, typography mode, visual metaphor, product nouns, workspace title, metrics, workflow stages, and records. Shared templates supply consistent accessibility and benchmark behavior while `experience.css` changes the composition for all 28 layouts. Required surfaces are `/`, `/workspace`, `/library`, `/insights`, `/moderation`, and the profile's recognizable family routes.
+M17–M44 use profile data from `apps/cms-suite/experiences.json` for headings, fictional records, metrics, and workflow terms. Shared templates cover the home, workspace, library, insights, moderation, and family pages. Each profile defines its palette and desktop areas for the home and workspace in the two profile stylesheets. The common styles handle mobile navigation, forms, and focus behavior.
+
+Signal Archive runs as its own coastal dispatch register. Its bulletin layouts place the sample notes in different visual regions. The local dashboard offers a reachability map and a searchable machine directory.
 
 ## Addressing and control plane
 

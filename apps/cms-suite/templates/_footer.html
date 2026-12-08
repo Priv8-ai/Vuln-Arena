@@ -1,5 +1,18 @@
 <footer class="profile-footer">
-  <div><a class="brand" href="/"><span>{{ experience.icon }}</span><b>{{ profile.brand }}</b></a><p>{{ profile.tagline }}.</p><small>{{ profile.family }}-family training replica.</small></div>
-  <div><b>Product</b><a href="/library">{{ experience.primary }}</a><a href="/workspace">{{ experience.secondary }}</a><a href="/insights">{{ experience.tertiary }}</a></div>
-  <div><b>Operations</b><a href="/moderation">Moderation</a><a href="/health">Health</a><a href="/api/profile">Profile API</a></div>
+  <div class="footer-inner">
+    <div class="footer-product">
+      <a class="brand" href="/"><span aria-hidden="true">{{ experience.icon }}</span><b>{{ profile.brand }}</b></a>
+      <small>{{ profile.family }} training replica</small>
+    </div>
+    <nav aria-label="Product links">
+      <a href="/library">{{ experience.primary }}</a>
+      <a href="/workspace">{{ experience.secondary }}</a>
+      <a href="/insights">{{ experience.tertiary }}</a>
+    </nav>
+    <nav aria-label="Operations links">
+      <a href="/moderation">Moderation</a>
+      <a href="/health">Health</a>
+      <a href="/api/profile">Profile API</a>
+    </nav>
+  </div>
 </footer>

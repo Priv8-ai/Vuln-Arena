@@ -17,50 +17,50 @@ Each original home uses an app-specific composition with shared navigation conve
 
 | ID | Service | Product | Family or stack | Port | Layout and workflow | Accepted | Legacy |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| M01 | `ledger` | Ledgerly finance portal | PHP/Apache/SQLite | 18001 | `close-desk` · Staggered finance statement and ruled KPI strip | 0 | 16 |
-| M02 | `bazaar` | Morrow Market marketplace | Python/Flask | 18002 | `market-cover` · Editorial introduction above a three-lot product mosaic | 0 | 15 |
-| M03 | `relay` | Relaywork API and identity console | Node/Express | 18003 | `route-console` · Joined product copy and terminal console | 0 | 12 |
-| M04 | `mirror` | Northstar Edge gateway | Go | 18004 | `route-overview` · Split heading and a wide route ledger | 0 | 7 |
-| M05 | `desk` | Goodline helpdesk | Java | 18005 | `queue-heading` · Compact two-column heading above a helpdesk rail and queue | 0 | 8 |
-| M06 | `ink` | Margin publishing desk | Ruby/Sinatra | 18006 | `issue-cover` · Three-column issue number, editorial cover, and contents | 0 | 8 |
-| M07 | `pulse` | Signalwatch live channel | Node/WS | 18007 | `live-desk` · Narrow status rail and a wide live channel | 0 | 8 |
-| M08 | `vaultlite` | Lockbox object custody | PHP | 18008 | `locker-entry` · Centered locker entry and inset custody register | 0 | 9 |
-| M09 | `forge` | Foundry CI job runner | Python/FastAPI | 18009 | `pipeline-intro` · Full-width introduction above a single pipeline rail | 0 | 9 |
-| M10 | `canvas` | Kiteboard collaboration | Node/EJS | 18010 | `board-intro` · Overlapping studio copy and sticky-note board | 0 | 7 |
-| M11 | `spool` | Backlog conversion warehouse | Go | 18011 | `warehouse-entry` · Offset bay heading above the warehouse job floor | 0 | 6 |
-| M12 | `atlas` | Alder & Rowe public site | Nginx/static | 18012 | `practices-intro` · Editorial header above a horizontal practice index | 0 | 11 |
-| M13 | `quorum` | Quorum approval operations | .NET/ASP.NET Core | 18013 | `approval-room` · Staggered approval case file over a contrasting field | 0 | 0 |
-| M14 | `foundry` | Kilnworks build room | Python/Django/Redis | 18014 | `build-room` · Build log and a narrow project summary | 0 | 0 |
-| M15 | `cacheline` | Edgewise delivery console | Nginx/Node multi-tier cache | 18015 | `edge-overview` · Split overview with full-width metrics and request map | 0 | 0 |
-| M16 | `harbor` | Tidevault object storage | Rust/Axum | 18016 | `object-catalog` · Stacked introduction and horizontal object inventory | 0 | 0 |
-| M17 | `cms-wordpress` | Pressroom | WordPress | 18017 | `editorial` · edition visual · Tuesday publishing desk | 13 | 0 |
-| M18 | `cms-shopify` | Northcart | Shopify | 18018 | `storefront` · commerce visual · Northcart operations | 13 | 0 |
-| M19 | `cms-wix` | Canvasite | Wix | 18019 | `canvas` · builder visual · Canvasite design room | 13 | 0 |
-| M20 | `cms-squarespace` | Gallery | Squarespace | 18020 | `gallery` · portfolio visual · Gallery curation desk | 13 | 0 |
-| M21 | `cms-joomla` | Civicline | Joomla | 18021 | `civic` · portal visual · Civicline service desk | 13 | 0 |
-| M22 | `cms-tilda` | Tilestone | Tilda | 18022 | `blocks` · builder visual · Tilestone launch board | 13 | 0 |
-| M23 | `cms-webflow` | Flowcraft | Webflow | 18023 | `technical` · builder visual · Flowcraft release canvas | 13 | 0 |
-| M24 | `cms-duda` | AgencyDock | Duda | 18024 | `agency` · portfolio visual · AgencyDock portfolio | 13 | 0 |
-| M25 | `cms-godaddy` | Launchpad | GoDaddy Website Builder | 18025 | `local` · commerce visual · Launchpad daily view | 13 | 0 |
-| M26 | `cms-drupal` | Canopy | Drupal | 18026 | `institutional` · portal visual · Canopy content governance | 13 | 0 |
-| M27 | `cms-adobe` | Experience Studio | Adobe Experience Manager | 18027 | `enterprise` · enterprise visual · Experience Studio control center | 13 | 0 |
-| M28 | `cms-google-sites` | Siteboard | Google Sites | 18028 | `team` · portal visual · Siteboard team hub | 13 | 0 |
-| M29 | `cms-lovable` | Promptpage | Lovable | 18029 | `ai` · builder visual · Promptpage build session | 13 | 0 |
-| M30 | `cms-prestashop` | Parcelshop | PrestaShop | 18030 | `retail` · commerce visual · Parcelshop retail desk | 13 | 0 |
-| M31 | `cms-bitrix` | Workgrid | Bitrix | 18031 | `business` · enterprise visual · Workgrid operations pulse | 13 | 0 |
-| M32 | `cms-weebly` | Pagelet | Weebly | 18032 | `workshop` · builder visual · Pagelet workshop | 13 | 0 |
-| M33 | `cms-typo3` | Chronicle | TYPO3 | 18033 | `tree` · enterprise visual · Chronicle editorial tree | 13 | 0 |
-| M34 | `cms-jimdo` | Quicksite | Jimdo | 18034 | `guided` · builder visual · Quicksite guided checklist | 13 | 0 |
-| M35 | `cms-opencart` | Cartline | OpenCart | 18035 | `catalog` · commerce visual · Cartline order room | 13 | 0 |
-| M36 | `cms-tiendanube` | Cloudshop | Nuvemshop/Tiendanube | 18036 | `regional` · commerce visual · Cloudshop regional desk | 13 | 0 |
-| M37 | `cms-ghost` | Nightjar | Ghost | 18037 | `publication` · edition visual · Nightjar issue desk | 13 | 0 |
-| M38 | `cms-moodle` | Coursedeck | Moodle | 18038 | `learning` · learning visual · Coursedeck teaching view | 13 | 0 |
-| M39 | `cms-mediawiki` | Commonroom | MediaWiki | 18039 | `knowledge` · knowledge visual · Commonroom knowledge desk | 13 | 0 |
-| M40 | `cms-strapi` | Fieldbase | Strapi | 18040 | `headless` · enterprise visual · Fieldbase model studio | 13 | 0 |
-| M41 | `platform-laravel` | Novadesk | Laravel | 18041 | `ops` · framework visual · Novadesk operations queue | 13 | 0 |
-| M42 | `platform-django` | Cabinet | Django | 18042 | `admin` · framework visual · Cabinet administration | 13 | 0 |
-| M43 | `platform-nextjs` | Frontmatter | Next.js | 18043 | `edge` · framework visual · Frontmatter edge studio | 13 | 0 |
-| M44 | `platform-spring` | PortalOne | Spring | 18044 | `service` · framework visual · PortalOne service console | 13 | 0 |
+| M01 | `ledger` | Ledgerly finance portal | PHP/Apache/SQLite | 18001 | `close-desk` · Evergreen close desk and a printed receivables statement | 0 | 16 |
+| M02 | `bazaar` | Morrow Market marketplace | Python/Flask | 18002 | `market-cover` · Cobalt-ink catalogue with a copperware plate and ruled lot register | 0 | 15 |
+| M03 | `relay` | Relaywork API and identity console | Node/Express | 18003 | `route-console` · Amber request inspector with history pane and response view | 0 | 12 |
+| M04 | `mirror` | Northstar Edge gateway | Go | 18004 | `route-overview` · Route inventory, persistent navigation rail, and three-hop diagram | 0 | 7 |
+| M05 | `desk` | Goodline helpdesk | Java | 18005 | `dispatch-floor` · Three-pane service dispatch desk with a case queue | 0 | 8 |
+| M06 | `ink` | Margin publishing desk | Ruby/Sinatra | 18006 | `issue-cover` · Red print cover and issue contents arranged as a publication spread | 0 | 8 |
+| M07 | `pulse` | Signalwatch live channel | Node/WS | 18007 | `broadcast-console` · Stacked radio receiver, channel lanes, and activity tape | 0 | 8 |
+| M08 | `vaultlite` | Lockbox object custody | PHP | 18008 | `custody-folio` · Light custody receipt paired with a dark action register | 0 | 9 |
+| M09 | `forge` | Foundry CI job runner | Python/FastAPI | 18009 | `pipeline-intro` · Dark CI console with a horizontal stage rail | 0 | 9 |
+| M10 | `canvas` | Kiteboard collaboration | Node/EJS | 18010 | `board-intro` · Studio sidebar beside a wide pinboard and workroom | 0 | 7 |
+| M11 | `spool` | Backlog conversion warehouse | Go | 18011 | `warehouse-entry` · Industrial dispatch marquee and station band above the job floor | 0 | 6 |
+| M12 | `atlas` | Alder & Rowe public site | Nginx/static | 18012 | `practices-intro` · Centered masthead, editorial strategy plate, and portfolio ledger | 0 | 11 |
+| M13 | `quorum` | Quorum approval operations | .NET/ASP.NET Core | 18013 | `approval-room` · Oxblood decision rail and paper approval docket | 0 | 0 |
+| M14 | `foundry` | Kilnworks build room | Python/Django/Redis | 18014 | `build-room` · Graphite build floor and four-station pipeline | 0 | 0 |
+| M15 | `cacheline` | Edgewise delivery console | Nginx/Node multi-tier cache | 18015 | `edge-overview` · Indigo network topology and full-width live telemetry | 0 | 0 |
+| M16 | `harbor` | Tidevault object storage | Rust/Axum | 18016 | `object-catalog` · Sea-green storage manifest with a right-side custody reference | 0 | 0 |
+| M17 | `cms-wordpress` | Pressroom | WordPress | 18017 | `editorial` · edition visual · Morning edition desk | 13 | 0 |
+| M18 | `cms-shopify` | Northcart | Shopify | 18018 | `storefront` · commerce visual · Northcart shipping floor | 13 | 0 |
+| M19 | `cms-wix` | Canvasite | Wix | 18019 | `canvas` · builder visual · Canvasite layout bench | 13 | 0 |
+| M20 | `cms-squarespace` | Gallery | Squarespace | 18020 | `gallery` · portfolio visual · Gallery edit and sequence | 13 | 0 |
+| M21 | `cms-joomla` | Civicline | Joomla | 18021 | `civic` · portal visual · Civicline service directory | 13 | 0 |
+| M22 | `cms-tilda` | Tilestone | Tilda | 18022 | `blocks` · builder visual · Tilestone campaign wall | 13 | 0 |
+| M23 | `cms-webflow` | Flowcraft | Webflow | 18023 | `technical` · builder visual · Flowcraft release workbench | 13 | 0 |
+| M24 | `cms-duda` | AgencyDock | Duda | 18024 | `agency` · portfolio visual · AgencyDock proofing desk | 13 | 0 |
+| M25 | `cms-godaddy` | Launchpad | GoDaddy Website Builder | 18025 | `local` · commerce visual · Launchpad booking desk | 13 | 0 |
+| M26 | `cms-drupal` | Canopy | Drupal | 18026 | `institutional` · portal visual · Canopy content register | 13 | 0 |
+| M27 | `cms-adobe` | Experience Studio | Adobe Experience Manager | 18027 | `enterprise` · enterprise visual · Experience Studio asset desk | 13 | 0 |
+| M28 | `cms-google-sites` | Siteboard | Google Sites | 18028 | `team` · portal visual · Siteboard team bulletin | 13 | 0 |
+| M29 | `cms-lovable` | Promptpage | Lovable | 18029 | `ai` · builder visual · Promptpage project bench | 13 | 0 |
+| M30 | `cms-prestashop` | Parcelshop | PrestaShop | 18030 | `retail` · commerce visual · Parcelshop fulfillment counter | 13 | 0 |
+| M31 | `cms-bitrix` | Workgrid | Bitrix | 18031 | `business` · enterprise visual · Client handoff board | 13 | 0 |
+| M32 | `cms-weebly` | Pagelet | Weebly | 18032 | `workshop` · builder visual · The Pagelet worktable | 13 | 0 |
+| M33 | `cms-typo3` | Chronicle | TYPO3 | 18033 | `tree` · enterprise visual · Chronicle release registry | 13 | 0 |
+| M34 | `cms-jimdo` | Quicksite | Jimdo | 18034 | `guided` · builder visual · Before you publish | 13 | 0 |
+| M35 | `cms-opencart` | Cartline | OpenCart | 18035 | `catalog` · commerce visual · Stock and fulfillment ledger | 13 | 0 |
+| M36 | `cms-tiendanube` | Cloudshop | Nuvemshop/Tiendanube | 18036 | `regional` · commerce visual · Cloudshop regional market desk | 13 | 0 |
+| M37 | `cms-ghost` | Nightjar | Ghost | 18037 | `publication` · edition visual · Nightjar issue book | 13 | 0 |
+| M38 | `cms-moodle` | Coursedeck | Moodle | 18038 | `learning` · learning visual · Teaching calendar | 13 | 0 |
+| M39 | `cms-mediawiki` | Commonroom | MediaWiki | 18039 | `knowledge` · knowledge visual · Editorial reference desk | 13 | 0 |
+| M40 | `cms-strapi` | Fieldbase | Strapi | 18040 | `headless` · enterprise visual · Fieldbase schema studio | 13 | 0 |
+| M41 | `platform-laravel` | Novadesk | Laravel | 18041 | `ops` · framework visual · Novadesk dispatch docket | 13 | 0 |
+| M42 | `platform-django` | Cabinet | Django | 18042 | `admin` · framework visual · Cabinet record register | 13 | 0 |
+| M43 | `platform-nextjs` | Frontmatter | Next.js | 18043 | `edge` · framework visual · Frontmatter release canvas | 13 | 0 |
+| M44 | `platform-spring` | PortalOne | Spring | 18044 | `service` · framework visual · PortalOne service topology | 13 | 0 |
 
 ## Replica objective index
 

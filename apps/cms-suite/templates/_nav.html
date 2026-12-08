@@ -1,10 +1,12 @@
 <header class="nav profile-nav">
-  <a class="brand" href="/" aria-label="{{ profile.brand }} home"><span>{{ experience.icon }}</span><b>{{ profile.brand }}</b></a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-  <nav id="nav-links" aria-label="Primary">
-    <a href="/library">{{ experience.primary }}</a>
-    <a href="/workspace">{{ experience.secondary }}</a>
-    <a href="/insights">{{ experience.tertiary }}</a>
-    <a href="{{ profile.admin_path }}">Workspace</a>
-  </nav>
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="{{ profile.brand }} home"><span aria-hidden="true">{{ experience.icon }}</span><b>{{ profile.brand }}</b></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" aria-label="Primary">
+      <a href="/library"{% if page_view == 'library' %} aria-current="page"{% endif %}>{{ experience.primary }}</a>
+      <a href="/workspace"{% if page_view == 'workspace' %} aria-current="page"{% endif %}>{{ experience.secondary }}</a>
+      <a href="/insights"{% if page_view == 'insights' %} aria-current="page"{% endif %}>{{ experience.tertiary }}</a>
+      <a href="{{ profile.admin_path }}" class="nav-workspace">Workspace</a>
+    </nav>
+  </div>
 </header>

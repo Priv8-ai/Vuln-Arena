@@ -2,7 +2,7 @@
 
 function ledger_open(string $title, string $active = '', string $description = ''): void {
     if ($description === '') {
-        $description = 'Ledgerly is the billing desk for practices that outgrew a shared workbook.';
+        $description = 'Ledgerly brings practice invoices, statements and month-end close into one billing desk.';
     }
     $titleEsc = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
     $descEsc = htmlspecialchars($description, ENT_QUOTES, 'UTF-8');
@@ -16,12 +16,12 @@ function ledger_open(string $title, string $active = '', string $description = '
     echo '<!doctype html><html lang="en" data-theme="ledger"><head>';
     echo '<meta charset="utf-8">';
     echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
-    echo '<meta name="theme-color" content="#3B4BF0">';
+    echo '<meta name="theme-color" content="#173c31">';
     echo '<title>' . $titleEsc . '</title>';
     echo '<meta name="description" content="' . $descEsc . '">';
     echo '<link rel="stylesheet" href="/static/chrome.css">';
     echo '<link rel="stylesheet" href="/style.css">';
-    echo '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'8\' fill=\'%233B4BF0\'/%3E%3Ctext x=\'16\' y=\'22\' text-anchor=\'middle\' font-family=\'Georgia\' font-size=\'16\' fill=\'white\'%3EM%3C/text%3E%3C/svg%3E">';
+    echo '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'2\' fill=\'%23173c31\'/%3E%3Ctext x=\'16\' y=\'22\' text-anchor=\'middle\' font-family=\'Georgia\' font-size=\'16\' fill=\'white\'%3EM%3C/text%3E%3C/svg%3E">';
     echo '</head><body>';
     echo '<a class="skip" href="#content">Skip to content</a>';
     echo '<nav class="site-nav" aria-label="Primary">';
@@ -43,7 +43,7 @@ function ledger_footer(): void {
   <div class="footer-inner">
     <div>
       <a class="brand" href="/"><span class="brand-mark">M</span> Ledgerly</a>
-      <p>Billing for practices that still want a person to sign the close. Invoices, statements, and the month live on one desk.</p>
+      <p>Billing and receivables for studios, advisories and firms that keep several sets of books.</p>
       <p>Harbour Works, London · West Loop, Chicago</p>
     </div>
     <div>

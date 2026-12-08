@@ -1,16 +1,76 @@
 <!doctype html>
 <html lang="en" data-theme="cacheline">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eef5ff"><meta name="description" content="Edgewise is the delivery console for fast, observable web traffic."><title>Edgewise — delivery without the blind spots</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/assets/chrome.css"><link rel="stylesheet" href="/assets/app.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11152c">
+  <meta name="description" content="The Edgewise network console tracks cache reuse, latency, and request volume.">
+  <title>Edgewise — network observatory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-nav"><a class="brand" href="/"><span class="brand-mark">E</span> Edgewise</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button><nav id="site-nav-links" class="nav-links"><a href="#network">Network</a><a href="#traffic">Traffic</a><a href="#rules">Rules</a><a href="#observability">Observability</a><a class="nav-cta" href="#traffic">Open console</a></nav></header>
-<main id="main">
-  <section class="hero mesh edge-overview"><div class="hero-grid split"><div><p class="eyebrow">Application delivery</p><h1>The edge your team can actually reason about.</h1><p class="lede">Edgewise moves traffic through a visible cache, clear rules, and an origin trace that stays attached to every request.</p><div class="hero-actions"><a class="btn btn-primary" href="#traffic">View live traffic</a><a class="btn btn-ghost" href="#rules">Inspect rules</a></div><div class="stat-row"><div class="stat"><strong id="hit-rate">—</strong><span>cache hit rate</span></div><div class="stat"><strong id="p95">—</strong><span>global p95</span></div><div class="stat"><strong id="requests">—</strong><span>requests today</span></div></div></div><div class="hero-visual map-card" aria-hidden="true"><div class="map-grid"></div><i class="node lhr"></i><i class="node iad"></i><i class="node sin"></i><svg viewBox="0 0 500 280"><path d="M90 95 C180 40 285 75 400 165"/><path d="M95 100 C165 190 275 225 402 168"/></svg><span class="label lhr-l">LHR · 18 ms</span><span class="label iad-l">IAD · 72 ms</span><span class="label sin-l">SIN · 86 ms</span></div></div></section>
-  <section class="section band" id="traffic"><div class="section-inner"><p class="eyebrow">Live request stream</p><h2>One request, every hop.</h2><p class="sub">The edge and origin expose the same trace so operators can see what was cached and what reached the application.</p><div class="trace"><div><span>12:41:08.220</span><b>GET /api/catalog</b><em>HIT · LHR</em></div><div><span>12:41:08.116</span><b>GET /api/profile</b><em>MISS · origin</em></div><div><span>12:41:07.981</span><b>POST /api/purge</b><em>204 · operator</em></div></div></div></section>
-  <section class="section" id="network"><div class="section-inner"><h2>Designed around the boundary.</h2><div class="grid-3"><article class="card feature"><h3>Explicit cache keys</h3><p>See which request parts determine reuse before a rule ships.</p></article><article class="card feature"><h3>Origin traces</h3><p>Follow normalized paths and forwarding headers to the application.</p></article><article class="card feature"><h3>Protocol lab</h3><p>Compare what the edge accepted with what the origin understood.</p></article></div></div></section>
-  <section class="section band" id="rules"><div class="section-inner pair"><div><p class="eyebrow">Response laboratory</p><h2>Preview an origin response through the edge.</h2><p class="sub">Use a value and media type to see how clients and caches interpret the result.</p></div><form class="card form-stack" action="/api/echo"><label for="value">Response body</label><input id="value" name="value" value="edge preview"><label for="type">Content type</label><input id="type" name="type" value="text/plain"><button class="btn btn-primary">Preview response</button></form></div></section>
-  <section class="section" id="observability"><div class="section-inner"><h2>Built for the incident after midnight.</h2><p class="sub">Cache status appears on every API response as <code>X-Cacheline-Cache</code>. Origin header traces are available from the diagnostics route.</p><a class="btn btn-ghost" href="/api/headers">Open request trace</a></div></section>
-</main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="/"><span class="brand-mark">E</span> Edgewise</a><p>Application delivery with a visible boundary.</p></div><div><h4>Console</h4><a href="/api/metrics">Metrics API</a><a href="/api/headers">Header trace</a></div><div><h4>Operations</h4><a href="/health">Health</a><a href="#rules">Rules</a></div></div></footer>
-<script src="/assets/chrome.js"></script><script src="/assets/app.js"></script>
-</body></html>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="wordmark" href="/"><span class="edge-mark" aria-hidden="true"></span>Edgewise</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+    <nav id="site-nav-links" aria-label="Primary">
+      <a href="#network">Network</a><a href="#traffic">Traffic</a><a href="#rules">Rules</a><a href="#observability">Observability</a>
+    </nav>
+    <a class="health-link" href="/health"><span aria-hidden="true"></span>Service health</a>
+  </header>
+  <main id="main" class="edge-overview">
+    <section class="observatory" id="network" aria-labelledby="network-title">
+      <header class="frame-head"><p>Delivery console</p><a href="#traffic">Go to live traffic <span aria-hidden="true">↓</span></a></header>
+      <div class="network-copy">
+        <h1 id="network-title">Network<br>observatory</h1>
+        <p>Watch cache reuse and response time from the edge to the origin, with the request trace ready when a change needs review.</p>
+      </div>
+      <figure class="topology">
+        <div class="topology-grid" aria-hidden="true">
+          <i class="connection connection-atlantic"></i><i class="connection connection-pacific"></i><i class="connection connection-interconnect"></i>
+          <span class="network-node node-iad"><i></i><b>IAD</b><small>Ashburn</small></span>
+          <span class="network-node node-lhr"><i></i><b>LHR</b><small>London</small></span>
+          <span class="network-node node-sin"><i></i><b>SIN</b><small>Singapore</small></span>
+        </div>
+        <figcaption>Example delivery routes <span>Ashburn · London · Singapore</span></figcaption>
+      </figure>
+    </section>
+    <section class="traffic-panel" id="traffic">
+      <div class="page-width">
+        <header class="section-head"><div><p class="eyebrow">Live telemetry</p><h2>Traffic at the edge</h2></div><a href="/api/metrics">Metrics API <span aria-hidden="true">↗</span></a></header>
+        <dl class="metrics">
+          <div><dt>Cache hit rate</dt><dd id="hit-rate">—</dd></div>
+          <div><dt>Global p95 latency</dt><dd id="p95">—</dd></div>
+          <div><dt>Requests today</dt><dd id="requests">—</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="page-width console">
+      <section class="request-room" id="observability">
+        <header class="section-head"><div><p class="eyebrow">Observability</p><h2>Read the request trace</h2></div><a href="/api/headers">Open current trace <span aria-hidden="true">↗</span></a></header>
+        <p class="muted">These example entries show how reused responses and origin requests appear side by side.</p>
+        <ul class="trace" aria-label="Example request entries">
+          <li><span>09:24:37.104</span><b>GET /catalog</b><em>HIT · LHR</em></li>
+          <li><span>09:24:36.810</span><b>GET /availability</b><em>MISS · origin</em></li>
+          <li><span>09:24:35.062</span><b>GET /assets/menu.css</b><em>HIT · SIN</em></li>
+        </ul>
+        <p class="trace-note">API responses carry the cache decision in <code>X-Cacheline-Cache</code>.</p>
+      </section>
+      <section class="rule-console" id="rules">
+        <p class="eyebrow">Rule workbench</p>
+        <h2>Preview a response</h2>
+        <p class="muted">Check the body and media type a client will receive from the origin.</p>
+        <form action="/api/echo">
+          <label for="value">Response body</label><input id="value" name="value" value="edge preview">
+          <label for="type">Content type</label><input id="type" name="type" value="text/plain">
+          <button type="submit">Preview response <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="page-width colophon"><a href="/">Edgewise</a><a href="/api/metrics">Metrics API</a><a href="/api/headers">Header trace</a><a href="/health">Service health</a></footer>
+  <script src="/assets/chrome.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

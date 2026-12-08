@@ -154,24 +154,34 @@ func render(w http.ResponseWriter, title, desc, active, main string) {
 }
 
 func home(w http.ResponseWriter, r *http.Request) {
-	render(w, "Backlog", "File conversion warehouse. Jobs wait on the floor until a worker takes them.", "/", `
+	render(w, "Backlog", "Backlog is the dispatch floor for file conversion and transfer jobs.", "/", `
 <section class="hero warehouse-entry">
-  <div class="hero-grid">
-    <div>
-      <p class="bay">Bay 4 · Aisle C</p>
-      <h1>The floor where files wait.</h1>
-      <p class="lede">Backlog is the conversion warehouse. A job sits on the board until a worker takes it: convert, host check, read, fetch, or zip.</p>
+  <div class="hero-grid dispatch-entry">
+    <div class="dispatch-intro">
+      <p class="bay">Dispatch floor / Bay 4</p>
+      <h1>The shift starts at the board.</h1>
+      <p class="lede">Backlog gives the crew one place to start a conversion, check the host, or find a file before the next handover.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/convert?cmd=">Convert</a>
         <a class="btn btn-ghost" href="/hostcheck">Host check</a>
       </div>
     </div>
+    <aside class="dispatch-map" aria-labelledby="dispatch-map-title">
+      <h2 id="dispatch-map-title">Floor stations</h2>
+      <dl>
+        <div><dt>Intake</dt><dd>Fetch inbound objects</dd></div>
+        <div><dt>Processing</dt><dd>Queue conversion work</dd></div>
+        <div><dt>Inventory</dt><dd>Read files and listings</dd></div>
+      </dl>
+    </aside>
   </div>
 </section>
-<section class="section" style="padding-top:0">
+<section class="section dispatch-board">
   <div class="section-inner">
+    <h2>Job board</h2>
+    <p class="dispatch-caption">Choose a station to open its work view.</p>
     <div class="floor" id="board">
-      <div class="floor-h"><span>Job</span><span>What the worker does</span><span>State</span></div>
+      <div class="floor-h"><span>Job</span><span>Worker route</span><span>State</span></div>
       <a class="job" href="/convert?cmd="><span><span class="lamp"></span>CONVERT</span><span>/convert?cmd=</span><span>waiting</span></a>
       <a class="job" href="/hostcheck"><span><span class="lamp"></span>HOST</span><span>/hostcheck</span><span>check</span></a>
       <a class="job" href="/read?name="><span><span class="lamp"></span>READ</span><span>/read?name=</span><span>object</span></a>

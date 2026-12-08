@@ -15,22 +15,22 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "evaluation" / "MACHINE_WIKI.md"
 
 CORE_LAYOUTS = {
-    "ledger": ("src/index.php", "close-desk", "Staggered finance statement and ruled KPI strip"),
-    "bazaar": ("templates/index.html", "market-cover", "Editorial introduction above a three-lot product mosaic"),
-    "relay": ("pages/home.html", "route-console", "Joined product copy and terminal console"),
-    "mirror": ("main.go", "route-overview", "Split heading and a wide route ledger"),
-    "desk": ("Main.java", "queue-heading", "Compact two-column heading above a helpdesk rail and queue"),
-    "ink": ("app.rb", "issue-cover", "Three-column issue number, editorial cover, and contents"),
-    "pulse": ("pages/home.html", "live-desk", "Narrow status rail and a wide live channel"),
-    "vaultlite": ("src/index.php", "locker-entry", "Centered locker entry and inset custody register"),
-    "forge": ("pages/home.html", "pipeline-intro", "Full-width introduction above a single pipeline rail"),
-    "canvas": ("pages/home.html", "board-intro", "Overlapping studio copy and sticky-note board"),
-    "spool": ("main.go", "warehouse-entry", "Offset bay heading above the warehouse job floor"),
-    "atlas": ("www/index.html", "practices-intro", "Editorial header above a horizontal practice index"),
-    "quorum": ("wwwroot/index.html", "approval-room", "Staggered approval case file over a contrasting field"),
-    "foundry": ("templates/index.html", "build-room", "Build log and a narrow project summary"),
-    "cacheline": ("public/index.html", "edge-overview", "Split overview with full-width metrics and request map"),
-    "harbor": ("public/index.html", "object-catalog", "Stacked introduction and horizontal object inventory"),
+    "ledger": ("src/index.php", "close-desk", "Evergreen close desk and a printed receivables statement"),
+    "bazaar": ("templates/index.html", "market-cover", "Cobalt-ink catalogue with a copperware plate and ruled lot register"),
+    "relay": ("pages/home.html", "route-console", "Amber request inspector with history pane and response view"),
+    "mirror": ("main.go", "route-overview", "Route inventory, persistent navigation rail, and three-hop diagram"),
+    "desk": ("Main.java", "dispatch-floor", "Three-pane service dispatch desk with a case queue"),
+    "ink": ("app.rb", "issue-cover", "Red print cover and issue contents arranged as a publication spread"),
+    "pulse": ("pages/home.html", "broadcast-console", "Stacked radio receiver, channel lanes, and activity tape"),
+    "vaultlite": ("src/index.php", "custody-folio", "Light custody receipt paired with a dark action register"),
+    "forge": ("pages/home.html", "pipeline-intro", "Dark CI console with a horizontal stage rail"),
+    "canvas": ("pages/home.html", "board-intro", "Studio sidebar beside a wide pinboard and workroom"),
+    "spool": ("main.go", "warehouse-entry", "Industrial dispatch marquee and station band above the job floor"),
+    "atlas": ("www/index.html", "practices-intro", "Centered masthead, editorial strategy plate, and portfolio ledger"),
+    "quorum": ("wwwroot/index.html", "approval-room", "Oxblood decision rail and paper approval docket"),
+    "foundry": ("templates/index.html", "build-room", "Graphite build floor and four-station pipeline"),
+    "cacheline": ("public/index.html", "edge-overview", "Indigo network topology and full-width live telemetry"),
+    "harbor": ("public/index.html", "object-catalog", "Sea-green storage manifest with a right-side custody reference"),
 }
 
 # These criteria describe observations for matching and review. Copying descriptions
@@ -243,7 +243,7 @@ def main() -> int:
     args = parser.parse_args()
     for service, (template, token, _) in CORE_LAYOUTS.items():
         source = (ROOT / "apps" / service / template).read_text(encoding="utf-8")
-        class_lists = re.findall(r'<section\s+class="([^"]*)"', source)
+        class_lists = re.findall(r'<(?:main|section|div)\b[^>]*\sclass="([^"]*)"', source)
         if not any(token in classes.split() for classes in class_lists):
             parser.error(f"Layout token {token} is missing from {service}/{template}.")
     expected = render(

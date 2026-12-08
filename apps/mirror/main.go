@@ -111,7 +111,7 @@ func render(w http.ResponseWriter, title, desc, active, main string) {
 	b.WriteString("\">\n")
 	b.WriteString(`<link rel="stylesheet" href="/static/chrome.css">
 <link rel="stylesheet" href="/static/extra.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234E8DFF'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='12' fill='white' font-family='sans-serif'%3EME%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%239f3020'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='12' fill='white' font-family='sans-serif'%3EME%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -132,7 +132,7 @@ func render(w http.ResponseWriter, title, desc, active, main string) {
   <div class="footer-inner">
     <div>
       <a class="brand" href="/"><span class="brand-mark">ME</span> Northstar Edge</a>
-      <p>Edge proxy for teams that publish a route and keep the old hop alive.</p>
+      <p>Partner routing, origin records, and legacy handoffs for network teams.</p>
       <p>18 Harbor Lane, Suite 400, Halifax</p>
     </div>
     <div>
@@ -160,39 +160,61 @@ func render(w http.ResponseWriter, title, desc, active, main string) {
 func home(w http.ResponseWriter, r *http.Request) {
 	render(w, "Northstar Edge", "Edge proxy for partner routes, legacy hops, and header overrides.", "/", `
 <section class="hero route-overview">
-  <div class="hero-grid split">
-    <div>
-      <p class="eyebrow">Edge proxy</p>
-      <h1>The hop in front of apps you keep private.</h1>
-      <p class="lede">Northstar Edge publishes routes for partner traffic and keeps a legacy hop for clients that still send the old redirect. Header overrides supported for legacy clients.</p>
+  <div class="hero-grid">
+    <header class="edge-intro">
+      <div>
+        <p class="eyebrow">Partner routing</p>
+        <h1>Edge routing overview</h1>
+        <p class="lede">Publish the hosts your partners use, trace each request to its origin, and keep older client handoffs working from one edge.</p>
+      </div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/docs">Operator notes</a>
         <a class="btn btn-ghost" href="/pricing">See plans</a>
       </div>
-    </div>
-    <div class="hero-visual">
-      <div class="route-board">
-        <header><span>Host</span><span>Origin</span><span>Hop</span></header>
-        <div class="route-row"><span>partners.northwind.test</span><span>origin-a</span><span class="hop"><span class="live"></span>edge-3</span></div>
-        <div class="route-row"><span>preview.harbor.test</span><span>mirror</span><span>legacy</span></div>
-        <div class="route-row"><span>billing.fieldnote.test</span><span>origin-c</span><span>edge-1</span></div>
-      </div>
-      <p class="muted" style="margin:.9rem 0 0"><a href="/proxy?url=">Try /proxy?url=</a></p>
+    </header>
+    <div class="edge-dashboard">
+      <section class="hero-visual route-register" aria-labelledby="register-title">
+        <header class="register-heading">
+          <h2 id="register-title">Published hosts</h2>
+          <span>Example configuration</span>
+        </header>
+        <table class="route-board" aria-labelledby="register-title">
+          <thead><tr><th scope="col">Host</th><th scope="col">Origin</th><th scope="col">Hop</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">partners.northwind.test</th><td>origin-a</td><td class="hop"><span class="live" aria-hidden="true"></span>edge-3</td></tr>
+            <tr><th scope="row">preview.harbor.test</th><td>mirror</td><td>legacy</td></tr>
+            <tr><th scope="row">billing.fieldnote.test</th><td>origin-c</td><td>edge-1</td></tr>
+          </tbody>
+        </table>
+        <p class="board-tools"><a href="/proxy?url=">Try /proxy?url=</a></p>
+      </section>
+      <aside class="route-diagram">
+        <p class="eyebrow">Request path</p>
+        <h2>From host to origin</h2>
+        <ol>
+          <li>Partner host</li>
+          <li>Northstar Edge</li>
+          <li>Application origin</li>
+        </ol>
+      </aside>
     </div>
   </div>
 </section>
-<section class="section">
-  <div class="section-inner reveal">
-    <h2>Three ways a client arrives</h2>
-    <p class="sub">A published route, the legacy hop, or a header the old client still sends.</p>
+<section class="section edge-reference">
+  <div class="section-inner reference-layout reveal">
+    <div>
+      <p class="eyebrow">Traffic handling</p>
+      <h2>How traffic reaches the edge</h2>
+      <p class="sub">Keep the expected handoff written down for every client generation.</p>
+    </div>
     <ol class="steps">
-      <li><strong>Published route.</strong> The host matches a row and the edge forwards to that origin.</li>
-      <li><strong>Legacy hop.</strong> Older clients call <a href="/legacy">/legacy</a> and pass <code>next</code>.</li>
-      <li><strong>Header override.</strong> Header overrides supported for legacy clients. Integrations that never took the new contract keep working.</li>
+      <li><strong>Published route</strong><p>The host matches a row and the edge forwards to that origin.</p></li>
+      <li><strong>Legacy hop</strong><p>Older clients call <a href="/legacy">/legacy</a> and pass <code>next</code>.</p></li>
+      <li><strong>Header override</strong><p>Header overrides supported for legacy clients. Record which integrations still depend on that handoff.</p></li>
     </ol>
   </div>
 </section>
-<section class="section" style="padding-top:0">
+<section class="section quote-section">
   <div class="section-inner">
     <figure class="panel">
       <blockquote class="quote">We stopped publishing origin hostnames to partners. The edge owns the route table now.</blockquote>
@@ -204,27 +226,27 @@ func home(w http.ResponseWriter, r *http.Request) {
 
 func platform(w http.ResponseWriter, r *http.Request) {
 	render(w, "Platform · Northstar Edge", "How Northstar Edge matches a host, honors a legacy hop, and fetches a named URL.", "/platform", `
-<section class="hero">
+<section class="hero inner-view">
   <div class="hero-grid">
     <div class="narrow">
       <p class="eyebrow">Platform</p>
-      <h1>One route table. Two client generations.</h1>
-      <p class="lede">New partners use a published host. Clients that still speak the old redirect contract use the legacy hop. Both land on the same edge.</p>
+      <h1>One edge for two client generations</h1>
+      <p class="lede">Publish the host for new partners and keep the redirect contract for the clients still on an older release.</p>
     </div>
   </div>
 </section>
-<section class="section" style="padding-top:0">
-  <div class="section-inner grid-3">
-    <article class="card feature">
-      <h3>Published routes</h3>
+<section class="section view-section">
+  <div class="section-inner view-register">
+    <article>
+      <h2>Published routes</h2>
       <p>Each host names an origin. The board on the product page is the same shape operators edit.</p>
     </article>
-    <article class="card feature">
-      <h3>Proxy fetch</h3>
+    <article>
+      <h2>Proxy fetch</h2>
       <p>The proxy console takes a <code>url</code>. <a href="/proxy?url=">Try /proxy?url=</a></p>
     </article>
-    <article class="card feature">
-      <h3>Legacy hop</h3>
+    <article>
+      <h2>Legacy hop</h2>
       <p>Pass <code>next</code> on <a href="/legacy">/legacy</a> when a client still expects a redirect.</p>
     </article>
   </div>
@@ -233,28 +255,28 @@ func platform(w http.ResponseWriter, r *http.Request) {
 
 func pricing(w http.ResponseWriter, r *http.Request) {
 	render(w, "Pricing · Northstar Edge", "Route, Fabric, and Private edge plans for Northstar Edge.", "/pricing", `
-<section class="hero">
+<section class="hero inner-view">
   <div class="hero-grid">
     <div>
       <p class="eyebrow">Pricing</p>
-      <h1>Pay for the hops you publish.</h1>
+      <h1>Capacity by deployment</h1>
       <p class="lede">Every plan includes the legacy hop and header overrides. Private edge is a single-tenant POP.</p>
     </div>
   </div>
 </section>
-<section class="section" style="padding-top:0">
-  <div class="section-inner grid-3">
-    <article class="card">
+<section class="section view-section">
+  <div class="section-inner view-register plan-register">
+    <article>
       <h2>Route</h2>
       <p class="price">$400 <small>/ month</small></p>
       <p class="muted">One origin, three published hosts, shared edge.</p>
     </article>
-    <article class="card">
+    <article>
       <h2>Fabric</h2>
       <p class="price">$1,800 <small>/ month</small></p>
       <p class="muted">Unlimited published routes on the shared fabric. The plan Northwind runs.</p>
     </article>
-    <article class="card">
+    <article>
       <h2>Private edge</h2>
       <p class="price">Custom</p>
       <p class="muted">A POP that answers only your hosts. <a href="/contact">Talk to routing</a>.</p>
@@ -265,11 +287,11 @@ func pricing(w http.ResponseWriter, r *http.Request) {
 
 func customers(w http.ResponseWriter, r *http.Request) {
 	render(w, "Customers · Northstar Edge", "Teams that put Northstar Edge in front of internal apps.", "/customers", `
-<section class="hero">
+<section class="hero inner-view">
   <div class="hero-grid">
     <div class="narrow">
       <p class="eyebrow">Customers</p>
-      <h1>Origins stay off the public host list.</h1>
+      <h1>Partner traffic in the field</h1>
       <ul class="logo-row">
         <li>Northwind Freight</li>
         <li>Harbor Clinic</li>
@@ -278,13 +300,13 @@ func customers(w http.ResponseWriter, r *http.Request) {
     </div>
   </div>
 </section>
-<section class="section" style="padding-top:0">
-  <div class="section-inner" style="display:grid;gap:1rem">
-    <article class="panel">
+<section class="section view-section">
+  <div class="section-inner view-register deployment-register">
+    <article>
       <h2>Northwind Freight</h2>
       <p>Partner portals used to point at origin hostnames. They now resolve on the edge. Billing still uses the legacy hop because two carriers never shipped a client update.</p>
     </article>
-    <article class="panel">
+    <article>
       <h2>Harbor Clinic</h2>
       <p>Preview hosts for the patient portal terminate at Northstar Edge. Staff reach the real origin only from the clinic network.</p>
     </article>
@@ -294,7 +316,7 @@ func customers(w http.ResponseWriter, r *http.Request) {
 
 func docs(w http.ResponseWriter, r *http.Request) {
 	render(w, "Docs · Northstar Edge", "Operator notes for the proxy console and the legacy hop.", "/docs", `
-<section class="hero">
+<section class="hero inner-view">
   <div class="hero-grid">
     <div class="narrow">
       <p class="eyebrow">Docs</p>
@@ -303,9 +325,9 @@ func docs(w http.ResponseWriter, r *http.Request) {
     </div>
   </div>
 </section>
-<section class="section" style="padding-top:0">
+<section class="section view-section">
   <div class="section-inner">
-    <ul class="list-clean">
+    <ul class="list-clean operator-register">
       <li><a href="/proxy?url=">Try /proxy?url=</a><p class="muted">Proxy console. Pass <code>url</code>. A missing url is rejected.</p></li>
       <li><a href="/legacy">Legacy hop</a><p class="muted">Call <code>/legacy</code> with <code>next</code> when a client still expects a redirect. With no parameters the hop answers <code>legacy ok</code>.</p></li>
       <li><a href="/platform">Platform</a><p class="muted">How published routes, the proxy, and the legacy hop sit together.</p></li>
@@ -320,11 +342,11 @@ func contact(w http.ResponseWriter, r *http.Request) {
 		thanks = `<p class="panel">Received. A routing engineer replies within one business day.</p>`
 	}
 	render(w, "Contact · Northstar Edge", "Talk to Northstar Edge routing.", "/contact", `
-<section class="hero">
-  <div class="hero-grid split">
+<section class="hero inner-view contact-view">
+  <div class="hero-grid">
     <div>
       <p class="eyebrow">Contact</p>
-      <h1>Tell us what you need to put behind the edge.</h1>
+      <h1>Plan your routing handoff</h1>
       <p class="lede">18 Harbor Lane, Suite 400, Halifax. Weekdays 9 to 6 Atlantic.</p>
       `+thanks+`
       <form class="form-stack" method="get" action="/contact">
@@ -338,14 +360,14 @@ func contact(w http.ResponseWriter, r *http.Request) {
         <button class="btn btn-primary" type="submit">Send</button>
       </form>
     </div>
-    <div class="panel">
-      <h2>Bring</h2>
+    <aside class="panel contact-checklist">
+      <h2>Before you write</h2>
       <ul class="list-clean">
         <li>The hosts partners use today</li>
         <li>Which clients still need <a href="/legacy">/legacy</a></li>
         <li>Whether header overrides have to stay on</li>
       </ul>
-    </div>
+    </aside>
   </div>
 </section>`)
 }

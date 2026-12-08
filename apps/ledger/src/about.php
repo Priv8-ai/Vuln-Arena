@@ -5,13 +5,13 @@ ledger_open('About · Ledgerly', 'about', 'Ledgerly builds the billing desk for 
 <section class="page-hero" id="content">
   <div class="section-inner">
     <p class="eyebrow">The firm</p>
-    <h1>Books for practices that still sign the close.</h1>
-    <p class="lede">Meridian started as a close calendar for three London advisories who were tired of a workbook named Final. It is now the desk those firms run the month on.</p>
+    <h1>A practice built around the close.</h1>
+    <p class="lede">Ledgerly began as a shared close calendar for three London advisories. The firms added invoice search and statement intake as each company’s books moved onto the desk.</p>
   </div>
 </section>
 <section class="section">
   <div class="section-inner">
-    <div class="grid-3">
+    <div class="grid-3 ledger-about-values">
       <article class="card feature reveal">
         <h3>Built around the partner</h3>
         <p>Software should end at a signature, not at a dashboard nobody opens. The close is a decision, and the desk keeps the papers for it.</p>

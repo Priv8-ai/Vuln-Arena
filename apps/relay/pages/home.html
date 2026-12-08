@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1B1B21">
+<meta name="theme-color" content="#201b19">
 <meta name="description" content="Relaywork is the API console for notes, GraphQL, and service health on a private network.">
 <title>Relaywork — API console for internal platforms</title>
 <link rel="stylesheet" href="/assets/chrome.css">
@@ -22,74 +22,80 @@
     <a class="nav-cta" href="/docs">Open the console</a>
   </nav>
 </header>
-<main id="main">
-  <section class="hero console route-console">
-    <div class="hero-grid split">
+<main id="main" class="relay-home">
+  <section class="route-console" aria-labelledby="console-title">
+    <header class="console-intro">
       <div>
-        <h1>The console your internal APIs already answer to.</h1>
-        <p class="lede">Relaywork is the dark window platform teams leave open: sessions, notes, a GraphQL pane, and a health check on one host.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/docs">Read the routes</a>
-          <a class="btn btn-ghost" href="/product">See the product</a>
+        <p class="eyebrow">Internal API console</p>
+        <h1 id="console-title">Inspect a request.</h1>
+        <p class="lede">Follow sessions, notes, and GraphQL calls from request to response on a single private host.</p>
+      </div>
+      <div class="console-actions">
+        <a class="btn btn-primary" href="/docs">Read the routes <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/product">See the product <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <figure class="request-inspector">
+      <figcaption><strong>Request inspector</strong><span>Example trace</span></figcaption>
+      <div class="inspector-body">
+        <div class="request-history">
+          <h2>Request history</h2>
+          <ul>
+            <li><code class="method">POST</code><code>/auth/login</code><span>200</span></li>
+            <li><code class="method">GET</code><code>/api/notes/2</code><span>200</span></li>
+            <li><code class="method">POST</code><code>/graphql</code><span>200</span></li>
+            <li class="current-request"><code class="method">GET</code><code>/health</code><span>200</span></li>
+          </ul>
         </div>
-        <div class="stat-row">
-          <div class="stat"><strong>1</strong><span>process</span></div>
-          <div class="stat"><strong>6</strong><span>routes</span></div>
-          <div class="stat"><strong>HS256</strong><span>sessions</span></div>
+        <div class="request-detail">
+          <h2><code>GET /health</code></h2>
+          <div class="response-status">
+            <span><i aria-hidden="true"></i> 200 OK</span>
+            <code>application/json</code>
+          </div>
+          <div class="response-body">
+            <h3>Response body</h3>
+            <pre><code>{
+  <span class="json-key">&quot;ok&quot;</span>: <span class="json-literal">true</span>
+}</code></pre>
+          </div>
         </div>
       </div>
-      <div class="hero-visual terminal reveal" aria-hidden="true">
-        <div class="term-bar"><span class="dot on"></span><span class="dot"></span><span class="dot"></span> relay — session</div>
-        <pre>POST /auth/login
-<span class="ok">← 200</span>  <span class="dim">token issued</span>
-
-GET /api/notes/2
-<span class="ok">← 200</span>  <span class="dim">owner, body</span>
-
-POST /graphql
-<span class="ok">← 200</span>  <span class="dim">data</span>
-
-GET /health
-<span class="ok">← 200</span>  <span class="dim">{ ok: true }</span></pre>
-      </div>
-    </div>
+      <dl class="inspector-meta">
+        <div><dt>Process</dt><dd>1</dd></div>
+        <div><dt>Routes</dt><dd>6</dd></div>
+        <div><dt>Sessions</dt><dd>HS256</dd></div>
+      </dl>
+    </figure>
   </section>
-  <section class="section" id="routes">
-    <div class="section-inner">
-      <h2>Routes on this host</h2>
-      <p class="sub">The console and your scripts share the same list. Nothing here is a second gateway.</p>
-      <ul class="list-clean mono api-index">
-        <li>POST /auth/login {"user","pass"}</li>
-        <li>GET /api/notes/:id</li>
-        <li>POST /api/profile</li>
-        <li>POST /graphql</li>
-        <li>POST /api/merge</li>
-        <li>GET /health</li>
-      </ul>
-    </div>
+
+  <section class="route-directory" id="routes" aria-labelledby="directory-title">
+    <header>
+      <p class="eyebrow">API directory</p>
+      <h2 id="directory-title">Routes on this host</h2>
+      <p class="lede">Use the same base URL for service calls and the console.</p>
+    </header>
+    <ul class="list-clean mono api-index">
+      <li>POST /auth/login {&quot;user&quot;,&quot;pass&quot;}</li>
+      <li>GET /api/notes/:id</li>
+      <li>POST /api/profile</li>
+      <li>POST /graphql</li>
+      <li>POST /api/merge</li>
+      <li>GET /health</li>
+    </ul>
   </section>
-  <section class="section" style="padding-top:0">
-    <div class="section-inner">
-      <h2>What the console is for</h2>
-      <p class="sub">Three jobs, kept in the order operators actually do them.</p>
-      <div class="grid-3">
-        <article class="card feature">
-          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-          <h3>A session, then the call</h3>
-          <p>Login returns a bearer token. Notes, profile, and GraphQL all expect that header.</p>
-        </article>
-        <article class="card feature">
-          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-          <h3>Notes that stay with an owner</h3>
-          <p>Each note records who it belongs to. Fetch by id when a service needs the body.</p>
-        </article>
-        <article class="card feature">
-          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-          <h3>Health before you page anyone</h3>
-          <p>GET /health is the quiet check. Operators can ask the same route for a longer view.</p>
-        </article>
-      </div>
-    </div>
+
+  <section class="operator-guide" aria-labelledby="operator-title">
+    <header>
+      <h2 id="operator-title">On-call workflow</h2>
+      <p class="lede">Pick up a request where the previous shift left it.</p>
+    </header>
+    <ol class="steps">
+      <li><strong>Open a session</strong> Use the bearer token returned at login for calls that require a session.</li>
+      <li><strong>Read the handoff note</strong> Fetch a note by ID to see its owner and message together.</li>
+      <li><strong>Check service health</strong> Read the health response before escalating a service issue.</li>
+    </ol>
   </section>
 </main>
 <footer class="site-footer">

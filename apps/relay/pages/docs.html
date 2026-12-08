@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1B1B21">
+<meta name="theme-color" content="#201b19">
 <meta name="description" content="Relaywork API reference for login, notes, profile, GraphQL, merge, and health.">
 <title>Docs — Relaywork</title>
 <link rel="stylesheet" href="/assets/chrome.css">
@@ -22,9 +22,18 @@
     <a class="nav-cta" href="#login">Try login</a>
   </nav>
 </header>
-<main class="page" id="main">
-  <h1>API reference</h1>
-  <p class="lede">Base URL is this host. Send JSON. Send the bearer token from login on every route that asks for a session.</p>
+<main class="page docs-view" id="main">
+  <header class="doc-heading">
+    <p class="eyebrow">Developer reference</p>
+    <h1>API reference</h1>
+    <p class="lede">This host is the base URL. Send JSON and use the bearer token returned at login on routes that require a session.</p>
+  </header>
+  <div class="doc-layout">
+    <nav class="doc-outline" aria-label="On this page">
+      <a href="#routes">Route list</a>
+      <a href="#login">Login</a>
+    </nav>
+    <div class="doc-content">
   <h2 id="routes">Route list</h2>
   <ul class="list-clean mono api-index">
     <li>POST /auth/login {"user","pass"}</li>
@@ -58,6 +67,8 @@
 
   <h2>Health</h2>
   <p><a href="/health">GET /health</a> returns <code>{ "ok": true }</code> for the checker.</p>
+    </div>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">

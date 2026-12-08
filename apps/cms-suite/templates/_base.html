@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-layout="{{ experience.layout }}" style="--accent:{{ profile.accent }};--accent-2:{{ experience.accent2 }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ experience.summary }}">
+  <meta name="theme-color" content="{{ profile.accent }}">
+  <title>{% block title %}{{ profile.brand }}{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/experience.css">
+  <link rel="stylesheet" href="/static/profiles-first.css">
+  <link rel="stylesheet" href="/static/profiles-second.css">
+</head>
+<body class="{% if page_view != 'home' %}product-page{% endif %}" data-view="{{ page_view }}" data-category="{{ profile.category }}" data-layout="{{ experience.layout }}" data-font="{{ experience.font }}">
+<a class="skip" href="#main">Skip to content</a>
+{% include "_nav.html" %}
+{% block content %}{% endblock %}
+{% include "_footer.html" %}
+<script src="/static/app.js" defer></script>
+</body>
+</html>

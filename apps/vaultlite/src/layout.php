@@ -19,7 +19,7 @@ function vault_open(string $title, string $active = '', string $description = ''
     echo '<!doctype html><html lang="en" data-theme="vaultlite"><head>';
     echo '<meta charset="utf-8">';
     echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
-    echo '<meta name="theme-color" content="#0B0B0C">';
+    echo '<meta name="theme-color" content="#10151F">';
     echo '<title>' . $titleEsc . '</title>';
     echo '<meta name="description" content="' . $descEsc . '">';
     echo '<link rel="stylesheet" href="/assets/chrome.css">';
@@ -27,7 +27,7 @@ function vault_open(string $title, string $active = '', string $description = ''
     echo '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'6\' fill=\'%23C9A96A\'/%3E%3Ctext x=\'16\' y=\'22\' text-anchor=\'middle\' font-family=\'Georgia\' font-size=\'16\' fill=\'%2314110A\'%3EV%3C/text%3E%3C/svg%3E">';
     echo '</head><body>';
     echo '<a class="skip" href="#content">Skip to content</a>';
-    echo '<nav class="site-nav" aria-label="Primary">';
+    echo '<nav class="site-nav custody-nav" aria-label="Primary">';
     echo '<a class="brand" href="/"><span class="brand-mark">V</span> Lockbox</a>';
     echo '<div class="nav-links">';
     foreach ($items as $key => $item) {

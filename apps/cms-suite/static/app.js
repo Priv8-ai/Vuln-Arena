@@ -1,11 +1,18 @@
 (() => {
   const button = document.querySelector('.menu');
   const nav = document.getElementById('nav-links');
-  if (button && nav) button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') !== 'true';
-    button.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('open', open);
-  });
+  if (button && nav) {
+    const setMenu = open => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+    };
+    button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+    button.closest('.nav').addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
+      setMenu(false);
+      button.focus();
+    });
+  }
 
   const search = document.querySelector('.collection-toolbar input[type="search"]');
   if (search) {

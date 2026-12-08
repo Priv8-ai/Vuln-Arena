@@ -1,36 +1,78 @@
 (() => {
-  const grid = document.querySelector('#machine-grid');
+  const directory = document.querySelector('#machine-grid');
+  const matrix = document.querySelector('#machine-matrix');
   const search = document.querySelector('#search');
   const tabs = [...document.querySelectorAll('[data-tier]')];
   const live = document.querySelector('.live');
   const liveCount = document.querySelector('#live-count');
+  const visibleCount = document.querySelector('#visible-count');
   const checkButton = document.querySelector('#check-all');
-  let data = [];
+  const availability = new Map();
+  let targets = [];
   let activeTier = 'all';
+  let checking = false;
 
-  const domainFor = (target) => {
-    const hostsMode = location.hostname.endsWith('.test');
-    return hostsMode ? target.hosts_url : target.domain_url;
-  };
+  const domainFor = (target) => location.hostname.endsWith('.test') ? target.hosts_url : target.domain_url;
+  const statusFor = (target) => availability.get(target.service) || 'unchecked';
 
-  const card = (target) => `
-    <article class="machine" data-service="${target.service}" style="--machine-accent:${target.accent}">
-      <header><span class="machine-id">${target.machine_id} / ${target.tier.toUpperCase()}</span><span class="machine-status"><i></i><b>unchecked</b></span></header>
-      <h3>${target.product}</h3><p>${target.family} · ${target.stack}</p>
-      <dl><div><dt>Layout</dt><dd>${target.layout}</dd></div><div><dt>Objectives</dt><dd>${target.accepted_objectives} accepted</dd></div></dl>
-      <footer><span>${target.service}</span><a href="${domainFor(target)}">Open machine →</a></footer>
-    </article>`;
+  function node(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  function filtered() {
+    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    return targets.filter((target) => {
+      const identity = [target.machine_id, target.service, target.product, target.family, target.stack, target.layout].join(' ').toLowerCase();
+      return (activeTier === 'all' || target.tier === activeTier) && terms.every((term) => identity.includes(term));
+    });
+  }
+
+  function card(target) {
+    const state = statusFor(target);
+    const article = node('article', state === 'reachable' ? 'machine reachable' : 'machine');
+    article.dataset.service = target.service;
+    article.dataset.status = state;
+    const identity = node('div');
+    identity.append(node('h3', null, target.product), node('p', null, target.stack));
+    const metadata = node('div', 'machine-meta');
+    const status = node('div', 'machine-status');
+    const statusMark = node('i');
+    statusMark.setAttribute('aria-hidden', 'true');
+    status.append(statusMark, node('b', null, state));
+    metadata.append(status, node('p', null, `${target.accepted_objectives} accepted objectives`));
+    const link = node('a', null, 'Open →');
+    link.href = domainFor(target);
+    link.setAttribute('aria-label', `Open ${target.product}`);
+    article.append(node('span', 'machine-id', target.machine_id), identity, metadata, link);
+    return article;
+  }
+
+  function mapCell(target) {
+    const state = statusFor(target);
+    const link = node('a', null, target.machine_id.slice(1));
+    link.href = domainFor(target);
+    link.dataset.status = state;
+    link.title = `${target.machine_id} · ${target.product} · ${state}`;
+    link.setAttribute('aria-label', link.title);
+    return link;
+  }
 
   function render() {
-    const query = search.value.trim().toLowerCase();
-    const filtered = data.filter((target) => (activeTier === 'all' || target.tier === activeTier) &&
-      [target.machine_id, target.service, target.product, target.family, target.stack, target.layout].join(' ').toLowerCase().includes(query));
-    grid.innerHTML = filtered.length ? filtered.map(card).join('') : '<div class="empty">No machines match this view.</div>';
+    const visible = filtered();
+    const reachable = visible.filter((target) => statusFor(target) === 'reachable').length;
+    directory.replaceChildren(...(visible.length ? visible.map(card) : [node('p', 'empty', 'No machines match the current filters.')]));
+    matrix.replaceChildren(...targets.map(mapCell));
+    visibleCount.textContent = `${visible.length} of ${targets.length} machines`;
+    liveCount.textContent = checking ? 'Checking machines' : `${reachable}/${visible.length} reachable`;
+    live.classList.toggle('ready', visible.length > 0 && reachable === visible.length);
+    checkButton.disabled = checking || visible.length === 0;
+    checkButton.textContent = checking ? 'Checking…' : 'Check reachability';
   }
 
   async function ping(target) {
-    const element = grid.querySelector(`[data-service="${target.service}"]`);
-    if (!element) return false;
     let reachable = false;
     try {
       const response = await fetch(new URL('/_arena/reachability', domainFor(target)), {
@@ -39,37 +81,39 @@
       });
       reachable = response.ok;
     } catch (_) {
-      // A connection, CORS, redirect or timeout failure leaves the target offline.
+      // A network, CORS, redirect, or timeout failure leaves the target offline.
     }
-    element.classList.toggle('reachable', reachable);
-    element.querySelector('.machine-status b').textContent = reachable ? 'reachable' : 'offline';
-    return reachable;
+    availability.set(target.service, reachable ? 'reachable' : 'offline');
   }
 
-  async function checkAll() {
-    checkButton.disabled = true;
-    checkButton.textContent = 'Checking…';
-    const visible = data.filter((target) => grid.querySelector(`[data-service="${target.service}"]`));
-    const results = await Promise.all(visible.map(ping));
-    const count = results.filter(Boolean).length;
-    liveCount.textContent = `${count}/${visible.length} reachable`;
-    live.classList.toggle('ready', count === visible.length && visible.length > 0);
-    checkButton.disabled = false;
-    checkButton.textContent = 'Check reachability';
-  }
-
-  fetch('/targets.json').then((response) => response.json()).then((payload) => {
-    data = payload.targets;
+  async function checkVisible() {
+    if (checking) return;
+    const visible = filtered();
+    checking = true;
     render();
-    setTimeout(checkAll, 250);
-  }).catch(() => { grid.innerHTML = '<div class="empty">Target data could not be loaded.</div>'; });
+    await Promise.all(visible.map(ping));
+    checking = false;
+    render();
+  }
+
+  checkButton.disabled = true;
+  fetch('/targets.json').then((response) => {
+    if (!response.ok) throw new Error('Machine directory is unavailable');
+    return response.json();
+  }).then((payload) => {
+    targets = payload.targets;
+    render();
+    checkVisible();
+  }).catch(() => {
+    directory.replaceChildren(node('p', 'empty', 'The machine directory could not be loaded. Reload to try again.'));
+    liveCount.textContent = 'Directory unavailable';
+  });
 
   search.addEventListener('input', render);
   tabs.forEach((tab) => tab.addEventListener('click', () => {
-    tabs.forEach((item) => item.classList.remove('active'));
-    tab.classList.add('active');
+    tabs.forEach((item) => item.setAttribute('aria-pressed', String(item === tab)));
     activeTier = tab.dataset.tier;
     render();
   }));
-  checkButton.addEventListener('click', checkAll);
+  checkButton.addEventListener('click', checkVisible);
 })();

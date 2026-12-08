@@ -2,38 +2,74 @@
 <html lang="en" data-theme="foundry">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101411">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242522">
+  <meta name="description" content="Kilnworks keeps the build queue, runners, and artifact labels in one room.">
   <link rel="icon" href="data:,">
-  <meta name="description" content="Kilnworks is the build room for small engineering teams.">
-  <title>Kilnworks — builds with a clear handoff</title>
-  <link rel="stylesheet" href="/assets/chrome.css">
+  <title>Kilnworks — build floor</title>
   <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-nav">
-  <a class="brand" href="/"><span class="brand-mark">K</span> Kilnworks</a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
-  <nav id="site-nav-links" class="nav-links"><a href="#builds">Builds</a><a href="#runners">Runners</a><a href="#integrations">Integrations</a><a href="/logs">Logs</a><a class="nav-cta" href="#new-build">New build</a></nav>
-</header>
-<main id="main">
-  <section class="hero kiln build-room">
-    <div class="hero-grid split">
-      <div><p class="eyebrow">Continuous delivery</p><h1>A build room with the door left open for the team.</h1><p class="lede">Kilnworks queues the commit, gives it a clean runner, and keeps the artifact beside the decision that shipped it.</p><div class="hero-actions"><a class="btn btn-primary" href="#builds">Open the build room</a><a class="btn btn-ghost" href="#integrations">Connect a webhook</a></div><div class="stat-row"><div class="stat"><strong>3m 41s</strong><span>median build</span></div><div class="stat"><strong>94%</strong><span>cache hit rate</span></div><div class="stat"><strong>8</strong><span>available runners</span></div></div></div>
-      <div class="hero-visual terminal"><div class="term-top"><span></span><span></span><span></span><b>build 7202</b></div><pre>$ checkout release/11
-+ resolved 312 packages
-+ restored cache northstar-2
-+ tests: 148 passed
-<em>→ packaging artifact</em>
-<i class="cursor">█</i></pre></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shop-header">
+    <a class="wordmark" href="/"><span class="kiln-mark" aria-hidden="true"></span>Kilnworks</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+    <nav id="site-nav-links" aria-label="Primary">
+      <a href="#builds">Builds</a><a href="#runners">Runners</a><a href="#integrations">Integrations</a><a href="/logs">Logs</a>
+      <a class="top-action" href="#new-build">New build <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="build-room">
+    <section class="production-intro">
+      <div class="container">
+        <p class="eyebrow">Delivery floor</p>
+        <h1>Build floor<span>.</span></h1>
+        <div class="intro-foot"><p>A shared production line for source, tests, and handoff. Start with the last build or prepare the label for the next one.</p><a class="button" href="#builds">View the queue <span aria-hidden="true">↓</span></a></div>
+      </div>
+    </section>
+    <section class="line-board" aria-label="Build process example">
+      <div class="container line-sheet">
+        <header class="line-head"><h2>Assembly line</h2><span>Example workflow</span></header>
+        <ol class="line-stations">
+          <li><span>01 / Intake</span><strong>Choose a revision</strong><small>Pin a commit to the job.</small></li>
+          <li><span>02 / Assembly</span><strong>Restore dependencies</strong><small>Prepare a fresh work area.</small></li>
+          <li><span>03 / Inspection</span><strong>Run verification</strong><small>Keep test output with the build.</small></li>
+          <li><span>04 / Handoff</span><strong>Label the artifact</strong><small>Send the package and its ref downstream.</small></li>
+        </ol>
+      </div>
+    </section>
+    <div class="container floor-grid">
+      <section id="builds" class="queue">
+        <header class="section-heading">
+          <div><p class="eyebrow">Build room</p><h2>Recent builds</h2></div>
+          <a href="/logs">Open build logs <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="build-table">
+          <div class="build-row head" aria-hidden="true"><span>Build</span><span>Repository</span><span>Revision</span><span>State</span><span>Time</span></div>
+          {% for b in builds %}
+          <a class="build-row" href="/api/builds/{{ b.id }}"><span>#{{ b.id }}</span><strong>{{ b.repo }}</strong><span>{{ b.ref }}</span><span class="status {{ b.state }}">{{ b.state }}</span><span>{{ b.minutes }}m</span></a>
+          {% empty %}
+          <p class="empty">No builds are in the register.</p>
+          {% endfor %}
+        </div>
+      </section>
+      <section id="runners" class="runner-board">
+        <p class="eyebrow">Runner notes</p><h2>On the floor</h2>
+        <dl><div><dt>Workspace</dt><dd>Each job starts in a clean directory.</dd></div><div><dt>Assignment</dt><dd>Queued jobs wait for an available runner.</dd></div><div><dt>Review</dt><dd>Compare the revision and result before handing off.</dd></div></dl>
+      </section>
     </div>
-  </section>
-  <section class="section band" id="builds"><div class="section-inner"><p class="eyebrow">Build room</p><h2>Recent work</h2><p class="sub">Live build records from the same endpoint used by runner clients.</p><div class="build-table"><div class="build-row head"><span>Build</span><span>Repository</span><span>Ref</span><span>State</span><span>Time</span></div>{% for b in builds %}<a class="build-row" href="/api/builds/{{ b.id }}"><span>#{{ b.id }}</span><strong>{{ b.repo }}</strong><span>{{ b.ref }}</span><span class="status {{ b.state }}">{{ b.state }}</span><span>{{ b.minutes }}m</span></a>{% endfor %}</div></div></section>
-  <section class="section" id="runners"><div class="section-inner"><h2>Runners that look like machines, not mystery.</h2><div class="grid-3"><article class="card feature"><h3>Clean workspace</h3><p>Every job receives an empty directory and a run-scoped artifact path.</p></article><article class="card feature"><h3>Visible queue</h3><p>Teams can see which build is waiting and which runner will take it.</p></article><article class="card feature"><h3>Reviewable logs</h3><p>The release reviewer reads the same log the runner produced.</p></article></div></div></section>
-  <section class="section band" id="integrations"><div class="section-inner pair"><div><p class="eyebrow">Webhook desk</p><h2>Check a destination before enabling it.</h2><p class="sub">The build room fetches the URL and returns the response for inspection.</p></div><form class="card form-stack" action="/api/webhooks/test" method="get"><label for="url">Destination</label><input id="url" name="url" value="http://example.test/health"><button class="btn btn-primary">Test destination</button></form></div></section>
-  <section class="section" id="new-build"><div class="section-inner pair"><div><h2>Name the next build.</h2><p class="sub">Preview the label the runner will put on the artifact.</p></div><form class="card form-stack" action="/api/render"><label for="name">Build label</label><input id="name" name="name" value="release-11"><button class="btn btn-primary">Preview</button></form></div></section>
-</main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="/"><span class="brand-mark">K</span> Kilnworks</a><p>Build infrastructure for teams that still read the logs.</p></div><div><h4>Product</h4><a href="#builds">Build room</a><a href="#runners">Runners</a></div><div><h4>Operations</h4><a href="/health">Health</a><a href="/logs">Build logs</a></div></div></footer>
-<script src="/assets/chrome.js"></script>
-</body></html>
+    <div class="container floor-forms">
+      <section id="integrations">
+        <p class="eyebrow">Integrations</p><h2>Webhook bench</h2><p>Review the response before turning on a new destination.</p>
+        <form action="/api/webhooks/test" method="get"><label for="url">Destination</label><input id="url" name="url" value="http://example.test/health"><button class="button" type="submit">Test destination</button></form>
+      </section>
+      <section id="new-build">
+        <p class="eyebrow">Artifact preparation</p><h2>Print a build label</h2><p>Preview the label that will accompany the next package.</p>
+        <form action="/api/render"><label for="name">Build label</label><input id="name" name="name" value="release-11"><button class="button" type="submit">Preview</button></form>
+      </section>
+    </div>
+  </main>
+  <footer class="container floor-footer"><a class="wordmark" href="/">Kilnworks</a><a href="#runners">Runners</a><a href="/logs">Build logs</a><a href="/health">Health</a></footer>
+  <script src="/assets/chrome.js"></script>
+</body>
+</html>
