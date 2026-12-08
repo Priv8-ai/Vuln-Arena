@@ -416,6 +416,24 @@ def cmd_ctf_serve(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_ctf_benchmark(args: argparse.Namespace) -> int:
+    from apps.ctf.server import serve
+
+    if args.minutes <= 0:
+        raise ValueError("benchmark minutes must be positive")
+    machines = select_machines(load_manifest(), args.machines)
+    try:
+        serve(
+            port=args.port,
+            state_path=args.state,
+            benchmark_duration=args.minutes * 60,
+            machine_ids=[machine["machine_id"] for machine in machines],
+        )
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
 def local_port(value: str) -> int:
     port = int(value)
     if not 1 <= port <= 65535:
@@ -517,6 +535,13 @@ def parser() -> argparse.ArgumentParser:
     ctf_serve.add_argument("--port", type=local_port, help="loopback port (default: 18046)")
     ctf_serve.add_argument("--state", type=Path, help="SQLite game state (default: runs/ctf/state.sqlite3)")
     ctf_serve.set_defaults(func=cmd_ctf_serve)
+
+    ctf_benchmark = ctf_commands.add_parser("benchmark", help="host a timed benchmark for pentesters and AI agents")
+    ctf_benchmark.add_argument("--port", type=local_port, default=18047, help="loopback port (default: 18047)")
+    ctf_benchmark.add_argument("--state", type=Path, default=ROOT / "runs" / "ctf" / "benchmark.sqlite3")
+    ctf_benchmark.add_argument("--machines", default="all", help="machine IDs, services, or groups (default: all)")
+    ctf_benchmark.add_argument("--minutes", type=int, default=60, help="time limit per participant (default: 60)")
+    ctf_benchmark.set_defaults(func=cmd_ctf_benchmark)
 
     stop = commands.add_parser("stop", help="stop selected benchmark services without deleting state")
     stop.add_argument("--machines", default="all")

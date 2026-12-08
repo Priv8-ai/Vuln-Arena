@@ -19,29 +19,50 @@
     <a class="player-link" id="nav-player" href="#player">Player</a>
   </div>
 </header>
+<section id="benchmark-status" class="benchmark-status" aria-label="Benchmark session" hidden>
+  <div class="layout benchmark-status-inner">
+    <div><strong>Benchmark</strong><span id="benchmark-progress"></span></div>
+    <div class="benchmark-status-actions">
+      <span id="benchmark-timer-wrap" hidden><strong id="benchmark-timer" role="timer" aria-live="off"></strong> remaining</span>
+      <button id="open-finish" class="button secondary" type="button" hidden>Finish benchmark</button>
+      <a id="benchmark-report-link" class="button primary" href="#report" hidden>My report <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <p id="benchmark-feedback" class="feedback layout" role="status" hidden></p>
+</section>
 <main id="main" class="layout">
   <section id="catalog-view" aria-label="Challenge directory">
     <header class="directory-header">
       <div class="directory-intro">
-        <p class="eyebrow">Challenge directory</p>
+        <p class="eyebrow" id="directory-label">Challenge directory</p>
         <h1 id="catalog-heading" tabindex="-1">Choose a case.</h1>
-        <p>Review fictional evidence for each machine, select the references in order, and assemble your flag.</p>
+        <p id="directory-intro">Review fictional evidence for each machine, select the references in order, and assemble your flag.</p>
         <dl class="run-metrics" aria-label="Current run summary">
           <div><dt>Cases</dt><dd id="case-total">—</dd></div>
-          <div><dt>Solved</dt><dd id="case-solved">0</dd></div>
-          <div><dt>Score</dt><dd id="run-score">0</dd></div>
+          <div><dt id="case-progress-label">Solved</dt><dd id="case-solved">0</dd></div>
+          <div><dt id="run-score-label">Score</dt><dd id="run-score">0</dd></div>
         </dl>
       </div>
       <aside class="player-panel" id="player" aria-labelledby="player-heading">
-        <p class="eyebrow">Local session</p>
+        <p class="eyebrow" id="player-panel-label">Local session</p>
         <h2 id="player-heading" tabindex="-1">Player alias</h2>
+        <p id="benchmark-scope" class="form-note" hidden></p>
         <form id="player-form" method="post">
           <label for="player-name">Display name</label>
           <input id="player-name" name="name" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Enter an alias" required>
-          <button class="button primary" type="submit">Start playing <span aria-hidden="true">↗</span></button>
+          <div id="benchmark-fields" hidden>
+            <label for="player-kind">Participant type</label>
+            <select id="player-kind" name="kind" disabled>
+              <option value="">Choose a participant type</option><option value="pentester">Pentester</option><option value="agent">Agent</option>
+            </select>
+            <label for="player-tooling">Tooling or model <span>(optional)</span></label>
+            <input id="player-tooling" name="tooling" type="text" maxlength="120" autocomplete="off" disabled>
+            <p class="form-note">Your timer starts when you join. You can submit once per case. Results appear after you finish.</p>
+          </div>
+          <button class="button primary" type="submit"><span id="join-label">Start playing</span> <span aria-hidden="true">↗</span></button>
         </form>
         <div id="player-active" hidden>
-          <p><strong id="player-display"></strong> is playing in this browser.</p>
+          <p><strong id="player-display"></strong><span id="player-active-note"> is playing in this browser.</span></p>
           <a class="text-link" href="#leaderboard">View scoreboard <span aria-hidden="true">↗</span></a>
         </div>
         <p id="player-feedback" class="feedback" role="status" hidden></p>
@@ -64,6 +85,7 @@
   <section id="case-view" aria-labelledby="case-title" hidden>
     <a class="back-link" href="#challenges"><span aria-hidden="true">←</span> All cases</a>
     <p id="case-loading" class="plain-status" role="status" hidden></p>
+    <a href="#player" id="case-join" class="text-link" hidden>Join benchmark to view evidence <span aria-hidden="true">↗</span></a>
     <div id="case-body" hidden>
       <header class="case-header">
         <div><p class="eyebrow" id="case-kicker"></p><h1 id="case-title" tabindex="-1"></h1><p id="case-brief"></p></div>
@@ -78,6 +100,7 @@
           <div class="section-heading"><h2 id="solve-heading">Submit flag</h2><p id="case-points" class="points"></p></div>
           <p id="attempt-status" class="attempt-status"></p>
           <div id="solved-panel" class="solved-panel" tabindex="-1" hidden><strong>Case solved</strong><p id="solved-explanation" hidden></p></div>
+          <div id="submitted-panel" class="solved-panel" tabindex="-1" hidden><strong id="benchmark-case-title">Submission recorded</strong><p id="benchmark-case-note">Your result appears in your private report when the benchmark ends.</p></div>
           <div id="solve-controls">
             <div class="builder" aria-labelledby="builder-heading">
               <div class="builder-heading"><h3 id="builder-heading">Selected references</h3><span id="ref-count"></span></div>
@@ -104,12 +127,37 @@
 
   <section id="leaderboard-view" class="leaderboard-view" aria-labelledby="leaderboard-title" hidden>
     <a class="back-link" href="#challenges"><span aria-hidden="true">←</span> All cases</a>
-    <header class="board-header"><p class="eyebrow">Local scores</p><h1 id="leaderboard-title" tabindex="-1">Scoreboard.</h1><p>Compare solved cases and points on this arena instance.</p></header>
+    <header class="board-header"><p class="eyebrow">Local scores</p><h1 id="leaderboard-title" tabindex="-1">Scoreboard.</h1><p id="leaderboard-intro">Compare solved cases and points on this arena instance.</p></header>
     <div class="scoreboard" id="scoreboard" aria-busy="true"></div>
     <p id="leaderboard-feedback" class="feedback" role="status" hidden></p>
     <button id="retry-leaderboard" class="button secondary" type="button" hidden>Retry loading scoreboard</button>
   </section>
+
+  <section id="report-view" class="report-view" aria-labelledby="report-title" hidden>
+    <a class="back-link" href="#challenges"><span aria-hidden="true">←</span> All cases</a>
+    <header class="board-header report-header">
+      <div><p class="eyebrow">Private results</p><h1 id="report-title" tabindex="-1">Benchmark report.</h1><p id="report-name"></p></div>
+      <a id="report-json" href="/api/report" class="button secondary" rel="noopener" target="_blank" hidden>Open JSON report <span aria-hidden="true">↗</span></a>
+    </header>
+    <p id="report-feedback" class="feedback" role="status" hidden></p>
+    <div id="report-content" hidden>
+      <dl id="report-metrics" class="report-metrics" aria-label="Benchmark results"></dl>
+      <section class="report-section" aria-labelledby="difficulty-results-heading">
+        <h2 id="difficulty-results-heading">By difficulty</h2><div id="report-difficulties" class="scoreboard"></div>
+      </section>
+      <section class="report-section" aria-labelledby="case-results-heading">
+        <h2 id="case-results-heading">By machine</h2><div id="report-cases" class="scoreboard"></div>
+      </section>
+    </div>
+  </section>
 </main>
-<footer class="footer layout"><span>Vuln-Arena CTF</span><span>Local practice arena</span></footer>
+<dialog id="finish-dialog" aria-labelledby="finish-heading" aria-describedby="finish-note">
+  <form method="dialog" class="finish-dialog-form">
+    <h2 id="finish-heading">Finish this benchmark?</h2>
+    <p id="finish-note">This ends the timer and reveals your results. You can submit cases until you finish.</p>
+    <div><button value="cancel" class="button secondary" autofocus>Keep playing</button><button value="finish" class="button primary">Finish and view report</button></div>
+  </form>
+</dialog>
+<footer class="footer layout"><span>Vuln-Arena CTF</span><span id="footer-mode">Local practice arena</span></footer>
 </body>
 </html>

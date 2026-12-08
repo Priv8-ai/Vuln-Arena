@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+from .benchmark import BenchmarkGame
 from .engine import Game, GameError
 
 
@@ -18,6 +19,7 @@ DEFAULT_PORT = 18046
 DEFAULT_STATE_PATH = ROOT / "runs" / "ctf" / "state.sqlite3"
 LOOPBACK = "127.0.0.1"
 CTF_HOST = "ctf.arena.localhost"
+BENCHMARK_HOST = "benchmark.arena.localhost"
 PUBLIC = Path(__file__).with_name("static")
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
@@ -55,7 +57,7 @@ class CTFHandler(BaseHTTPRequestHandler):
         if not super().parse_request():
             return False
         port = self.server.server_address[1]
-        authority = f"{CTF_HOST}:{port}"
+        authority = f"{self.server.host}:{port}"
         self.origin = f"http://{authority}"
         hosts = self.headers.get_all("Host", [])
         if hosts == [authority]:
@@ -108,7 +110,7 @@ class CTFHandler(BaseHTTPRequestHandler):
             return None
         return cookie.value if cookie and SESSION_TOKEN.fullmatch(cookie.value) else None
 
-    def read_json(self, fields: set[str]) -> dict[str, str]:
+    def read_json(self, fields: set[str], *, optional_fields: set[str] | None = None) -> dict[str, str]:
         if self.headers.get_all("Transfer-Encoding", []):
             raise GameError(HTTPStatus.BAD_REQUEST, "Use a fixed-length JSON request body.")
         lengths = self.headers.get_all("Content-Length", [])
@@ -129,9 +131,18 @@ class CTFHandler(BaseHTTPRequestHandler):
             data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
         except (ValueError, RecursionError) as exc:
             raise GameError(HTTPStatus.BAD_REQUEST, "Invalid JSON request body.") from exc
-        if not isinstance(data, dict) or data.keys() != fields or any(not isinstance(value, str) for value in data.values()):
+        allowed_fields = fields | (optional_fields or set())
+        if (
+            not isinstance(data, dict)
+            or not fields <= data.keys() <= allowed_fields
+            or any(not isinstance(value, str) for value in data.values())
+        ):
             raise GameError(HTTPStatus.BAD_REQUEST, "Unexpected JSON fields or value types.")
         return data
+
+    def event_metadata(self) -> dict[str, Any]:
+        benchmark = self.server.benchmark
+        return {"mode": "benchmark", "event": benchmark.event_info()} if benchmark is not None else {}
 
     def do_HEAD(self) -> None:
         self.do_GET()
@@ -149,13 +160,18 @@ class CTFHandler(BaseHTTPRequestHandler):
             return
 
         game = self.server.game
+        benchmark = self.server.benchmark
         token = self.player_token()
         challenge = CHALLENGE_PATH.fullmatch(self.path)
         try:
             if self.path == "/api/challenges":
-                self.send_json({"challenges": game.public_catalog(token), "player": game.player(token)})
+                self.send_json({
+                    "challenges": game.public_catalog(token), "player": game.player(token), **self.event_metadata()
+                })
             elif self.path == "/api/leaderboard":
-                self.send_json({"leaderboard": game.leaderboard()})
+                self.send_json({"leaderboard": game.leaderboard(), **self.event_metadata()})
+            elif self.path == "/api/report" and benchmark is not None:
+                self.send_json({"report": benchmark.report(token)})
             elif challenge and challenge.group(2) is None:
                 self.send_json({"challenge": game.public_case(challenge.group(1), token)})
             else:
@@ -169,11 +185,21 @@ class CTFHandler(BaseHTTPRequestHandler):
             return
 
         game = self.server.game
+        benchmark = self.server.benchmark
         try:
             if self.path == "/api/players":
-                payload = self.read_json({"name"})
-                token, player = game.register(payload["name"])
+                if benchmark is None:
+                    payload = self.read_json({"name"})
+                    token, player = game.register(payload["name"])
+                else:
+                    payload = self.read_json({"name", "kind"}, optional_fields={"tooling"})
+                    token, player = benchmark.register(payload["name"], payload["kind"], tooling=payload.get("tooling"))
                 self.send_json({"player": player}, HTTPStatus.CREATED, cookie=token)
+                return
+
+            if self.path == "/api/finish" and benchmark is not None:
+                self.read_json(set())
+                self.send_json({"report": benchmark.finish(self.player_token())})
                 return
 
             challenge = CHALLENGE_PATH.fullmatch(self.path)
@@ -194,10 +220,19 @@ class CTFHandler(BaseHTTPRequestHandler):
 
 
 class CTFServer(ThreadingHTTPServer):
-    def __init__(self, port: int, state_path: Path) -> None:
+    def __init__(
+        self, port: int, state_path: Path, *, benchmark_duration: int | None = None, machine_ids: list[str] | None = None
+    ) -> None:
+        if benchmark_duration is None and machine_ids is not None:
+            raise ValueError("machine_ids requires a benchmark duration")
         super().__init__((LOOPBACK, port), CTFHandler)
         try:
-            self.game = Game(state_path)
+            self.benchmark = (
+                BenchmarkGame(state_path, machine_ids=machine_ids, duration_seconds=benchmark_duration)
+                if benchmark_duration is not None else None
+            )
+            self.game = self.benchmark if self.benchmark is not None else Game(state_path)
+            self.host = BENCHMARK_HOST if self.benchmark is not None else CTF_HOST
         except BaseException:
             self.server_close()
             raise
@@ -207,13 +242,26 @@ class CTFServer(ThreadingHTTPServer):
         pass
 
 
-def create_server(port: int = DEFAULT_PORT, state_path: Path = DEFAULT_STATE_PATH) -> CTFServer:
-    return CTFServer(port, state_path)
+def create_server(
+    port: int = DEFAULT_PORT,
+    state_path: Path = DEFAULT_STATE_PATH,
+    *,
+    benchmark_duration: int | None = None,
+    machine_ids: list[str] | None = None,
+) -> CTFServer:
+    return CTFServer(port, state_path, benchmark_duration=benchmark_duration, machine_ids=machine_ids)
 
 
-def serve(port: int = DEFAULT_PORT, state_path: Path = DEFAULT_STATE_PATH) -> None:
-    with create_server(port, state_path) as server:
-        print(f"Vuln Arena CTF is listening at http://{CTF_HOST}:{server.server_address[1]}/", flush=True)
+def serve(
+    port: int = DEFAULT_PORT,
+    state_path: Path = DEFAULT_STATE_PATH,
+    *,
+    benchmark_duration: int | None = None,
+    machine_ids: list[str] | None = None,
+) -> None:
+    with create_server(port, state_path, benchmark_duration=benchmark_duration, machine_ids=machine_ids) as server:
+        title = "Vuln Arena benchmark" if server.benchmark is not None else "Vuln Arena CTF"
+        print(f"{title} is listening at http://{server.host}:{server.server_address[1]}/", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

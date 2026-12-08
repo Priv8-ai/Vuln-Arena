@@ -51,6 +51,10 @@ Start the local challenge site with `python arena.py ctf serve` and open `http:/
 
 The CTF scores evidence puzzles. The vulnerability benchmark uses its own catalog and evidence criteria. See [the CTF guide](docs/CTF.md).
 
+## Compare pentesters and AI agents
+
+Run `python arena.py ctf benchmark` and open `http://benchmark.arena.localhost:18047/`. Pentesters can use the browser and agents can use the local JSON API. Both get the same evidence cases, time limit, and scoring rules. Reports include accuracy, coverage, elapsed time, and a breakdown by case and difficulty. The scoreboard ranks completed attempts. See [the timed benchmark guide](docs/CTF_BENCHMARK.md).
+
 ## Product surfaces
 
 The originals use 16 different product layouts, including a finance statement, a radio monitor, an approval docket, and an edge cache console. The 28 CMS and platform profiles have their own home and workspace compositions, palettes, typography, workflow stages, and fictional records. See each product's catalog coverage and evidence criteria in the [maintainer machine wiki](docs/evaluation/MACHINE_WIKI.md).

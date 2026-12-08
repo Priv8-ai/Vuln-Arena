@@ -17,9 +17,11 @@ The board contains Easy, Medium, Hard, and Impossible cases. Impossible cases ar
 The service binds to IPv4 loopback. Player sessions use the dedicated CTF hostname. Visits to `http://127.0.0.1:18046/` redirect there. The default board is stored at `runs/ctf/state.sqlite3`, with player scores, attempts, and hint use preserved across restarts. The database is bound to the case catalog from the event's first start. Choose a new state path for an independent board with fresh references or after editing the cases:
 
 ```bash
-python arena.py ctf serve --port 18047 --state runs/ctf/practice.sqlite3
+python arena.py ctf serve --port 18049 --state runs/ctf/practice.sqlite3
 ```
 
 The Docker dashboard links use the default port. Give an evaluated agent only the player URL and its task. The source catalog includes answer keys for maintainers. Store run databases under ignored `runs/` storage.
 
 The normal arena comparison and ranking commands evaluate findings against the vulnerability catalog. Evidence CTF scores measure how players reason about these fictional cases. [Evaluation guide](evaluation/README.md)
+
+Use the timed mode to compare pentesters and AI agents under the same case selection, deadline, and submission rules. [Timed benchmark guide](CTF_BENCHMARK.md)

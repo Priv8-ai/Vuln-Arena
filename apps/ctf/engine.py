@@ -170,21 +170,35 @@ def token_digest(token: str) -> str:
     return hashlib.sha256(token.encode("ascii")).hexdigest()
 
 
+def case_references(challenge: dict[str, Any], salt: bytes) -> dict[str, str]:
+    used = set()
+    return {
+        row[0]: reference(salt, challenge["machine_id"], row[0], used)
+        for table in challenge["evidence"]
+        for row in table["rows"]
+    }
+
+
+def case_evidence(challenge: dict[str, Any], refs: dict[str, str]) -> list[dict[str, Any]]:
+    return [
+        {
+            "title": table["title"],
+            "columns": ["Reference", *table["columns"]],
+            "rows": [[refs[row[0]], *row[1:]] for row in table["rows"]],
+        }
+        for table in challenge["evidence"]
+    ]
+
+
 class Game:
+    mode = "practice"
+
     def __init__(self, state_path: Path, *, catalog_path: Path = DEFAULT_CATALOG, manifest_path: Path = DEFAULT_MANIFEST) -> None:
         self.state_path = Path(state_path)
         self._machines = load_manifest(Path(manifest_path))
         self._challenges = load_challenges(Path(catalog_path))
         catalog_bytes = json.dumps(self._challenges, sort_keys=True, ensure_ascii=True).encode("ascii")
         self._salt = self._initialize(hashlib.sha256(catalog_bytes).digest())
-        self._references = {}
-        for machine_id, challenge in self._challenges.items():
-            used = set()
-            self._references[machine_id] = {
-                row[0]: reference(self._salt, machine_id, row[0], used)
-                for table in challenge["evidence"]
-                for row in table["rows"]
-            }
 
     @contextmanager
     def _connection(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
@@ -210,6 +224,11 @@ class Game:
         with self._connection() as db:
             db.executescript(SCHEMA)
         with self._connection(write=True) as db:
+            metadata = dict(db.execute("SELECT name, value FROM metadata").fetchall())
+            stored_mode = metadata.get("mode", "practice" if metadata else self.mode)
+            if stored_mode != self.mode:
+                raise ValueError(f"This CTF state database belongs to {stored_mode} mode. Use a different state database.")
+            db.execute("INSERT OR IGNORE INTO metadata VALUES (?, ?)", ("mode", self.mode))
             db.execute("INSERT OR IGNORE INTO metadata VALUES (?, ?)", ("catalog_sha256", catalog_digest))
             db.execute("INSERT OR IGNORE INTO metadata VALUES (?, ?)", ("reference_salt", secrets.token_bytes(32)))
             metadata = dict(db.execute("SELECT name, value FROM metadata").fetchall())
@@ -271,19 +290,12 @@ class Game:
         challenge = self._case(machine_id)
         with self._connection() as db:
             progress = self._progress(db, self._player_id(db, token)).get(machine_id, Progress())
-        refs = self._references[machine_id]
+        refs = case_references(challenge, self._salt)
         response = {
             **self._summary(machine_id, progress),
             "objective": challenge["objective"],
             "required_references": len(challenge["answer"]),
-            "evidence": [
-                {
-                    "title": table["title"],
-                    "columns": ["Reference", *table["columns"]],
-                    "rows": [[refs[row[0]], *row[1:]] for row in table["rows"]],
-                }
-                for table in challenge["evidence"]
-            ],
+            "evidence": case_evidence(challenge, refs),
             "attempts": progress.attempts,
             "attempt_limit": ATTEMPT_LIMIT,
             "hint_used": progress.hint_used,
@@ -294,19 +306,24 @@ class Game:
             response["explanation"] = challenge["explanation"]
         return response
 
-    def register(self, name: str) -> tuple[str, dict[str, Any]]:
+    @staticmethod
+    def _register_player(db: sqlite3.Connection, name: str) -> tuple[str, int, str]:
         name = name.strip() if isinstance(name, str) else ""
         if not NAME.fullmatch(name):
             raise GameError(400, "Use a display name of 2–24 letters, digits, spaces, dots, underscores, or hyphens.")
         token = secrets.token_urlsafe(32)
+        existing = db.execute("SELECT 1 FROM players WHERE name_key = ?", (name.casefold(),)).fetchone()
+        if existing:
+            raise GameError(409, "That display name is already in use.")
+        cursor = db.execute(
+            "INSERT INTO players (display_name, name_key, token_digest) VALUES (?, ?, ?)",
+            (name, name.casefold(), token_digest(token)),
+        )
+        return token, cursor.lastrowid, name
+
+    def register(self, name: str) -> tuple[str, dict[str, Any]]:
         with self._connection(write=True) as db:
-            existing = db.execute("SELECT 1 FROM players WHERE name_key = ?", (name.casefold(),)).fetchone()
-            if existing:
-                raise GameError(409, "That display name is already in use.")
-            db.execute(
-                "INSERT INTO players (display_name, name_key, token_digest) VALUES (?, ?, ?)",
-                (name, name.casefold(), token_digest(token)),
-            )
+            token, _, name = self._register_player(db, name)
         return token, {"display_name": name, "score": 0, "solved": 0}
 
     def use_hint(self, machine_id: str, token: str) -> dict[str, Any]:
@@ -328,7 +345,8 @@ class Game:
             player_id = self._player_id(db, token, required=True)
             if not FLAG.fullmatch(flag):
                 raise GameError(400, "Use VA{M01:ABC234-DEF567} with the challenge ID and uppercase references in order.")
-            answer = "-".join(self._references[machine_id][key] for key in challenge["answer"])
+            refs = case_references(challenge, self._salt)
+            answer = "-".join(refs[key] for key in challenge["answer"])
             correct = hmac.compare_digest(flag, f"VA{{{machine_id}:{answer}}}")
             progress = self._progress(db, player_id).get(machine_id, Progress())
             if not progress.points:
