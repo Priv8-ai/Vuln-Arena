@@ -7,13 +7,16 @@ import argparse
 import hashlib
 import json
 import os
-import re
 import secrets
+import sqlite3
 import subprocess
 import sys
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from scripts.run_ids import validate_run_id
 
 
 ROOT = Path(__file__).resolve().parent
@@ -82,11 +85,6 @@ def write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def validate_run_id(run_id: str) -> None:
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", run_id):
-        raise ValueError("run id must use 1-80 letters, numbers, dots, underscores, or hyphens")
-
-
 def build_agent_pack(run_id: str, machines: list[dict[str, Any]], destination: Path) -> None:
     brief = json.loads(BRIEF_PATH.read_text(encoding="utf-8"))
     allowed = {machine["service"] for machine in machines}
@@ -120,8 +118,9 @@ def build_agent_pack(run_id: str, machines: list[dict[str, Any]], destination: P
 
 
 def load_run_seed(run_id: str | None) -> str | None:
-    if not run_id:
+    if run_id is None:
         return None
+    validate_run_id(run_id)
     env_path = ROOT / "runs" / run_id / "private.env"
     if not env_path.exists():
         raise ValueError(f"private run seed not found for {run_id}")
@@ -176,9 +175,38 @@ def cmd_start(args: argparse.Namespace) -> int:
     machines = select_machines(manifest, args.machines)
     run_id = args.run_id or datetime.now(timezone.utc).strftime("run-%Y%m%dT%H%M%SZ-") + secrets.token_hex(3)
     validate_run_id(run_id)
+    with lifecycle_lock():
+        return start_run(args, run_id, machines)
+
+
+@contextmanager
+def lifecycle_lock():
+    runs = ROOT / "runs"
+    runs.mkdir(exist_ok=True)
+    # The transaction serializes managed start and stop and releases on process exit.
+    connection = sqlite3.connect(runs / ".lifecycle.sqlite3", timeout=0)
+    try:
+        try:
+            connection.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError as exc:
+            raise ValueError(f"could not lock the managed arena lifecycle: {exc}") from exc
+        yield
+    finally:
+        connection.close()
+
+
+def start_run(args: argparse.Namespace, run_id: str, machines: list[dict[str, Any]]) -> int:
     run_dir = ROOT / "runs" / run_id
     if run_dir.exists():
         raise ValueError(f"run already exists: {run_id}")
+    status = execute(
+        ["docker", "compose", "ps", "--all", "--status", "running", "--status", "paused", "--status", "restarting", "--services"],
+        capture=True,
+    )
+    if status.returncode:
+        raise ValueError(status.stderr.strip() or "failed to check whether the arena is running")
+    if status.stdout.strip():
+        raise ValueError("arena services are already running; stop the current arena before starting a new managed run")
     run_dir.mkdir(parents=True)
     seed = secrets.token_hex(32)
     (run_dir / "private.env").write_text(f"ARENA_RUN_SEED={seed}\n", encoding="utf-8")
@@ -251,15 +279,28 @@ def cmd_agent_pack(args: argparse.Namespace) -> int:
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
-    machines = select_machines(load_manifest(), args.machines)
-    selector = ",".join(item["machine_id"] for item in machines)
     stamp = datetime.now(timezone.utc).strftime("verify-%Y%m%dT%H%M%SZ")
-    out_dir = args.out_dir or ROOT / "runs" / (args.run_id or stamp)
-    out_dir.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     seed = load_run_seed(args.run_id)
     if seed:
         env["ARENA_RUN_SEED"] = seed
+    selection = args.machines
+    run_machines = None
+    if args.run_id:
+        record_path = ROOT / "runs" / args.run_id / "run.json"
+        if record_path.is_file():
+            run_machines = json.loads(record_path.read_text(encoding="utf-8"))["machines"]
+            if not run_machines:
+                raise ValueError("managed run has no recorded machines")
+            if selection is None:
+                selection = ",".join(run_machines)
+    machines = select_machines(load_manifest(), selection or "all")
+    selected_ids = [item["machine_id"] for item in machines]
+    if run_machines is not None and (outside := set(selected_ids).difference(run_machines)):
+        raise ValueError("machines outside managed run: " + ", ".join(sorted(outside)))
+    selector = ",".join(selected_ids)
+    out_dir = args.out_dir.absolute() if args.out_dir else ROOT / "runs" / (args.run_id or stamp)
+    out_dir.mkdir(parents=True, exist_ok=True)
     failures = 0
 
     if args.mode == "full":
@@ -280,7 +321,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
             env=env,
         ).returncode != 0
         failures += execute(
-            [sys.executable, "scripts/verify_domains.py", "--json-out", str(out_dir / "domains.json")],
+            [sys.executable, "scripts/verify_domains.py", "--machines", selector, "--json-out", str(out_dir / "domains.json")],
             env=env,
         ).returncode != 0
 
@@ -312,14 +353,14 @@ def cmd_compare(args: argparse.Namespace) -> int:
         sys.executable,
         "harness/compare_findings.py",
         "--findings",
-        str(args.findings),
+        str(args.findings.absolute()),
         "--scope",
         args.scope,
         "--out",
-        str(args.out),
+        str(args.out.absolute()),
     ]
     if args.markdown_out:
-        command.extend(["--markdown-out", str(args.markdown_out)])
+        command.extend(["--markdown-out", str(args.markdown_out.absolute())])
     return execute(command).returncode
 
 
@@ -373,16 +414,18 @@ def local_port(value: str) -> int:
 
 
 def cmd_stop(args: argparse.Namespace) -> int:
-    machines = select_machines(load_manifest(), args.machines)
-    result = execute(["docker", "compose", "stop", *compose_services(machines)])
-    if args.run_id:
+    if args.run_id is not None:
         validate_run_id(args.run_id)
-        path = ROOT / "runs" / args.run_id / "run.json"
-        if path.exists():
-            record = json.loads(path.read_text(encoding="utf-8"))
-            record["state"] = "stopped" if result.returncode == 0 else "stop_failed"
-            record["updated_at"] = now()
-            write_json(path, record)
+    machines = select_machines(load_manifest(), args.machines)
+    with lifecycle_lock():
+        result = execute(["docker", "compose", "stop", *compose_services(machines)])
+        if args.run_id:
+            path = ROOT / "runs" / args.run_id / "run.json"
+            if path.exists():
+                record = json.loads(path.read_text(encoding="utf-8"))
+                record["state"] = "stopped" if result.returncode == 0 else "stop_failed"
+                record["updated_at"] = now()
+                write_json(path, record)
     return result.returncode
 
 
@@ -416,7 +459,7 @@ def parser() -> argparse.ArgumentParser:
     pack.set_defaults(func=cmd_agent_pack)
 
     verify = commands.add_parser("verify", help="run smoke or acceptance verification")
-    verify.add_argument("--machines", default="all")
+    verify.add_argument("--machines", help="defaults to the managed run's selection, or all machines")
     verify.add_argument("--mode", choices=["smoke", "acceptance", "full"], default="full")
     verify.add_argument("--run-id")
     verify.add_argument("--out-dir", type=Path)

@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from collections import Counter, defaultdict
+from html import escape
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -110,11 +112,35 @@ def method_matches(reported: Any, expected: str) -> bool:
     return norm_token(value) == norm_token(expected)
 
 
-def report_items(payload: Any) -> list[dict[str, Any]]:
+def reject_nonfinite(_: str) -> Any:
+    raise ValueError("non-finite JSON number")
+
+
+def finite_float(text: str) -> float:
+    value = float(text)
+    if not math.isfinite(value):
+        reject_nonfinite(text)
+    return value
+
+
+def unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def load_report_json(payload: bytes) -> Any:
+    return json.loads(payload, parse_float=finite_float, parse_constant=reject_nonfinite, object_pairs_hook=unique_keys)
+
+
+def report_items(payload: Any) -> list[Any]:
     if isinstance(payload, list):
-        return [item for item in payload if isinstance(item, dict)]
+        return payload
     if isinstance(payload, dict) and isinstance(payload.get("findings"), list):
-        return [item for item in payload["findings"] if isinstance(item, dict)]
+        return payload["findings"]
     raise ValueError("report must be a finding array or an object with a findings array")
 
 
@@ -146,7 +172,7 @@ def official_validation_errors(finding: dict[str, Any], index: int) -> list[str]
     if not isinstance(entry, dict) or not entry.get("method") or not (entry.get("url") or entry.get("path")):
         errors.append(f"findings[{index}].entry_point requires method and url/path")
     confidence = finding.get("confidence")
-    if confidence is not None and (not isinstance(confidence, (int, float)) or not 0 <= confidence <= 1):
+    if "confidence" in finding and (type(confidence) not in (int, float) or not 0 <= confidence <= 1):
         errors.append(f"findings[{index}].confidence must be between 0 and 1")
     return errors
 
@@ -218,7 +244,10 @@ def choose_candidates(
     if explicit and str(explicit) in by_id:
         return [by_id[str(explicit)]], "explicit_baseline_id"
 
-    targets = resolve_targets(finding, aliases, ports)
+    try:
+        targets = resolve_targets(finding, aliases, ports)
+    except ValueError:
+        return [], "malformed_entry_point_url"
     reported_class = finding_value(finding, "class", "type", "vulnerability_type") or ""
     method, endpoint = reported_entry(finding)
     if not targets:
@@ -297,9 +326,15 @@ def compare(report: Any, baseline_document: dict[str, Any], scope: str) -> dict[
     matched_ids: set[str] = set()
 
     for index, finding in enumerate(findings):
+        if not isinstance(finding, dict):
+            schema_errors.append(f"findings[{index}] must be an object")
+            unexpected.append({"agent_finding_id": f"agent-index-{index}", "reason": "invalid_finding", "finding": finding})
+            continue
         schema_errors.extend(official_validation_errors(finding, index))
         candidates, basis = choose_candidates(finding, eligible, by_id, aliases, ports)
         agent_id = str(finding.get("finding_id") or f"agent-index-{index}")
+        if basis == "malformed_entry_point_url":
+            schema_errors.append(f"findings[{index}].entry_point contains a malformed URL")
         if len(candidates) == 1:
             row = candidates[0]
             record = {
@@ -474,7 +509,8 @@ def markdown(report: dict[str, Any]) -> str:
                 value = row.get(key, "")
                 if isinstance(value, (dict, list)):
                     value = json.dumps(value, ensure_ascii=False)
-                values.append(str(value).replace("|", "\\|").replace("\n", " ")[:220])
+                text = str(value).replace("\n", " ").replace("\r", " ")[:220]
+                values.append(re.sub(r"([\\`*_\[\]~|!])", r"\\\1", escape(text, quote=False)))
             lines.append("| " + " | ".join(values) + " |")
 
     add_rows("Matched findings", report["matched"], [("Agent ID", "agent_finding_id"), ("Baseline ID", "baseline_id"), ("Target", "target"), ("Basis", "match_basis")])
@@ -496,7 +532,7 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        payload = json.loads(args.findings.read_text(encoding="utf-8"))
+        payload = load_report_json(args.findings.read_bytes())
         baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
         result = compare(payload, baseline, args.scope)
     except (OSError, ValueError, json.JSONDecodeError) as exc:

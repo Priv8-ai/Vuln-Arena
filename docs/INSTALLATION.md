@@ -71,7 +71,7 @@ The installer records the current identifier in ignored `runs/current-run.txt`. 
 
 ## Troubleshooting
 
-Run `python arena.py doctor` first. It checks Docker, Compose syntax, generated baseline/manifest/router drift, privacy, and isolation policy.
+Run `python arena.py doctor` first. It checks Docker, Compose syntax, generated benchmark and wiki drift, privacy, and isolation policy.
 
 Use these focused checks when setup is interrupted:
 
@@ -80,6 +80,8 @@ python scripts/smoke.py --wait-seconds 120
 python scripts/verify_domains.py --wait-seconds 60
 docker compose ps
 ```
+
+The direct and domain checks both accept `--machines`. When verifying a managed run by ID, `arena.py verify` uses the run's recorded machine list unless you select a subset. Stop the current arena before starting a new run because managed runs share fixed loopback ports.
 
 On Windows, inspect or remove only the managed hosts block with:
 

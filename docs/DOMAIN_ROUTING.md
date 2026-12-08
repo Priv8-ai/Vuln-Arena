@@ -48,4 +48,4 @@ Run `python scripts/build_router_assets.py --check` to fail on drift. `arena.py 
 python scripts/verify_domains.py --wait-seconds 60 --json-out runs/domain-check.json
 ```
 
-The verifier checks the dashboard, all 44 hostname routes, identity markers, the router response header, all 28 profile workspaces, and 28 distinct layout tokens. It is also one of the 12 full release gates.
+By default, the verifier checks the dashboard, all 44 hostname routes, and 28 profile workspace identities. Pass `--machines M01,M17` or another catalog selector to check a partial installation. Full release verification uses the default selection.

@@ -45,6 +45,8 @@ Write-Stage 'Generating benchmark manifests and domain assets'
 if ($LASTEXITCODE -ne 0) { throw 'Finding baseline generation failed.' }
 & python scripts/build_machine_manifest.py
 if ($LASTEXITCODE -ne 0) { throw 'Machine manifest generation failed.' }
+& python scripts/build_machine_wiki.py
+if ($LASTEXITCODE -ne 0) { throw 'Machine wiki generation failed.' }
 & python scripts/build_router_assets.py
 if ($LASTEXITCODE -ne 0) { throw 'Router asset generation failed.' }
 
@@ -65,7 +67,7 @@ if ($SkipBuild) { $StartArgs += '--no-build' }
 if ($LASTEXITCODE -ne 0) { throw 'Arena startup failed.' }
 
 Write-Stage 'Verifying direct ports and local domains'
-& python scripts/verify_domains.py --json-out "runs/$RunId/domains.json"
+& python scripts/verify_domains.py --machines $Machines --json-out "runs/$RunId/domains.json"
 if ($LASTEXITCODE -ne 0) { throw 'Domain routing verification failed.' }
 if (-not $SkipFullVerification) {
     & python arena.py verify --machines $Machines --mode full --run-id $RunId --out-dir "runs/$RunId/verification"

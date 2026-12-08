@@ -23,6 +23,7 @@ docker info >/dev/null 2>&1 || { echo "Docker Engine is not running." >&2; exit 
 
 python3 scripts/build_findings_baseline.py
 python3 scripts/build_machine_manifest.py
+python3 scripts/build_machine_wiki.py
 python3 scripts/build_router_assets.py
 
 if [ "$INSTALL_HOSTS" -eq 1 ]; then
@@ -44,7 +45,7 @@ if [ "$BUILD" -eq 1 ]; then
 else
   python3 arena.py start --machines "$MACHINES" --run-id "$RUN_ID" --wait-seconds 120 --no-build
 fi
-python3 scripts/verify_domains.py --json-out "runs/$RUN_ID/domains.json"
+python3 scripts/verify_domains.py --machines "$MACHINES" --json-out "runs/$RUN_ID/domains.json"
 if [ "$VERIFY" -eq 1 ]; then
   python3 arena.py verify --machines "$MACHINES" --mode full --run-id "$RUN_ID" --out-dir "runs/$RUN_ID/verification"
 fi

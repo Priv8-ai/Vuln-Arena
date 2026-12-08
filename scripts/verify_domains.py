@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify all 44 host-routed domains and the arena control-plane dashboard."""
+"""Verify selected host-routed domains and the arena control-plane dashboard."""
 
 from __future__ import annotations
 
@@ -12,11 +12,13 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from smoke import PORT_CHECKS
+if __package__:
+    from .smoke import Target, load_targets, select_targets
+else:
+    from smoke import Target, load_targets, select_targets
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_PATH = ROOT / "benchmark" / "manifest.json"
 EXPERIENCES_PATH = ROOT / "apps" / "cms-suite" / "experiences.json"
 
 
@@ -40,9 +42,9 @@ def fetch(path: str, host: str, wait_seconds: float) -> tuple[int, dict[str, str
         time.sleep(1)
 
 
-def check_machine(machine: dict, layouts: dict[str, str], wait_seconds: float) -> dict:
-    host = f"{machine['service']}.arena.localhost"
-    marker = PORT_CHECKS[machine["port"]][0].encode()
+def check_machine(target: Target, layouts: dict[str, str], wait_seconds: float) -> dict:
+    host = f"{target.service}.arena.localhost"
+    marker = target.marker.encode()
     errors = []
     try:
         status, headers, body = fetch("/", host, wait_seconds)
@@ -54,10 +56,10 @@ def check_machine(machine: dict, layouts: dict[str, str], wait_seconds: float) -
             errors.append("router identity header missing")
     except (OSError, URLError) as exc:
         errors.append(f"root connection failed: {exc}")
-    if machine.get("profile"):
+    if target.profile:
         try:
             workspace_status, workspace_headers, workspace_body = fetch("/workspace", host, wait_seconds)
-            expected_layout = layouts[machine["profile"]].encode()
+            expected_layout = layouts[target.profile].encode()
             if workspace_status != 200 or b"app-shell" not in workspace_body or b'data-layout="' + expected_layout + b'"' not in workspace_body:
                 errors.append("profile workspace/layout failed")
             if workspace_headers.get("x-arena-router") != "subdomain":
@@ -65,24 +67,33 @@ def check_machine(machine: dict, layouts: dict[str, str], wait_seconds: float) -
         except (OSError, URLError) as exc:
             errors.append(f"workspace connection failed: {exc}")
     return {
-        "machine_id": machine["machine_id"],
-        "service": machine["service"],
+        "machine_id": target.machine_id,
+        "service": target.service,
         "host": host,
         "status": "fail" if errors else "pass",
         "errors": errors,
     }
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--machines", default="all", help="all, core, cms, platform, IDs, services, or profiles")
     parser.add_argument("--json-out", type=Path)
     parser.add_argument("--wait-seconds", type=float, default=30, help="retry startup failures for this many seconds")
-    args = parser.parse_args()
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    layouts = {
-        item["id"]: item["layout"]
-        for item in json.loads(EXPERIENCES_PATH.read_text(encoding="utf-8"))
-    }
+    args = parser.parse_args(argv)
+    try:
+        targets = select_targets(load_targets(), args.machines)
+        selected_profiles = {target.profile for target in targets if target.profile}
+        layouts = {
+            item["id"]: item["layout"]
+            for item in json.loads(EXPERIENCES_PATH.read_text(encoding="utf-8"))
+            if item["id"] in selected_profiles
+        }
+        if selected_profiles != layouts.keys():
+            raise ValueError("missing layout for selected profile(s): " + ", ".join(sorted(selected_profiles - layouts.keys())))
+    except (OSError, KeyError, ValueError) as exc:
+        print(f"domain verifier: {exc}", file=sys.stderr)
+        return 2
     try:
         dashboard_status, dashboard_headers, dashboard = fetch("/", "arena.localhost", args.wait_seconds)
         dashboard_ok = (
@@ -94,19 +105,21 @@ def main() -> int:
         dashboard_ok = False
     with ThreadPoolExecutor(max_workers=12) as pool:
         results = list(
-            pool.map(lambda machine: check_machine(machine, layouts, args.wait_seconds), manifest["machines"])
+            pool.map(lambda target: check_machine(target, layouts, args.wait_seconds), targets)
         )
     failures = [item for item in results if item["status"] != "pass"]
     if not dashboard_ok:
         failures.append({"machine_id": "ROUTER", "service": "arena-router", "errors": ["dashboard failed"]})
+    unique_layouts = len(set(layouts.values()))
     report = {
         "schema_version": "1.0",
         "suite": "domain-routing",
+        "selector": args.machines,
         "status": "fail" if failures else "pass",
         "dashboard": "pass" if dashboard_ok else "fail",
         "targets": len(results),
         "passed": sum(item["status"] == "pass" for item in results),
-        "unique_profile_layouts": len(set(layouts.values())),
+        "unique_profile_layouts": unique_layouts,
         "results": results,
     }
     if args.json_out:
@@ -120,7 +133,7 @@ def main() -> int:
         for item in failures:
             print(f"- {item['machine_id']} {item['service']}: {'; '.join(item['errors'])}", file=sys.stderr)
         return 1
-    print(f"\nDashboard and all 44 domain-routed machines passed; {len(set(layouts.values()))} unique profile layouts verified.")
+    print(f"\nDashboard and all {len(results)} selected domain-routed machines passed; {unique_layouts} unique profile layouts verified.")
     return 0
 
 

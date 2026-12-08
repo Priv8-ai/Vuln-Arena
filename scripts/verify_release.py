@@ -12,6 +12,11 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .run_ids import validate_run_id
+else:
+    from run_ids import validate_run_id
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -83,10 +88,13 @@ def main() -> int:
     parser.add_argument("--out-dir", type=Path)
     args = parser.parse_args()
     stamp = datetime.now(timezone.utc).strftime("release-%Y%m%dT%H%M%SZ")
-    out_dir = args.out_dir or ROOT / "runs" / stamp
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = args.out_dir.absolute() if args.out_dir else ROOT / "runs" / stamp
     env = os.environ.copy()
-    if args.run_id:
+    if args.run_id is not None:
+        try:
+            validate_run_id(args.run_id)
+        except ValueError as exc:
+            parser.error(str(exc))
         private_env = ROOT / "runs" / args.run_id / "private.env"
         if not private_env.exists():
             parser.error(f"private run environment not found: {private_env}")
@@ -96,6 +104,7 @@ def main() -> int:
                 break
         else:
             parser.error(f"ARENA_RUN_SEED missing from {private_env}")
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     checks = [
         run_check("baseline-drift", [sys.executable, "scripts/build_findings_baseline.py", "--check"], env),

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from .compare_findings import DEFAULT_BASELINE, aggregate, build_aliases, exact_candidates, norm_token
+from .compare_findings import DEFAULT_BASELINE, aggregate, build_aliases, exact_candidates, load_report_json, norm_token
 
 
 SCOPES = {
@@ -76,19 +76,6 @@ def invalid_report_field(report: Any) -> str | None:
     return None
 
 
-def reject_nonfinite(_: str) -> Any:
-    raise ValueError("non-finite JSON number")
-
-
-def unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError("duplicate JSON object key")
-        result[key] = value
-    return result
-
-
 def load_reports(specifications: list[str]) -> dict[str, dict[str, Any]]:
     if len(specifications) < 2:
         raise ValueError("ranking needs at least two --report LABEL=PATH inputs")
@@ -102,7 +89,7 @@ def load_reports(specifications: list[str]) -> dict[str, dict[str, Any]]:
             raise ValueError(f"duplicate report label {label}")
         labels.add(label.casefold())
         try:
-            report = json.loads(Path(path).read_bytes(), parse_constant=reject_nonfinite, object_pairs_hook=unique_keys)
+            report = load_report_json(Path(path).read_bytes())
         except UnicodeError as exc:
             raise ValueError(f"{label}: invalid report JSON encoding") from exc
         except ValueError as exc:
