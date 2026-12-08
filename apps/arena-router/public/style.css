@@ -88,6 +88,8 @@ h1 { max-width: 9ch; margin-bottom: 1.35rem; font: 400 clamp(4.35rem, 8vw, 8.4re
 .machine[data-status="offline"] .machine-status i { background: var(--accent); border-color: var(--accent); }
 .machine-meta { display: grid; gap: .2rem; }
 .machine a { white-space: nowrap; color: var(--accent); font-size: .82rem; font-weight: 720; text-underline-offset: .26em; }
+.machine-links { display: grid; justify-items: end; gap: .25rem; }
+.machine-links > a:first-child { color: var(--muted); font-weight: 550; }
 .empty { margin: 1.2rem .45rem; color: var(--muted); }
 footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; padding-block: 1.15rem 2.5rem; border-top: 1px solid var(--ink); color: var(--muted); font-size: .8rem; }
 footer strong { color: var(--ink); }
@@ -113,5 +115,5 @@ footer a { margin-left: auto; text-underline-offset: .2em; }
   .tabs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .machine { grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .45rem .6rem; }
   .machine-meta { grid-column: 2; grid-row: 2; }
-  .machine > a { grid-column: 3; grid-row: 1; }
+  .machine-links { grid-column: 3; grid-row: 1 / span 2; }
 }

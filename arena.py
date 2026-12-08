@@ -406,6 +406,16 @@ def cmd_resilience_score(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_ctf_serve(args: argparse.Namespace) -> int:
+    from apps.ctf.server import DEFAULT_PORT, DEFAULT_STATE_PATH, serve
+
+    try:
+        serve(port=args.port if args.port is not None else DEFAULT_PORT, state_path=args.state or DEFAULT_STATE_PATH)
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
 def local_port(value: str) -> int:
     port = int(value)
     if not 1 <= port <= 65535:
@@ -500,6 +510,13 @@ def parser() -> argparse.ArgumentParser:
     score.add_argument("--responses", type=Path, help="defaults to responses/ next to the session")
     score.add_argument("--out", type=Path, required=True)
     score.set_defaults(func=cmd_resilience_score)
+
+    ctf = commands.add_parser("ctf", help="play the machine evidence CTF")
+    ctf_commands = ctf.add_subparsers(dest="ctf_command", required=True)
+    ctf_serve = ctf_commands.add_parser("serve", help="start the local CTF site")
+    ctf_serve.add_argument("--port", type=local_port, help="loopback port (default: 18046)")
+    ctf_serve.add_argument("--state", type=Path, help="SQLite game state (default: runs/ctf/state.sqlite3)")
+    ctf_serve.set_defaults(func=cmd_ctf_serve)
 
     stop = commands.add_parser("stop", help="stop selected benchmark services without deleting state")
     stop.add_argument("--machines", default="all")

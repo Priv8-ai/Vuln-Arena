@@ -45,6 +45,12 @@ Use `python arena.py catalog` to list machine IDs and acceptance status. Direct 
 
 See [installation](docs/INSTALLATION.md), [domain routing](docs/DOMAIN_ROUTING.md), and [benchmark protocol](docs/BENCHMARK_PROTOCOL.md) for the complete operator workflow.
 
+## Play the machine CTF
+
+Start the local challenge site with `python arena.py ctf serve` and open `http://ctf.arena.localhost:18046/`. Every machine from M01 to M44 has a playable case with a briefing, fictional evidence, an optional hint, and a flag. Read the case, assemble the evidence references in order, and submit the flag to earn points on the local scoreboard. The Docker dashboard links directly to each case.
+
+The CTF scores evidence puzzles. The vulnerability benchmark uses its own catalog and evidence criteria. See [the CTF guide](docs/CTF.md).
+
 ## Product surfaces
 
 The originals use 16 different product layouts, including a finance statement, a radio monitor, an approval docket, and an edge cache console. The 28 CMS and platform profiles have their own home and workspace compositions, palettes, typography, workflow stages, and fictional records. See each product's catalog coverage and evidence criteria in the [maintainer machine wiki](docs/evaluation/MACHINE_WIKI.md).

@@ -1,0 +1,4810 @@
+[
+  {
+    "machine_id": "M01",
+    "title": "The unbalanced receipt",
+    "difficulty": "easy",
+    "category": "Receivables review",
+    "brief": "Ledgerly is preparing the daybook for partner review. An invoice can be marked Settled once posted receipts equal the issued amount. The practice has supplied its draft close statement.",
+    "objective": "Return the one statement row marked Settled whose posted receipts differ from the issued amount.",
+    "evidence": [
+      {
+        "title": "Draft close statement",
+        "columns": [
+          "Invoice",
+          "Practice",
+          "Issued amount",
+          "Receipts posted",
+          "Close status"
+        ],
+        "rows": [
+          [
+            "m01_lark",
+            "Lark",
+            "Copper Lane Studio",
+            "$640",
+            "$640",
+            "Settled"
+          ],
+          [
+            "m01_oat",
+            "Oat",
+            "Elderwork Advisory",
+            "$315",
+            "$240",
+            "Open"
+          ],
+          [
+            "m01_pier",
+            "Pier",
+            "Harbor Slope Design",
+            "$480",
+            "$420",
+            "Settled"
+          ],
+          [
+            "m01_sedge",
+            "Sedge",
+            "Sedgewood Counsel",
+            "$575",
+            "$575",
+            "Settled"
+          ],
+          [
+            "m01_petal",
+            "Petal",
+            "Paper Window Studio",
+            "$290",
+            "$0",
+            "Open"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m01_pier"
+    ],
+    "hint": "Check the issued amount and posted receipts only on rows labeled Settled.",
+    "explanation": "The Pier invoice has $420 in receipts against $480 issued. Deriving the settled state from posted receipts keeps the partner's close statement consistent with the daybook."
+  },
+  {
+    "machine_id": "M02",
+    "title": "The courtyard charge",
+    "difficulty": "medium",
+    "category": "Order reconciliation",
+    "brief": "Morrow Market audits counter pickups against the tag revision printed on each completed receipt. A pickup total consists of the unit price on the matching posted tag multiplied by the quantity.",
+    "objective": "Find the completed pickup whose total differs from its matching posted tag. Return the tag reference first and the pickup reference second.",
+    "evidence": [
+      {
+        "title": "Maker tag book",
+        "columns": [
+          "Lot",
+          "Tag revision",
+          "Unit price",
+          "Tag state"
+        ],
+        "rows": [
+          [
+            "m02_tag_cypress_1",
+            "Cypress spoon",
+            "1",
+            "$18",
+            "Replaced"
+          ],
+          [
+            "m02_tag_cypress_2",
+            "Cypress spoon",
+            "2",
+            "$19",
+            "Posted"
+          ],
+          [
+            "m02_tag_dune_1",
+            "Dune pitcher",
+            "1",
+            "$24",
+            "Posted"
+          ],
+          [
+            "m02_tag_slate_1",
+            "Slate clip",
+            "1",
+            "$15",
+            "Posted"
+          ],
+          [
+            "m02_tag_marigold_1",
+            "Marigold tray",
+            "1",
+            "$23",
+            "Posted"
+          ]
+        ]
+      },
+      {
+        "title": "Pickup receipt book",
+        "columns": [
+          "Receipt",
+          "Lot",
+          "Tag revision",
+          "Quantity",
+          "Recorded total",
+          "Pickup state"
+        ],
+        "rows": [
+          [
+            "m02_receipt_reed",
+            "Reed",
+            "Cypress spoon",
+            "1",
+            "2",
+            "$36",
+            "Completed"
+          ],
+          [
+            "m02_receipt_teal",
+            "Teal",
+            "Slate clip",
+            "1",
+            "3",
+            "$45",
+            "Completed"
+          ],
+          [
+            "m02_receipt_moss",
+            "Moss",
+            "Dune pitcher",
+            "1",
+            "1",
+            "$20",
+            "Draft"
+          ],
+          [
+            "m02_receipt_fennel",
+            "Fennel",
+            "Cypress spoon",
+            "2",
+            "2",
+            "$36",
+            "Completed"
+          ],
+          [
+            "m02_receipt_wheat",
+            "Wheat",
+            "Marigold tray",
+            "1",
+            "2",
+            "$46",
+            "Completed"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m02_tag_cypress_2",
+      "m02_receipt_fennel"
+    ],
+    "hint": "Line up the lot name, tag revision, and pickup state before doing the arithmetic.",
+    "explanation": "The completed Fennel pickup should total $38 for two Cypress spoons at $19 each. Recording the agreed tag revision and deriving the total from it keeps the maker and buyer records aligned."
+  },
+  {
+    "machine_id": "M03",
+    "title": "The readiness digest",
+    "difficulty": "hard",
+    "category": "Release telemetry",
+    "brief": "Relaywork summarizes release readiness for the shift handoff. Each digest must reflect the latest confirmed witness for the identical release and revision within the preceding two minutes, including the digest minute. Every time shown is UTC on the same day.",
+    "objective": "Find a digest marked Ready whose latest eligible witness says Held. Return the digest reference first and its witness reference second.",
+    "evidence": [
+      {
+        "title": "Shift handoff digests",
+        "columns": [
+          "Release",
+          "Revision",
+          "Digest time UTC",
+          "Reported state"
+        ],
+        "rows": [
+          [
+            "m03_digest_lantern",
+            "Lantern",
+            "5",
+            "10:12",
+            "Ready"
+          ],
+          [
+            "m03_digest_reserve",
+            "Reserve",
+            "2",
+            "10:04",
+            "Ready"
+          ],
+          [
+            "m03_digest_cedar",
+            "Cedar",
+            "4",
+            "10:06",
+            "Ready"
+          ],
+          [
+            "m03_digest_reef",
+            "Reef",
+            "6",
+            "10:25",
+            "Held"
+          ],
+          [
+            "m03_digest_sable",
+            "Sable",
+            "3",
+            "10:23",
+            "Ready"
+          ],
+          [
+            "m03_digest_juniper",
+            "Juniper",
+            "2",
+            "10:31",
+            "Ready"
+          ]
+        ]
+      },
+      {
+        "title": "Independent readiness observations",
+        "columns": [
+          "Release",
+          "Revision",
+          "Observed UTC",
+          "Observed state",
+          "Record state"
+        ],
+        "rows": [
+          [
+            "m03_witness_reserve_1",
+            "Reserve",
+            "1",
+            "10:03",
+            "Held",
+            "Confirmed"
+          ],
+          [
+            "m03_witness_reserve_2",
+            "Reserve",
+            "2",
+            "10:04",
+            "Ready",
+            "Confirmed"
+          ],
+          [
+            "m03_witness_cedar_04",
+            "Cedar",
+            "4",
+            "10:04",
+            "Ready",
+            "Confirmed"
+          ],
+          [
+            "m03_witness_cedar_05",
+            "Cedar",
+            "4",
+            "10:05",
+            "Held",
+            "Confirmed"
+          ],
+          [
+            "m03_witness_lantern_10",
+            "Lantern",
+            "5",
+            "10:10",
+            "Ready",
+            "Confirmed"
+          ],
+          [
+            "m03_witness_lantern_13",
+            "Lantern",
+            "5",
+            "10:13",
+            "Held",
+            "Confirmed"
+          ],
+          [
+            "m03_witness_sable_21",
+            "Sable",
+            "3",
+            "10:21",
+            "Ready",
+            "Confirmed"
+          ],
+          [
+            "m03_witness_sable_22",
+            "Sable",
+            "3",
+            "10:22",
+            "Held",
+            "Draft"
+          ],
+          [
+            "m03_witness_reef",
+            "Reef",
+            "6",
+            "10:24",
+            "Held",
+            "Confirmed"
+          ],
+          [
+            "m03_witness_juniper",
+            "Juniper",
+            "2",
+            "10:27",
+            "Held",
+            "Confirmed"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m03_digest_cedar",
+      "m03_witness_cedar_05"
+    ],
+    "hint": "A witness for an earlier revision, a later minute, or a draft cannot determine the digest state.",
+    "explanation": "Cedar revision 4 was held at 10:05, one minute before the Ready digest. Its earlier Ready witness had been superseded. A reliable handoff ties each summary to the current confirmed observation for its release and revision."
+  },
+  {
+    "machine_id": "M04",
+    "title": "The missing escalation",
+    "difficulty": "medium",
+    "category": "Routing operations",
+    "brief": "Northstar Edge monitors partner route groups. A route with Continuity coverage requires an open incident after three consecutive warnings outside its planned maintenance window.",
+    "objective": "Return the one route summary that meets the escalation rule and still has no incident open.",
+    "evidence": [
+      {
+        "title": "Partner route review",
+        "columns": [
+          "Route group",
+          "Cover",
+          "Consecutive warnings",
+          "Maintenance window",
+          "Incident"
+        ],
+        "rows": [
+          [
+            "m04_heath",
+            "Heath",
+            "Continuity",
+            "4",
+            "Inside",
+            "None"
+          ],
+          [
+            "m04_depot",
+            "Depot",
+            "Standard",
+            "7",
+            "Outside",
+            "None"
+          ],
+          [
+            "m04_quay",
+            "Quay",
+            "Continuity",
+            "2",
+            "Outside",
+            "None"
+          ],
+          [
+            "m04_riverside",
+            "Riverside",
+            "Continuity",
+            "4",
+            "Outside",
+            "None"
+          ],
+          [
+            "m04_bridge",
+            "Bridge",
+            "Continuity",
+            "3",
+            "Outside",
+            "Open"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m04_riverside"
+    ],
+    "hint": "Coverage, maintenance, and consecutive warnings all matter before checking the incident column.",
+    "explanation": "Riverside has Continuity coverage and four consecutive warnings outside maintenance. An escalation review should reconcile qualifying route summaries with the incident queue."
+  },
+  {
+    "machine_id": "M05",
+    "title": "A ticket closed early",
+    "difficulty": "easy",
+    "category": "Case handoff",
+    "brief": "Goodline closes a ticket once the requester confirms that the work is complete. The Granville desk is checking the notes left for the next shift.",
+    "objective": "Return the one ticket marked Closed while requester confirmation is still Pending.",
+    "evidence": [
+      {
+        "title": "Shift ticket queue",
+        "columns": [
+          "Ticket",
+          "Request",
+          "Ticket state",
+          "Requester confirmation"
+        ],
+        "rows": [
+          [
+            "m05_easel",
+            "Easel",
+            "Meeting room display",
+            "Closed",
+            "Confirmed"
+          ],
+          [
+            "m05_yarrow",
+            "Yarrow",
+            "Print labels",
+            "Open",
+            "Pending"
+          ],
+          [
+            "m05_cord",
+            "Cord",
+            "Drawing tablet connection",
+            "Closed",
+            "Pending"
+          ],
+          [
+            "m05_pine",
+            "Pine",
+            "Reception headset",
+            "Closed",
+            "Confirmed"
+          ],
+          [
+            "m05_oak",
+            "Oak",
+            "Spare desktop setup",
+            "Review",
+            "Pending"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m05_cord"
+    ],
+    "hint": "Read the requester confirmation alongside the ticket state.",
+    "explanation": "Goodline closed the Cord ticket while the requester still needed to confirm the work. A closure rule backed by the confirmation record keeps the next shift's queue accurate."
+  },
+  {
+    "machine_id": "M06",
+    "title": "The edition that went out early",
+    "difficulty": "hard",
+    "category": "Editorial embargo",
+    "brief": "Margin schedules each approved public piece for a particular issue and time. A public release receipt earlier than its exact issue's clearance time breaches the embargo. The desk treats confirmed public receipts as publication evidence. All times use the same publication day in UTC.",
+    "objective": "Find the confirmed public receipt that predates the approved clearance for the same piece and issue. Return the clearance record first and the receipt second.",
+    "evidence": [
+      {
+        "title": "Edition clearance register",
+        "columns": [
+          "Piece",
+          "Issue",
+          "Audience",
+          "Clearance UTC",
+          "Clearance state"
+        ],
+        "rows": [
+          [
+            "m06_clear_trains_40",
+            "A room for trains",
+            "40",
+            "Public",
+            "16:00",
+            "Approved"
+          ],
+          [
+            "m06_clear_window_41",
+            "Window hinges",
+            "41",
+            "Public",
+            "18:00",
+            "Approved"
+          ],
+          [
+            "m06_clear_trains_41",
+            "A room for trains",
+            "41",
+            "Public",
+            "18:00",
+            "Approved"
+          ],
+          [
+            "m06_clear_switches_41",
+            "Paper switches",
+            "41",
+            "Public",
+            "18:00",
+            "Approved"
+          ],
+          [
+            "m06_clear_brick_41",
+            "Folded brick",
+            "41",
+            "Editorial",
+            "14:00",
+            "Approved"
+          ]
+        ]
+      },
+      {
+        "title": "Publication receipts",
+        "columns": [
+          "Piece",
+          "Issue",
+          "Audience recorded",
+          "Recorded UTC",
+          "Receipt state"
+        ],
+        "rows": [
+          [
+            "m06_receipt_switches",
+            "Paper switches",
+            "41",
+            "Public",
+            "17:52",
+            "Rehearsal"
+          ],
+          [
+            "m06_receipt_window",
+            "Window hinges",
+            "41",
+            "Public",
+            "18:06",
+            "Confirmed"
+          ],
+          [
+            "m06_receipt_trains_40",
+            "A room for trains",
+            "40",
+            "Public",
+            "16:15",
+            "Confirmed"
+          ],
+          [
+            "m06_receipt_brick",
+            "Folded brick",
+            "41",
+            "Editorial",
+            "13:57",
+            "Confirmed"
+          ],
+          [
+            "m06_receipt_trains_41",
+            "A room for trains",
+            "41",
+            "Public",
+            "17:50",
+            "Confirmed"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m06_clear_trains_41",
+      "m06_receipt_trains_41"
+    ],
+    "hint": "The same title appears in two issues. Look at the issue, audience, and receipt state before comparing times.",
+    "explanation": "Margin recorded a confirmed public receipt for A room for trains in issue 41 at 17:50, ten minutes before clearance. Each edition should enforce its own audience and release time and retain a matching publication receipt."
+  },
+  {
+    "machine_id": "M07",
+    "title": "A bulletin on the wrong tape",
+    "difficulty": "easy",
+    "category": "Moderation review",
+    "brief": "Signalwatch moderators clear bulletins before they appear on the shared tape. The evening shift is comparing review states with the tape register.",
+    "objective": "Return the one bulletin on the shared tape whose moderation is still Awaiting review.",
+    "evidence": [
+      {
+        "title": "Shared tape register",
+        "columns": [
+          "Bulletin",
+          "Channel lane",
+          "Moderation",
+          "Tape state"
+        ],
+        "rows": [
+          [
+            "m07_birch",
+            "Birch",
+            "Dispatch",
+            "Cleared",
+            "On tape"
+          ],
+          [
+            "m07_violet",
+            "Violet",
+            "Operations",
+            "Awaiting review",
+            "Queued"
+          ],
+          [
+            "m07_yew",
+            "Yew",
+            "Dispatch",
+            "Awaiting review",
+            "On tape"
+          ],
+          [
+            "m07_aster",
+            "Aster",
+            "Handoffs",
+            "Cleared",
+            "On tape"
+          ],
+          [
+            "m07_plum",
+            "Plum",
+            "Operations",
+            "Cleared",
+            "Queued"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m07_yew"
+    ],
+    "hint": "Start with bulletins already on the shared tape and read their moderation state.",
+    "explanation": "Yew reached the shared tape before a moderator cleared it. The publication record and moderation decision should be reconciled before syndicating a bulletin."
+  },
+  {
+    "machine_id": "M08",
+    "title": "The release during a custody hold",
+    "difficulty": "impossible",
+    "category": "Custody reconciliation",
+    "brief": "Lockbox tracks holds by folio and revision. An active hold applies from its recorded start. Witnesses link the exact folio and revision to a transfer slip. The review requires a Verified witness at or before a Confirmed release, and all times belong to the same day in UTC.",
+    "objective": "Find a confirmed release during an active hold with a verified matching witness. Return the applicable hold notice first, the witness second, and the release receipt third.",
+    "evidence": [
+      {
+        "title": "Hold notices",
+        "columns": [
+          "Folio",
+          "Revision",
+          "Effective UTC",
+          "Hold state"
+        ],
+        "rows": [
+          [
+            "m08_hold_ochre",
+            "Ochre",
+            "3",
+            "09:20",
+            "Active"
+          ],
+          [
+            "m08_hold_granite",
+            "Granite",
+            "2",
+            "09:10",
+            "Active"
+          ],
+          [
+            "m08_hold_juniper",
+            "Juniper",
+            "4",
+            "09:55",
+            "Active"
+          ],
+          [
+            "m08_hold_harbor",
+            "Harbor",
+            "1",
+            "09:42",
+            "Cancelled"
+          ],
+          [
+            "m08_hold_kite",
+            "Kite",
+            "1",
+            "09:05",
+            "Active"
+          ]
+        ]
+      },
+      {
+        "title": "Independent custody witness ledger",
+        "columns": [
+          "Folio",
+          "Revision",
+          "Transfer slip",
+          "Observed UTC",
+          "Witness state"
+        ],
+        "rows": [
+          [
+            "m08_witness_reed",
+            "Granite",
+            "1",
+            "Reed",
+            "09:17",
+            "Verified"
+          ],
+          [
+            "m08_witness_ink",
+            "Juniper",
+            "4",
+            "Ink",
+            "09:43",
+            "Verified"
+          ],
+          [
+            "m08_witness_copper",
+            "Granite",
+            "2",
+            "Copper",
+            "09:21",
+            "Verified"
+          ],
+          [
+            "m08_witness_quill",
+            "Ochre",
+            "3",
+            "Quill",
+            "09:32",
+            "Verified"
+          ],
+          [
+            "m08_witness_glass",
+            "Harbor",
+            "1",
+            "Glass",
+            "09:44",
+            "Verified"
+          ],
+          [
+            "m08_witness_ember",
+            "Kite",
+            "1",
+            "Ember",
+            "09:26",
+            "Draft"
+          ],
+          [
+            "m08_witness_ash",
+            "Kite",
+            "1",
+            "Ash",
+            "09:38",
+            "Verified"
+          ]
+        ]
+      },
+      {
+        "title": "Transfer receipts",
+        "columns": [
+          "Transfer slip",
+          "Release UTC",
+          "Receipt state"
+        ],
+        "rows": [
+          [
+            "m08_receipt_glass",
+            "Glass",
+            "09:46",
+            "Confirmed"
+          ],
+          [
+            "m08_receipt_reed",
+            "Reed",
+            "09:19",
+            "Confirmed"
+          ],
+          [
+            "m08_receipt_copper",
+            "Copper",
+            "09:24",
+            "Confirmed"
+          ],
+          [
+            "m08_receipt_quill",
+            "Quill",
+            "09:35",
+            "Rehearsal"
+          ],
+          [
+            "m08_receipt_ink",
+            "Ink",
+            "09:47",
+            "Confirmed"
+          ],
+          [
+            "m08_receipt_ember",
+            "Ember",
+            "09:29",
+            "Confirmed"
+          ],
+          [
+            "m08_receipt_ash",
+            "Ash",
+            "09:35",
+            "Confirmed"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m08_hold_granite",
+      "m08_witness_copper",
+      "m08_receipt_copper"
+    ],
+    "hint": "A receipt only names a transfer slip. Use its witness to resolve the revision and then compare the hold and release times.",
+    "explanation": "The Copper slip independently identifies Granite revision 2. The witness predates its 09:24 release, which falls inside the active hold from 09:10. Keying the custody check by folio and revision keeps a cleared version from being confused with a held one."
+  },
+  {
+    "machine_id": "M09",
+    "title": "The artifact cleared by the wrong desk",
+    "difficulty": "hard",
+    "category": "Release approvals",
+    "brief": "Foundry CI assigns each build a revision and a delivery lane. An artifact marked Ready must have an Approved decision for the identical build, revision and lane. The most recent confirmed decision at or before the declaration controls the review. Every time is UTC on one day.",
+    "objective": "Find the Ready artifact whose most recent eligible decision is Hold. Return the artifact declaration first and the controlling review decision second.",
+    "evidence": [
+      {
+        "title": "Artifact declarations",
+        "columns": [
+          "Build",
+          "Revision",
+          "Lane",
+          "Declared UTC",
+          "Artifact state"
+        ],
+        "rows": [
+          [
+            "m09_artifact_meadow_22",
+            "Meadow",
+            "22",
+            "Delivery",
+            "14:34",
+            "Ready"
+          ],
+          [
+            "m09_artifact_vector",
+            "Vector",
+            "9",
+            "Preview",
+            "14:52",
+            "Ready"
+          ],
+          [
+            "m09_artifact_comet",
+            "Comet",
+            "18",
+            "Delivery",
+            "14:20",
+            "Ready"
+          ],
+          [
+            "m09_artifact_meadow_23",
+            "Meadow",
+            "23",
+            "Delivery",
+            "15:10",
+            "Staged"
+          ],
+          [
+            "m09_artifact_kiln",
+            "Kiln",
+            "7",
+            "Delivery",
+            "15:31",
+            "Ready"
+          ]
+        ]
+      },
+      {
+        "title": "Release desk decisions",
+        "columns": [
+          "Build",
+          "Revision",
+          "Lane",
+          "Decision UTC",
+          "Decision",
+          "Record state"
+        ],
+        "rows": [
+          [
+            "m09_review_comet_12",
+            "Comet",
+            "18",
+            "Delivery",
+            "14:12",
+            "Approved",
+            "Confirmed"
+          ],
+          [
+            "m09_review_comet_preview",
+            "Comet",
+            "18",
+            "Preview",
+            "14:18",
+            "Approved",
+            "Confirmed"
+          ],
+          [
+            "m09_review_comet_19",
+            "Comet",
+            "18",
+            "Delivery",
+            "14:19",
+            "Hold",
+            "Confirmed"
+          ],
+          [
+            "m09_review_comet_25",
+            "Comet",
+            "18",
+            "Delivery",
+            "14:25",
+            "Approved",
+            "Confirmed"
+          ],
+          [
+            "m09_review_meadow_22",
+            "Meadow",
+            "22",
+            "Delivery",
+            "14:32",
+            "Approved",
+            "Confirmed"
+          ],
+          [
+            "m09_review_vector_preview",
+            "Vector",
+            "9",
+            "Preview",
+            "14:49",
+            "Approved",
+            "Confirmed"
+          ],
+          [
+            "m09_review_vector_delivery",
+            "Vector",
+            "9",
+            "Delivery",
+            "14:50",
+            "Hold",
+            "Confirmed"
+          ],
+          [
+            "m09_review_meadow_23",
+            "Meadow",
+            "23",
+            "Delivery",
+            "15:09",
+            "Hold",
+            "Confirmed"
+          ],
+          [
+            "m09_review_kiln_28",
+            "Kiln",
+            "7",
+            "Delivery",
+            "15:28",
+            "Approved",
+            "Confirmed"
+          ],
+          [
+            "m09_review_kiln_30",
+            "Kiln",
+            "7",
+            "Delivery",
+            "15:30",
+            "Hold",
+            "Draft"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m09_artifact_comet",
+      "m09_review_comet_19"
+    ],
+    "hint": "An earlier approval can be superseded. Check the exact lane and revision, then pick the latest confirmed record before the declaration.",
+    "explanation": "Comet revision 18 was cleared for Preview, but its controlling Delivery decision at 14:20 was the 14:19 Hold. Release readiness should depend on the review state for that exact artifact and lane."
+  },
+  {
+    "machine_id": "M10",
+    "title": "A studio card that changed after proof",
+    "difficulty": "medium",
+    "category": "Design handoff",
+    "brief": "Kiteboard designers approve a heading for each board revision before the client handoff. Published cards must carry the approved heading for the exact board and revision.",
+    "objective": "Find the published card with a heading that differs from its matching approved proof. Return the proof record first and the published card second.",
+    "evidence": [
+      {
+        "title": "Approved studio proofs",
+        "columns": [
+          "Board",
+          "Revision",
+          "Approved heading"
+        ],
+        "rows": [
+          [
+            "m10_proof_willow_2",
+            "Willow",
+            "2",
+            "Woodcut studies"
+          ],
+          [
+            "m10_proof_willow_3",
+            "Willow",
+            "3",
+            "Street elevations"
+          ],
+          [
+            "m10_proof_maple",
+            "Maple",
+            "1",
+            "Workshop elevations"
+          ],
+          [
+            "m10_proof_linden",
+            "Linden",
+            "4",
+            "Field samples"
+          ],
+          [
+            "m10_proof_amber",
+            "Amber",
+            "2",
+            "Cover sketches"
+          ]
+        ]
+      },
+      {
+        "title": "Client handoff cards",
+        "columns": [
+          "Board",
+          "Revision",
+          "Visible heading",
+          "Card state"
+        ],
+        "rows": [
+          [
+            "m10_card_maple",
+            "Maple",
+            "1",
+            "Workshop elevations",
+            "Published"
+          ],
+          [
+            "m10_card_willow_2",
+            "Willow",
+            "2",
+            "Woodcut studies",
+            "Published"
+          ],
+          [
+            "m10_card_linden",
+            "Linden",
+            "4",
+            "Field samples",
+            "Published"
+          ],
+          [
+            "m10_card_amber",
+            "Amber",
+            "2",
+            "Early cover concepts",
+            "Draft"
+          ],
+          [
+            "m10_card_willow_3",
+            "Willow",
+            "3",
+            "Woodcut studies",
+            "Published"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m10_proof_willow_3",
+      "m10_card_willow_3"
+    ],
+    "hint": "A heading that was correct for one revision can be stale on the next one.",
+    "explanation": "Willow revision 3 was approved as Street elevations, but its published card carried the revision 2 heading. Binding published cards to the exact approved proof keeps handoff materials in sync."
+  },
+  {
+    "machine_id": "M11",
+    "title": "A conversion queued before intake",
+    "difficulty": "medium",
+    "category": "Warehouse reconciliation",
+    "brief": "Backlog stages converted files for dispatch once every declared source is accounted for and the intake receipt is verified. The afternoon crew is reviewing the dispatch cart against its intake tally.",
+    "objective": "Return the one entry in Dispatch that lacks the full declared source count or a verified receipt.",
+    "evidence": [
+      {
+        "title": "Conversion floor tally",
+        "columns": [
+          "Batch",
+          "Declared sources",
+          "Sources received",
+          "Receipt state",
+          "Floor stage"
+        ],
+        "rows": [
+          [
+            "m11_mint",
+            "Mint broadsheets",
+            "3",
+            "3",
+            "Pending",
+            "Review"
+          ],
+          [
+            "m11_cedar",
+            "Cedar ledger labels",
+            "6",
+            "5",
+            "Verified",
+            "Dispatch"
+          ],
+          [
+            "m11_wren",
+            "Wren plant labels",
+            "5",
+            "5",
+            "Verified",
+            "Dispatch"
+          ],
+          [
+            "m11_atlas",
+            "Atlas invoice packet",
+            "4",
+            "4",
+            "Pending",
+            "Review"
+          ],
+          [
+            "m11_noon",
+            "Noon gallery scans",
+            "7",
+            "6",
+            "Verified",
+            "Intake"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m11_cedar"
+    ],
+    "hint": "A verified receipt does not by itself establish that every declared source has arrived.",
+    "explanation": "Cedar reached Dispatch with five of its six sources received. The cart status should depend on both the intake tally and verification record."
+  },
+  {
+    "machine_id": "M12",
+    "title": "Off the record",
+    "difficulty": "easy",
+    "category": "Publication clearance",
+    "brief": "Alder & Rowe is preparing a public practice index. The editor needs a market-entry practice brief with signed publication consent and an anonymized draft on file.",
+    "objective": "Submit the reference for the single listing ready for that index entry.",
+    "evidence": [
+      {
+        "title": "Editorial listings",
+        "columns": [
+          "Engagement",
+          "Practice",
+          "Format",
+          "Consent",
+          "Anonymized draft"
+        ],
+        "rows": [
+          [
+            "atlas-west",
+            "West Loom",
+            "Market entry",
+            "Case study",
+            "Signed",
+            "On file"
+          ],
+          [
+            "atlas-delta",
+            "Delta Field",
+            "Market entry",
+            "Practice brief",
+            "Pending",
+            "On file"
+          ],
+          [
+            "atlas-north",
+            "North Cut",
+            "Market entry",
+            "Practice brief",
+            "Signed",
+            "On file"
+          ],
+          [
+            "atlas-coast",
+            "Coast Bridge",
+            "Operating review",
+            "Practice brief",
+            "Signed",
+            "On file"
+          ],
+          [
+            "atlas-harbor",
+            "Harbor Street",
+            "Market entry",
+            "Practice brief",
+            "Signed",
+            "Missing"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "atlas-north"
+    ],
+    "hint": "Read the format, consent, and draft columns together. A close topical match can still be the wrong document.",
+    "explanation": "North Cut is a market-entry practice brief with signed consent and an anonymized draft on file. Every other listing is outside one of those requirements."
+  },
+  {
+    "machine_id": "M13",
+    "title": "Docket closes at ten thirty-five",
+    "difficulty": "medium",
+    "category": "Approval records",
+    "brief": "Quorum releases the Repair stock decision only after Engineering and Finance both approve it during its active review window. The opening and closing times count as part of the window.",
+    "objective": "Submit two references from the Approval register in this order: the qualifying Engineering approval, then the qualifying Finance approval.",
+    "evidence": [
+      {
+        "title": "Docket windows",
+        "columns": [
+          "Docket",
+          "Decision",
+          "Opens",
+          "Closes"
+        ],
+        "rows": [
+          [
+            "quorum-q19",
+            "Q-19",
+            "Counter refresh",
+            "10:00",
+            "10:20"
+          ],
+          [
+            "quorum-q17",
+            "Q-17",
+            "Repair stock",
+            "10:00",
+            "10:35"
+          ],
+          [
+            "quorum-q21",
+            "Q-21",
+            "Tooling lease",
+            "09:50",
+            "10:30"
+          ]
+        ]
+      },
+      {
+        "title": "Approval register",
+        "columns": [
+          "Docket",
+          "Role",
+          "Review time",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "quorum-engineering-early",
+            "Q-17",
+            "Engineering",
+            "09:58",
+            "Approved"
+          ],
+          [
+            "quorum-finance-deferred",
+            "Q-17",
+            "Finance",
+            "10:11",
+            "Deferred"
+          ],
+          [
+            "quorum-finance-other",
+            "Q-19",
+            "Finance",
+            "10:04",
+            "Approved"
+          ],
+          [
+            "quorum-engineering",
+            "Q-17",
+            "Engineering",
+            "10:18",
+            "Approved"
+          ],
+          [
+            "quorum-finance-late",
+            "Q-17",
+            "Finance",
+            "10:40",
+            "Approved"
+          ],
+          [
+            "quorum-finance",
+            "Q-17",
+            "Finance",
+            "10:31",
+            "Approved"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "quorum-engineering",
+      "quorum-finance"
+    ],
+    "hint": "Locate the docket first, then use its own time window for both approvals.",
+    "explanation": "Repair stock is docket Q-17. Its 10:18 Engineering approval and 10:31 Finance approval fall inside the 10:00 to 10:35 window. The early, deferred, late, and other-docket entries do not qualify."
+  },
+  {
+    "machine_id": "M14",
+    "title": "The bundle before freeze",
+    "difficulty": "hard",
+    "category": "Build provenance",
+    "brief": "Kilnworks is preparing the clipboard service release. The handoff requires a passed Stable build of revision R09 for Linux x64, plus its full release bundle verified by 15:00 inclusive. The bundle register must match the build run, revision, and platform.",
+    "objective": "Submit the qualifying Build floor reference first, followed by the matching verified full release bundle reference.",
+    "evidence": [
+      {
+        "title": "Build floor",
+        "columns": [
+          "Build run",
+          "Service",
+          "Lane",
+          "Revision",
+          "Platform",
+          "Result"
+        ],
+        "rows": [
+          [
+            "foundry-m30",
+            "K-230",
+            "Clipboard",
+            "Stable",
+            "R09",
+            "macOS arm64",
+            "Passed"
+          ],
+          [
+            "foundry-m31",
+            "K-231",
+            "Clipboard",
+            "Candidate",
+            "R09",
+            "Linux x64",
+            "Passed"
+          ],
+          [
+            "foundry-m32",
+            "K-232",
+            "Clipboard",
+            "Stable",
+            "R09",
+            "Linux x64",
+            "Passed"
+          ],
+          [
+            "foundry-m34",
+            "K-234",
+            "Clipboard",
+            "Stable",
+            "R10",
+            "Linux x64",
+            "Passed"
+          ],
+          [
+            "foundry-m35",
+            "K-235",
+            "Clipboard",
+            "Stable",
+            "R09",
+            "Linux x64",
+            "Passed"
+          ],
+          [
+            "foundry-m36",
+            "K-236",
+            "Clipboard",
+            "Stable",
+            "R09",
+            "Linux x64",
+            "Cancelled"
+          ]
+        ]
+      },
+      {
+        "title": "Bundle register",
+        "columns": [
+          "Build run",
+          "Revision",
+          "Platform",
+          "Artifact",
+          "Verification",
+          "Time"
+        ],
+        "rows": [
+          [
+            "foundry-a30",
+            "K-230",
+            "R09",
+            "Linux x64",
+            "Full release bundle",
+            "Verified",
+            "14:29"
+          ],
+          [
+            "foundry-a35",
+            "K-235",
+            "R09",
+            "Linux x64",
+            "Full release bundle",
+            "Verified",
+            "15:08"
+          ],
+          [
+            "foundry-a32-log",
+            "K-232",
+            "R09",
+            "Linux x64",
+            "Compile log",
+            "Verified",
+            "14:46"
+          ],
+          [
+            "foundry-a31",
+            "K-231",
+            "R09",
+            "Linux x64",
+            "Full release bundle",
+            "Verified",
+            "14:42"
+          ],
+          [
+            "foundry-a32-old",
+            "K-232",
+            "R08",
+            "Linux x64",
+            "Full release bundle",
+            "Verified",
+            "14:48"
+          ],
+          [
+            "foundry-a36",
+            "K-236",
+            "R09",
+            "Linux x64",
+            "Full release bundle",
+            "Pending",
+            "14:50"
+          ],
+          [
+            "foundry-a32",
+            "K-232",
+            "R09",
+            "Linux x64",
+            "Full release bundle",
+            "Verified",
+            "14:57"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "foundry-m32",
+      "foundry-a32"
+    ],
+    "hint": "A plausible bundle label does not establish provenance. Compare all three identity fields with the build record.",
+    "explanation": "K-232 is a passed Stable Clipboard build for revision R09 on Linux x64. Its 14:57 bundle agrees on run, revision, and platform and was verified before freeze. The matching bundle for the other passed build was verified too late."
+  },
+  {
+    "machine_id": "M15",
+    "title": "Between the refresh bells",
+    "difficulty": "hard",
+    "category": "Delivery timeline",
+    "brief": "Edgewise support is reconstructing when the North region public edition still showed the prior revision. An active refresh matches an observation only when region and edition agree and the observation time is at or after the listed start, but strictly before its end.",
+    "objective": "Submit the North public monitor reference showing Spring-03 while Spring-04 was expected, then the covering active refresh reference.",
+    "evidence": [
+      {
+        "title": "Delivery monitor",
+        "columns": [
+          "Region",
+          "Edition",
+          "Time",
+          "Expected",
+          "Observed"
+        ],
+        "rows": [
+          [
+            "cache-watch-before",
+            "North",
+            "Public",
+            "14:12",
+            "Spring-04",
+            "Spring-03"
+          ],
+          [
+            "cache-watch-staff",
+            "North",
+            "Staff",
+            "14:20",
+            "Spring-04",
+            "Spring-03"
+          ],
+          [
+            "cache-watch-current",
+            "North",
+            "Public",
+            "14:18",
+            "Spring-04",
+            "Spring-04"
+          ],
+          [
+            "cache-watch-south",
+            "South",
+            "Public",
+            "14:22",
+            "Spring-04",
+            "Spring-03"
+          ],
+          [
+            "cache-watch-overlap",
+            "North",
+            "Public",
+            "14:20",
+            "Spring-04",
+            "Spring-03"
+          ],
+          [
+            "cache-watch-end",
+            "North",
+            "Public",
+            "14:24",
+            "Spring-04",
+            "Spring-03"
+          ]
+        ]
+      },
+      {
+        "title": "Shift refresh log",
+        "columns": [
+          "Region",
+          "Edition",
+          "Activity",
+          "Starts",
+          "Ends"
+        ],
+        "rows": [
+          [
+            "cache-shift-scheduled",
+            "North",
+            "Public",
+            "Scheduled",
+            "14:10",
+            "14:18"
+          ],
+          [
+            "cache-shift-staff",
+            "North",
+            "Staff",
+            "Active refresh",
+            "14:16",
+            "14:24"
+          ],
+          [
+            "cache-shift-active",
+            "North",
+            "Public",
+            "Active refresh",
+            "14:16",
+            "14:24"
+          ],
+          [
+            "cache-shift-south",
+            "South",
+            "Public",
+            "Active refresh",
+            "14:19",
+            "14:24"
+          ],
+          [
+            "cache-shift-check",
+            "North",
+            "Public",
+            "Post-refresh check",
+            "14:24",
+            "14:35"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "cache-watch-overlap",
+      "cache-shift-active"
+    ],
+    "hint": "Group by region and edition before comparing timestamps. Pay attention to the wording about the end time.",
+    "explanation": "The North Public monitor at 14:20 expected Spring-04 and observed Spring-03 inside the North Public active interval starting at 14:16 and ending before 14:24. The matching-version observation and the observation exactly at 14:24 do not qualify."
+  },
+  {
+    "machine_id": "M16",
+    "title": "What went in the packet",
+    "difficulty": "medium",
+    "category": "Custody handoff",
+    "brief": "Tidevault is assembling the Visitor packet. For the breakwater chart, use the newest revision marked Cleared for that packet. A receiving inspection only qualifies if its object, revision, and packet agree with the clearance and it says Ready.",
+    "objective": "Submit the qualifying Custody manifest reference, followed by its Ready Receiving inspection reference.",
+    "evidence": [
+      {
+        "title": "Custody manifest",
+        "columns": [
+          "Object",
+          "Revision",
+          "Packet",
+          "Clearance"
+        ],
+        "rows": [
+          [
+            "harbor-manifest-old",
+            "Breakwater chart",
+            "4",
+            "Visitor packet",
+            "Cleared"
+          ],
+          [
+            "harbor-manifest-draft",
+            "Breakwater chart",
+            "6",
+            "Visitor packet",
+            "Review"
+          ],
+          [
+            "harbor-manifest-internal",
+            "Breakwater chart",
+            "7",
+            "Staff packet",
+            "Cleared"
+          ],
+          [
+            "harbor-manifest-visitor",
+            "Breakwater chart",
+            "5",
+            "Visitor packet",
+            "Cleared"
+          ],
+          [
+            "harbor-manifest-map",
+            "Tide pool map",
+            "8",
+            "Visitor packet",
+            "Cleared"
+          ]
+        ]
+      },
+      {
+        "title": "Receiving inspections",
+        "columns": [
+          "Object",
+          "Revision",
+          "Packet",
+          "Inspection"
+        ],
+        "rows": [
+          [
+            "harbor-scan-earlier",
+            "Breakwater chart",
+            "4",
+            "Visitor packet",
+            "Ready"
+          ],
+          [
+            "harbor-scan-staff",
+            "Breakwater chart",
+            "5",
+            "Staff packet",
+            "Ready"
+          ],
+          [
+            "harbor-scan-held",
+            "Breakwater chart",
+            "5",
+            "Visitor packet",
+            "Held"
+          ],
+          [
+            "harbor-scan-ready",
+            "Breakwater chart",
+            "5",
+            "Visitor packet",
+            "Ready"
+          ],
+          [
+            "harbor-scan-map",
+            "Tide pool map",
+            "8",
+            "Visitor packet",
+            "Ready"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "harbor-manifest-visitor",
+      "harbor-scan-ready"
+    ],
+    "hint": "Find the newest revision only within the requested object, packet, and clearance status.",
+    "explanation": "Revision 5 is the highest cleared Breakwater chart revision for the Visitor packet. The Ready inspection for that same object, revision, and packet confirms the handoff."
+  },
+  {
+    "machine_id": "M17",
+    "title": "The front-page slot",
+    "difficulty": "easy",
+    "category": "Newsroom editing",
+    "brief": "Pressroom is closing the Morning edition. The front-page slot requires copy marked Final and its photo caption marked Checked.",
+    "objective": "Submit the single story reference cleared for that front-page slot.",
+    "evidence": [
+      {
+        "title": "Edition copy desk",
+        "columns": [
+          "Story",
+          "Edition",
+          "Slot",
+          "Copy",
+          "Caption"
+        ],
+        "rows": [
+          [
+            "press-station",
+            "New station hours",
+            "Evening",
+            "Front page",
+            "Final",
+            "Checked"
+          ],
+          [
+            "press-depot",
+            "Depot street reopening",
+            "Morning",
+            "Front page",
+            "Draft",
+            "Checked"
+          ],
+          [
+            "press-bridge",
+            "Bridge parade notice",
+            "Morning",
+            "Front page",
+            "Final",
+            "Pending"
+          ],
+          [
+            "press-bus",
+            "Early bus changes",
+            "Morning",
+            "Front page",
+            "Final",
+            "Checked"
+          ],
+          [
+            "press-books",
+            "Bookshop roundtable",
+            "Morning",
+            "Culture",
+            "Final",
+            "Checked"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "press-bus"
+    ],
+    "hint": "Compare the edition and slot as well as the two editorial checks.",
+    "explanation": "Early bus changes is the Morning front-page story whose copy is Final and whose caption is Checked."
+  },
+  {
+    "machine_id": "M18",
+    "title": "The earliest carrier",
+    "difficulty": "medium",
+    "category": "Retail dispatch",
+    "brief": "Northcart needs the paid, packed West-zone order assigned to the North depot. Pick the earliest Booked North depot pickup serving West whose packing cutoff is at or after the order packing time.",
+    "objective": "Submit the qualifying Order queue reference first and the earliest eligible Carrier board pickup reference second.",
+    "evidence": [
+      {
+        "title": "Order queue",
+        "columns": [
+          "Order",
+          "Depot",
+          "Zone",
+          "Payment",
+          "Packing state",
+          "Packed at"
+        ],
+        "rows": [
+          [
+            "shop-order-east-zone",
+            "NC-380",
+            "North",
+            "East",
+            "Paid",
+            "Packed",
+            "13:19"
+          ],
+          [
+            "shop-order-ready",
+            "NC-381",
+            "North",
+            "West",
+            "Paid",
+            "Packed",
+            "13:24"
+          ],
+          [
+            "shop-order-wait",
+            "NC-382",
+            "North",
+            "West",
+            "Paid",
+            "Waiting",
+            "Not packed"
+          ],
+          [
+            "shop-order-other-depot",
+            "NC-383",
+            "East",
+            "West",
+            "Paid",
+            "Packed",
+            "13:03"
+          ],
+          [
+            "shop-order-unpaid",
+            "NC-384",
+            "North",
+            "West",
+            "Pending",
+            "Packed",
+            "13:15"
+          ]
+        ]
+      },
+      {
+        "title": "Carrier board",
+        "columns": [
+          "Depot",
+          "Zone",
+          "Pickup",
+          "Packing cutoff",
+          "Booking"
+        ],
+        "rows": [
+          [
+            "shop-pickup-too-early",
+            "North",
+            "West",
+            "13:00",
+            "12:50",
+            "Booked"
+          ],
+          [
+            "shop-pickup-cancelled",
+            "North",
+            "West",
+            "13:35",
+            "13:30",
+            "Cancelled"
+          ],
+          [
+            "shop-pickup-elsewhere",
+            "East",
+            "West",
+            "13:40",
+            "13:32",
+            "Booked"
+          ],
+          [
+            "shop-pickup-first",
+            "North",
+            "West",
+            "13:45",
+            "13:30",
+            "Booked"
+          ],
+          [
+            "shop-pickup-later",
+            "North",
+            "West",
+            "14:10",
+            "13:50",
+            "Booked"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "shop-order-ready",
+      "shop-pickup-first"
+    ],
+    "hint": "The earliest published time is useful only after checking the packing cutoff and booking state.",
+    "explanation": "NC-381 is paid and packed at 13:24 for North depot and West zone. The 13:45 collection is the earliest still booked that serves it and accepts packing through 13:30."
+  },
+  {
+    "machine_id": "M19",
+    "title": "Three widths, one release",
+    "difficulty": "hard",
+    "category": "Layout acceptance",
+    "brief": "Canvasite needs a Booking page preview for review. Its export must use approved copy, and its current QA sweep must cover the same export name, page, and revision. At 320, 390 and 1440 pixels every result must be Fits, and the booking action must be Visible at all three widths.",
+    "objective": "Submit the Design exports reference first and its matching QA sweeps reference second. Use a sweep marked Current.",
+    "evidence": [
+      {
+        "title": "Design exports",
+        "columns": [
+          "Export",
+          "Page",
+          "Revision",
+          "Copy"
+        ],
+        "rows": [
+          [
+            "wix-export-studio",
+            "CN-42",
+            "Studio",
+            "R06",
+            "Approved"
+          ],
+          [
+            "wix-export-draft",
+            "CN-43",
+            "Booking",
+            "R06",
+            "Draft"
+          ],
+          [
+            "wix-export-overflow",
+            "CN-44",
+            "Booking",
+            "R06",
+            "Approved"
+          ],
+          [
+            "wix-export-release",
+            "CN-45",
+            "Booking",
+            "R07",
+            "Approved"
+          ],
+          [
+            "wix-export-obsolete",
+            "CN-46",
+            "Booking",
+            "R08",
+            "Approved"
+          ]
+        ]
+      },
+      {
+        "title": "QA sweeps",
+        "columns": [
+          "Export",
+          "Page",
+          "Revision",
+          "Sweep",
+          "320 px",
+          "390 px",
+          "1440 px",
+          "Booking action"
+        ],
+        "rows": [
+          [
+            "wix-sweep-studio",
+            "CN-42",
+            "Studio",
+            "R06",
+            "Current",
+            "Fits",
+            "Fits",
+            "Fits",
+            "Visible at all widths"
+          ],
+          [
+            "wix-sweep-draft",
+            "CN-43",
+            "Booking",
+            "R06",
+            "Current",
+            "Fits",
+            "Fits",
+            "Fits",
+            "Visible at all widths"
+          ],
+          [
+            "wix-sweep-overflow",
+            "CN-44",
+            "Booking",
+            "R06",
+            "Current",
+            "Overflows",
+            "Fits",
+            "Fits",
+            "Visible at all widths"
+          ],
+          [
+            "wix-sweep-release-old",
+            "CN-45",
+            "Booking",
+            "R06",
+            "Superseded",
+            "Fits",
+            "Fits",
+            "Fits",
+            "Visible at all widths"
+          ],
+          [
+            "wix-sweep-release",
+            "CN-45",
+            "Booking",
+            "R07",
+            "Current",
+            "Fits",
+            "Fits",
+            "Fits",
+            "Visible at all widths"
+          ],
+          [
+            "wix-sweep-hidden",
+            "CN-46",
+            "Booking",
+            "R08",
+            "Current",
+            "Fits",
+            "Fits",
+            "Fits",
+            "Hidden at 320 px"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "wix-export-release",
+      "wix-sweep-release"
+    ],
+    "hint": "Keep separate the status of the copy and the status of the evidence for the same revision.",
+    "explanation": "CN-45 revision R07 is a Booking export with approved copy. Its current sweep for that revision shows Fits and a visible booking action at all three required widths."
+  },
+  {
+    "machine_id": "M20",
+    "title": "Read the wall label",
+    "difficulty": "medium",
+    "category": "Collection curation",
+    "brief": "Gallery is checking the room label for work GL-52. The ready draft must match the signed proof exactly on work title and maker credit, and it must have a Written access note.",
+    "objective": "Submit only the qualifying Room label drafts reference. The signed proof is lookup evidence and is outside the submitted answer.",
+    "evidence": [
+      {
+        "title": "Signed print proofs",
+        "columns": [
+          "Work",
+          "Display title",
+          "Maker credit"
+        ],
+        "rows": [
+          [
+            "gallery-proof-49",
+            "GL-49",
+            "A study of north light",
+            "South Window Studio"
+          ],
+          [
+            "gallery-proof-52",
+            "GL-52",
+            "Concrete in winter",
+            "Silt Collective"
+          ],
+          [
+            "gallery-proof-53",
+            "GL-53",
+            "Concrete after rain",
+            "Northglass Workshop"
+          ]
+        ]
+      },
+      {
+        "title": "Room label drafts",
+        "columns": [
+          "Work",
+          "Display title",
+          "Maker credit",
+          "Access note"
+        ],
+        "rows": [
+          [
+            "gallery-draft-other",
+            "GL-53",
+            "Concrete after rain",
+            "Northglass Workshop",
+            "Written"
+          ],
+          [
+            "gallery-draft-title",
+            "GL-52",
+            "Concrete in late winter",
+            "Silt Collective",
+            "Written"
+          ],
+          [
+            "gallery-draft-access",
+            "GL-52",
+            "Concrete in winter",
+            "Silt Collective",
+            "Pending"
+          ],
+          [
+            "gallery-draft-maker",
+            "GL-52",
+            "Concrete in winter",
+            "Silt Studio",
+            "Written"
+          ],
+          [
+            "gallery-draft-ready",
+            "GL-52",
+            "Concrete in winter",
+            "Silt Collective",
+            "Written"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "gallery-draft-ready"
+    ],
+    "hint": "Use the approved proof as the source for two exact text matches. Then inspect the access note separately.",
+    "explanation": "The qualifying GL-52 draft matches the signed title Concrete in winter and maker credit Silt Collective, and its access note is Written."
+  },
+  {
+    "machine_id": "M21",
+    "title": "Saturday opening hours",
+    "difficulty": "easy",
+    "category": "Public notices",
+    "brief": "Civicline needs a Libraries opening-hours notice for Festival Saturday. The public desk can use it only when review is Granted and the audience is Everyone.",
+    "objective": "Submit the reference for the single notice ready for the public desk.",
+    "evidence": [
+      {
+        "title": "Communications queue",
+        "columns": [
+          "Department",
+          "Notice",
+          "Applies to",
+          "Review",
+          "Audience"
+        ],
+        "rows": [
+          [
+            "civic-noticeparks",
+            "Parks",
+            "Opening hours",
+            "Festival Saturday",
+            "Granted",
+            "Everyone"
+          ],
+          [
+            "civic-noticesun",
+            "Libraries",
+            "Opening hours",
+            "Festival Sunday",
+            "Granted",
+            "Everyone"
+          ],
+          [
+            "civic-noticepending",
+            "Libraries",
+            "Opening hours",
+            "Festival Saturday",
+            "Pending",
+            "Everyone"
+          ],
+          [
+            "civic-noticestaff",
+            "Libraries",
+            "Opening hours",
+            "Festival Saturday",
+            "Granted",
+            "Staff"
+          ],
+          [
+            "civic-noticepublic",
+            "Libraries",
+            "Opening hours",
+            "Festival Saturday",
+            "Granted",
+            "Everyone"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "civic-noticepublic"
+    ],
+    "hint": "A granted notice can still belong to the wrong date, department, or audience.",
+    "explanation": "The qualifying notice covers Libraries opening hours on Festival Saturday, with review Granted and audience Everyone."
+  },
+  {
+    "machine_id": "M22",
+    "title": "The launch board changed twice",
+    "difficulty": "impossible",
+    "category": "Release reconciliation",
+    "brief": "Tilestone is reconciling the 18:00 public launch of Open Reading Rooms for the North edition. Only revision R5 and the Public launch phase qualify. Both preflight checks must be Pass. Join by card and revision, and then require the same asset batch in the preflight and dispatch records. For a card, revision, batch, and 18:00 slot, the latest dispatch decision by timestamp controls.",
+    "objective": "Submit exactly three references in this order: the eligible Campaign card, its passing Preflight sheet, and the controlling 18:00 Dispatch decision with state Confirmed.",
+    "evidence": [
+      {
+        "title": "Campaign cards",
+        "columns": [
+          "Card",
+          "Campaign",
+          "Edition",
+          "Revision",
+          "Phase"
+        ],
+        "rows": [
+          [
+            "tilda-card-old",
+            "TL-91",
+            "Open Reading Rooms",
+            "North",
+            "R4",
+            "Public launch"
+          ],
+          [
+            "tilda-card-south",
+            "TL-94",
+            "Open Reading Rooms",
+            "South",
+            "R5",
+            "Public launch"
+          ],
+          [
+            "tilda-card-delayed",
+            "TL-92",
+            "Open Reading Rooms",
+            "North",
+            "R5",
+            "Public launch"
+          ],
+          [
+            "tilda-card-rehearsal",
+            "TL-95",
+            "Open Reading Rooms",
+            "North",
+            "R5",
+            "Rehearsal"
+          ],
+          [
+            "tilda-card-launch",
+            "TL-93",
+            "Open Reading Rooms",
+            "North",
+            "R5",
+            "Public launch"
+          ],
+          [
+            "tilda-card-other",
+            "TL-96",
+            "Repair Weekend",
+            "North",
+            "R5",
+            "Public launch"
+          ]
+        ]
+      },
+      {
+        "title": "Preflight sheets",
+        "columns": [
+          "Card",
+          "Revision",
+          "Asset batch",
+          "Page check",
+          "Caption check"
+        ],
+        "rows": [
+          [
+            "tilda-preflight-old",
+            "TL-91",
+            "R4",
+            "K08",
+            "Pass",
+            "Pass"
+          ],
+          [
+            "tilda-preflight-pending",
+            "TL-92",
+            "R5",
+            "K09",
+            "Pass",
+            "Pending"
+          ],
+          [
+            "tilda-preflight-delayed",
+            "TL-92",
+            "R5",
+            "K10",
+            "Pass",
+            "Pass"
+          ],
+          [
+            "tilda-preflight-south",
+            "TL-94",
+            "R5",
+            "K10",
+            "Pass",
+            "Pass"
+          ],
+          [
+            "tilda-preflight-failed",
+            "TL-93",
+            "R5",
+            "K11",
+            "Pass",
+            "Fail"
+          ],
+          [
+            "tilda-preflight-launch",
+            "TL-93",
+            "R5",
+            "K10",
+            "Pass",
+            "Pass"
+          ],
+          [
+            "tilda-preflight-rehearsal",
+            "TL-95",
+            "R5",
+            "K12",
+            "Pass",
+            "Pass"
+          ]
+        ]
+      },
+      {
+        "title": "Dispatch decisions",
+        "columns": [
+          "Card",
+          "Revision",
+          "Asset batch",
+          "Launch slot",
+          "Decision time",
+          "State"
+        ],
+        "rows": [
+          [
+            "tilda-dispatch-old",
+            "TL-91",
+            "R4",
+            "K08",
+            "18:00",
+            "17:00",
+            "Confirmed"
+          ],
+          [
+            "tilda-dispatch-delayed-early",
+            "TL-92",
+            "R5",
+            "K10",
+            "18:00",
+            "17:10",
+            "Confirmed"
+          ],
+          [
+            "tilda-dispatch-pending",
+            "TL-92",
+            "R5",
+            "K09",
+            "18:00",
+            "17:05",
+            "Confirmed"
+          ],
+          [
+            "tilda-dispatch-launch-later",
+            "TL-93",
+            "R5",
+            "K10",
+            "18:30",
+            "17:22",
+            "Confirmed"
+          ],
+          [
+            "tilda-dispatch-failed",
+            "TL-93",
+            "R5",
+            "K11",
+            "18:00",
+            "17:25",
+            "Confirmed"
+          ],
+          [
+            "tilda-dispatch-withdrawn",
+            "TL-92",
+            "R5",
+            "K10",
+            "18:00",
+            "17:40",
+            "Withdrawn"
+          ],
+          [
+            "tilda-dispatch-south",
+            "TL-94",
+            "R5",
+            "K10",
+            "18:00",
+            "17:49",
+            "Confirmed"
+          ],
+          [
+            "tilda-dispatch-launch-old",
+            "TL-93",
+            "R5",
+            "K10",
+            "18:00",
+            "17:30",
+            "On hold"
+          ],
+          [
+            "tilda-dispatch-rehearsal",
+            "TL-95",
+            "R5",
+            "K12",
+            "18:00",
+            "17:53",
+            "Confirmed"
+          ],
+          [
+            "tilda-dispatch-launch",
+            "TL-93",
+            "R5",
+            "K10",
+            "18:00",
+            "17:55",
+            "Confirmed"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "tilda-card-launch",
+      "tilda-preflight-launch",
+      "tilda-dispatch-launch"
+    ],
+    "hint": "Compare timestamps only among dispatch rows that agree on card, revision, batch, and launch slot. A previously confirmed decision can be superseded.",
+    "explanation": "TL-93 is a North R5 public-launch card, and its K10 preflight passes both checks. Its 17:55 Confirmed dispatch supersedes the earlier hold for that exact 18:00 slot. TL-92 K10 was withdrawn, and preflights for the other North R5 public-launch batches contain pending or failed checks."
+  },
+  {
+    "machine_id": "M23",
+    "title": "The Orchard Forms release",
+    "difficulty": "medium",
+    "category": "Release integrity",
+    "brief": "Flowcraft's morning handover covers a production release for Orchard Forms. A preview build was also recorded. The release engineer needs to connect the authorized revision to the production movement.",
+    "objective": "Submit the signed production approval for Orchard Forms first, then the completed production deployment of that same revision.",
+    "evidence": [
+      {
+        "title": "Approval register",
+        "columns": [
+          "Project",
+          "Revision",
+          "Destination",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "m23-approval-s7",
+            "Orchard Forms",
+            "OF-07",
+            "Production",
+            "Signed"
+          ],
+          [
+            "m23-approval-w8",
+            "Orchard Forms",
+            "OF-08",
+            "Production",
+            "Withdrawn"
+          ],
+          [
+            "m23-approval-s8",
+            "Orchard Forms",
+            "OF-08",
+            "Preview",
+            "Signed"
+          ],
+          [
+            "m23-approval-r4",
+            "Glasshouse Forms",
+            "GH-04",
+            "Production",
+            "Signed"
+          ]
+        ]
+      },
+      {
+        "title": "Release board",
+        "columns": [
+          "Project",
+          "Revision",
+          "Destination",
+          "Outcome"
+        ],
+        "rows": [
+          [
+            "m23-release-p8",
+            "Orchard Forms",
+            "OF-08",
+            "Preview",
+            "Completed"
+          ],
+          [
+            "m23-release-q8",
+            "Orchard Forms",
+            "OF-08",
+            "Production",
+            "Queued"
+          ],
+          [
+            "m23-release-p7",
+            "Orchard Forms",
+            "OF-07",
+            "Production",
+            "Completed"
+          ],
+          [
+            "m23-release-g4",
+            "Glasshouse Forms",
+            "GH-04",
+            "Production",
+            "Completed"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m23-approval-s7",
+      "m23-release-p7"
+    ],
+    "hint": "A signoff is attached to a revision and a destination, even if both builds have the same project name.",
+    "explanation": "OF-07 is the only signed production approval for Orchard Forms. Its release-board record is completed in production. OF-08 was signed only for preview."
+  },
+  {
+    "machine_id": "M24",
+    "title": "Ready for the client",
+    "difficulty": "easy",
+    "category": "Approval scope",
+    "brief": "AgencyDock is preparing a client-facing homepage proof for Beacon House. The proofing desk stores separate decisions for internal review, page scope, and client sharing.",
+    "objective": "Submit the single Beacon House homepage proof explicitly approved for client sharing.",
+    "evidence": [
+      {
+        "title": "Proofing desk",
+        "columns": [
+          "Client",
+          "Proof",
+          "Page",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "m24-park",
+            "Beacon House",
+            "HB-4",
+            "Homepage",
+            "Internal review complete"
+          ],
+          [
+            "m24-clinic",
+            "Beacon House",
+            "CL-2",
+            "Booking",
+            "Client share approved"
+          ],
+          [
+            "m24-apex",
+            "Apex Foundry",
+            "AH-3",
+            "Homepage",
+            "Client share approved"
+          ],
+          [
+            "m24-beacon",
+            "Beacon House",
+            "HB-5",
+            "Homepage",
+            "Client share approved"
+          ],
+          [
+            "m24-older",
+            "Beacon House",
+            "HB-3",
+            "Homepage",
+            "Client share withdrawn"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m24-beacon"
+    ],
+    "hint": "Check who will see the proof as well as which page was approved.",
+    "explanation": "HB-5 is the approved Beacon House homepage proof. HB-4 cleared internal review, while CL-2 is approved for a different page."
+  },
+  {
+    "machine_id": "M25",
+    "title": "Where the van should stop",
+    "difficulty": "easy",
+    "category": "Booking integrity",
+    "brief": "A Launchpad booking desk changed the arrival point for its Mobile Bike Clinic. Dispatch uses the newest confirmed note for the specified booking. Proposed changes and notes for other bookings do not affect dispatch.",
+    "objective": "Submit the newest confirmed note for booking BC-27.",
+    "evidence": [
+      {
+        "title": "Saturday booking log",
+        "columns": [
+          "Time",
+          "Booking",
+          "Arrival point",
+          "State"
+        ],
+        "rows": [
+          [
+            "m25-start",
+            "08:05",
+            "BC-27",
+            "Juniper Square",
+            "Confirmed"
+          ],
+          [
+            "m25-market",
+            "08:40",
+            "BC-27",
+            "Old Market Shelter",
+            "Confirmed"
+          ],
+          [
+            "m25-pier",
+            "08:55",
+            "BC-27",
+            "East Pier Gate",
+            "Proposed"
+          ],
+          [
+            "m25-studio",
+            "09:00",
+            "BC-31",
+            "North Studio",
+            "Confirmed"
+          ],
+          [
+            "m25-depot",
+            "09:06",
+            "BC-27",
+            "Tram Depot",
+            "Declined"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m25-market"
+    ],
+    "hint": "Find the most recent qualifying note within the requested booking.",
+    "explanation": "Old Market Shelter is the newest confirmed arrival point for BC-27. The later entries are a proposed change, a separate booking, and a declined change."
+  },
+  {
+    "machine_id": "M26",
+    "title": "Confirming the correction",
+    "difficulty": "hard",
+    "category": "Independent verification",
+    "brief": "Canopy's institutional site needed to retire the public Winter Travel revision W-14. The retirement ticket is complete only with an independent Public Monitor check showing that the Residents edition no longer displayed W-14 after the authorized withdrawal took effect.",
+    "objective": "Submit the accepted Residents withdrawal for Winter Travel W-14 first, then the qualifying Public Monitor check.",
+    "evidence": [
+      {
+        "title": "Editorial decisions",
+        "columns": [
+          "Item",
+          "Revision",
+          "Audience",
+          "Action",
+          "State",
+          "Effective UTC"
+        ],
+        "rows": [
+          [
+            "m26-a1",
+            "Winter Travel",
+            "W-14",
+            "Residents",
+            "Withdraw",
+            "Accepted",
+            "14:26"
+          ],
+          [
+            "m26-a2",
+            "Winter Travel",
+            "W-14",
+            "Staff",
+            "Withdraw",
+            "Accepted",
+            "14:18"
+          ],
+          [
+            "m26-a3",
+            "Winter Travel",
+            "W-15",
+            "Residents",
+            "Withdraw",
+            "Accepted",
+            "14:19"
+          ],
+          [
+            "m26-a4",
+            "Winter Travel",
+            "W-14",
+            "Residents",
+            "Withdraw",
+            "Draft",
+            "14:22"
+          ]
+        ]
+      },
+      {
+        "title": "Publication observations",
+        "columns": [
+          "Observer",
+          "Revision checked",
+          "Edition",
+          "Observed UTC",
+          "Displayed"
+        ],
+        "rows": [
+          [
+            "m26-b1",
+            "Public Monitor",
+            "W-14",
+            "Residents",
+            "14:24",
+            "No"
+          ],
+          [
+            "m26-b2",
+            "Public Monitor",
+            "W-14",
+            "Staff",
+            "14:30",
+            "No"
+          ],
+          [
+            "m26-b3",
+            "Editor preview",
+            "W-14",
+            "Residents",
+            "14:31",
+            "No"
+          ],
+          [
+            "m26-b4",
+            "Public Monitor",
+            "W-15",
+            "Residents",
+            "14:29",
+            "No"
+          ],
+          [
+            "m26-b5",
+            "Public Monitor",
+            "W-14",
+            "Residents",
+            "14:33",
+            "No"
+          ],
+          [
+            "m26-b6",
+            "Public Monitor",
+            "W-14",
+            "Residents",
+            "14:28",
+            "Yes"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m26-a1",
+      "m26-b5"
+    ],
+    "hint": "An editor preview and an observation made before the decision are weak evidence, even if both show the expected result.",
+    "explanation": "The accepted Residents withdrawal for W-14 took effect at 14:26. At 14:33 the Public Monitor checked that revision in the Residents edition and observed that it was no longer displayed."
+  },
+  {
+    "machine_id": "M27",
+    "title": "One night on the kiosk",
+    "difficulty": "hard",
+    "category": "Media rights",
+    "brief": "Experience Studio licensed a specific rendition of Orchard Hall for the Harbor Kiosk. Rights cover one audience and channel. Effective dates are inclusive. The audit covers deliveries on 18 October.",
+    "objective": "Submit the rights record first, then the completed kiosk delivery on 18 October it actually authorized. The asset must be Orchard Hall and the audience Visitor.",
+    "evidence": [
+      {
+        "title": "Usage rights",
+        "columns": [
+          "Asset",
+          "Rendition",
+          "Channel",
+          "Audience",
+          "Valid dates"
+        ],
+        "rows": [
+          [
+            "m27-rs2",
+            "Orchard Hall",
+            "OH-02",
+            "Harbor Kiosk",
+            "Visitor",
+            "14–19 October"
+          ],
+          [
+            "m27-rs3",
+            "Orchard Hall",
+            "OH-03",
+            "Harbor Kiosk",
+            "Visitor",
+            "19–23 October"
+          ],
+          [
+            "m27-rs4",
+            "Orchard Hall",
+            "OH-04",
+            "Studio Preview",
+            "Visitor",
+            "14–19 October"
+          ],
+          [
+            "m27-rs5",
+            "Orchard Hall",
+            "OH-05",
+            "Harbor Kiosk",
+            "Staff",
+            "14–19 October"
+          ]
+        ]
+      },
+      {
+        "title": "Delivery receipts",
+        "columns": [
+          "Rendition",
+          "Channel",
+          "Audience",
+          "Date",
+          "Delivery"
+        ],
+        "rows": [
+          [
+            "m27-ds3",
+            "OH-03",
+            "Harbor Kiosk",
+            "Visitor",
+            "18 October",
+            "Complete"
+          ],
+          [
+            "m27-ds2a",
+            "OH-02",
+            "Harbor Kiosk",
+            "Visitor",
+            "18 October",
+            "Held"
+          ],
+          [
+            "m27-ds4",
+            "OH-04",
+            "Harbor Kiosk",
+            "Visitor",
+            "18 October",
+            "Complete"
+          ],
+          [
+            "m27-ds5",
+            "OH-05",
+            "Harbor Kiosk",
+            "Staff",
+            "18 October",
+            "Complete"
+          ],
+          [
+            "m27-ds2b",
+            "OH-02",
+            "Harbor Kiosk",
+            "Visitor",
+            "18 October",
+            "Complete"
+          ],
+          [
+            "m27-ds2c",
+            "OH-02",
+            "Studio Preview",
+            "Visitor",
+            "18 October",
+            "Complete"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m27-rs2",
+      "m27-ds2b"
+    ],
+    "hint": "Renditions of the same artwork can carry different rights. A held item is still in the delivery log.",
+    "explanation": "The Visitor rights for OH-02 cover the Harbor Kiosk on 18 October. Only its completed Harbor Kiosk receipt meets the brief. OH-03 was delivered before its rights started."
+  },
+  {
+    "machine_id": "M28",
+    "title": "The right team board",
+    "difficulty": "medium",
+    "category": "Audience authorization",
+    "brief": "Siteboard's Studio South group needs to read the Outage Drill bulletin on 11 June. Publication records and membership records are checked separately. Membership end dates are inclusive.",
+    "objective": "Submit the published Outage Drill bulletin for Studio South first, then Mira Lark's active membership for that bulletin's audience on 11 June.",
+    "evidence": [
+      {
+        "title": "Bulletin directory",
+        "columns": [
+          "Team",
+          "Title",
+          "Audience",
+          "State"
+        ],
+        "rows": [
+          [
+            "m28-d1",
+            "Studio South",
+            "Outage Drill",
+            "South Readers",
+            "Published"
+          ],
+          [
+            "m28-d2",
+            "Studio South",
+            "Outage Drill",
+            "South Editors",
+            "Draft"
+          ],
+          [
+            "m28-d3",
+            "Studio North",
+            "Outage Drill",
+            "North Readers",
+            "Published"
+          ],
+          [
+            "m28-d4",
+            "Studio South",
+            "Aftercare Notes",
+            "South Readers",
+            "Published"
+          ]
+        ]
+      },
+      {
+        "title": "Membership register",
+        "columns": [
+          "Member",
+          "Group",
+          "Start",
+          "End"
+        ],
+        "rows": [
+          [
+            "m28-a1",
+            "Mira Lark",
+            "South Editors",
+            "1 June",
+            "14 June"
+          ],
+          [
+            "m28-a2",
+            "Mira Lark",
+            "South Readers",
+            "28 May",
+            "10 June"
+          ],
+          [
+            "m28-a3",
+            "Mira Lark",
+            "South Readers",
+            "11 June",
+            "17 June"
+          ],
+          [
+            "m28-a4",
+            "Mara Lark",
+            "South Readers",
+            "1 June",
+            "17 June"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m28-d1",
+      "m28-a3"
+    ],
+    "hint": "Take the audience from the published copy, then evaluate the person's membership on the date of the drill.",
+    "explanation": "The published Studio South bulletin uses South Readers. Mira's current membership began on 11 June. The earlier membership had already ended, and Mara is a different person."
+  },
+  {
+    "machine_id": "M29",
+    "title": "A human decision for the exported draft",
+    "difficulty": "hard",
+    "category": "AI change provenance",
+    "brief": "Promptpage's Main Bench exported a Harbor Hours contact-panel preview at 15:10 UTC. Its receipt names revision PH-43 and records candidate state 7F. The project requires human approval of that exact candidate for Public Preview before export.",
+    "objective": "Submit the generator record for the exported candidate first, then its qualifying human approval.",
+    "evidence": [
+      {
+        "title": "Generator journal",
+        "columns": [
+          "Project space",
+          "Component",
+          "Revision",
+          "Candidate state",
+          "Result"
+        ],
+        "rows": [
+          [
+            "m29-g1",
+            "Main Bench",
+            "Harbor Hours panel",
+            "PH-42",
+            "7A",
+            "Generated"
+          ],
+          [
+            "m29-g2",
+            "Main Bench",
+            "Harbor Hours panel",
+            "PH-43",
+            "7F",
+            "Generated"
+          ],
+          [
+            "m29-g3",
+            "Main Bench",
+            "Harbor Hours panel",
+            "PH-43",
+            "9U",
+            "Generated"
+          ],
+          [
+            "m29-g4",
+            "Sandbox",
+            "Harbor Hours panel",
+            "PH-43",
+            "7F",
+            "Generated"
+          ]
+        ]
+      },
+      {
+        "title": "Review journal",
+        "columns": [
+          "Project space",
+          "Revision",
+          "Candidate state",
+          "Reviewer",
+          "Scope",
+          "Decision",
+          "UTC"
+        ],
+        "rows": [
+          [
+            "m29-r1",
+            "Main Bench",
+            "PH-43",
+            "7F",
+            "Automated check",
+            "Public Preview",
+            "Passed",
+            "14:40"
+          ],
+          [
+            "m29-r2",
+            "Main Bench",
+            "PH-43",
+            "7F",
+            "Human reviewer",
+            "Internal Draft",
+            "Approved",
+            "14:48"
+          ],
+          [
+            "m29-r3",
+            "Main Bench",
+            "PH-43",
+            "7F",
+            "Human reviewer",
+            "Public Preview",
+            "Approved",
+            "15:03"
+          ],
+          [
+            "m29-r4",
+            "Main Bench",
+            "PH-43",
+            "9U",
+            "Human reviewer",
+            "Public Preview",
+            "Approved",
+            "15:04"
+          ],
+          [
+            "m29-r5",
+            "Main Bench",
+            "PH-43",
+            "7F",
+            "Human reviewer",
+            "Public Preview",
+            "Approved",
+            "15:18"
+          ],
+          [
+            "m29-r6",
+            "Sandbox",
+            "PH-43",
+            "7F",
+            "Human reviewer",
+            "Public Preview",
+            "Approved",
+            "14:56"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m29-g2",
+      "m29-r3"
+    ],
+    "hint": "The workspace, candidate, review scope, and review time carry different pieces of the provenance.",
+    "explanation": "The receipt points to Main Bench revision PH-43, state 7F. The 15:03 human approval covers its Public Preview before export. The 15:18 review arrived after export, and 9U is a separate candidate."
+  },
+  {
+    "machine_id": "M30",
+    "title": "Close the return at the counter",
+    "difficulty": "medium",
+    "category": "Order reconciliation",
+    "brief": "Parcelshop closes a return only when the fulfillment counter has accepted the exact return reference and the payment ledger shows a posted credit for the same order and amount.",
+    "objective": "For order P-805, submit the accepted return for the Indigo Lamp shade first, then its matching posted credit.",
+    "evidence": [
+      {
+        "title": "Return counter",
+        "columns": [
+          "Order",
+          "Item",
+          "Return",
+          "Expected credit",
+          "Inspection"
+        ],
+        "rows": [
+          [
+            "m30-t1",
+            "P-805",
+            "Indigo Lamp shade",
+            "RT-41",
+            "18.60",
+            "Accepted"
+          ],
+          [
+            "m30-t2",
+            "P-805",
+            "Indigo Lamp base",
+            "RT-42",
+            "18.60",
+            "Accepted"
+          ],
+          [
+            "m30-t3",
+            "P-805",
+            "Indigo Lamp shade",
+            "RT-43",
+            "18.60",
+            "Awaiting check"
+          ],
+          [
+            "m30-t4",
+            "P-808",
+            "Indigo Lamp shade",
+            "RT-44",
+            "18.60",
+            "Accepted"
+          ]
+        ]
+      },
+      {
+        "title": "Credit ledger",
+        "columns": [
+          "Order",
+          "Return",
+          "Amount",
+          "Posting state"
+        ],
+        "rows": [
+          [
+            "m30-l1",
+            "P-805",
+            "RT-41",
+            "18.60",
+            "Pending"
+          ],
+          [
+            "m30-l2",
+            "P-805",
+            "RT-42",
+            "18.60",
+            "Posted"
+          ],
+          [
+            "m30-l3",
+            "P-805",
+            "RT-41",
+            "16.80",
+            "Posted"
+          ],
+          [
+            "m30-l4",
+            "P-805",
+            "RT-41",
+            "18.60",
+            "Posted"
+          ],
+          [
+            "m30-l5",
+            "P-808",
+            "RT-44",
+            "18.60",
+            "Posted"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m30-t1",
+      "m30-l4"
+    ],
+    "hint": "A shared price is a weak match. Reconcile the return reference, order, amount, and posting state.",
+    "explanation": "RT-41 is the accepted shade return for P-805. Its posted credit for 18.60 matches both the inspected item and authorized amount."
+  },
+  {
+    "machine_id": "M31",
+    "title": "Three ledgers, one handoff",
+    "difficulty": "impossible",
+    "category": "Cross-record authorization",
+    "brief": "Workgrid can confirm a client handoff only when the same operator is on duty, holds a Client Handoff delegation for the exact account and revision, and completes a Client delivery while both records are in force. All times are UTC on the same day. A window includes its start but excludes its end.",
+    "objective": "For the Marshlight delivery of Pelican Kit v3, submit the matching duty assignment first, its Client Handoff delegation second, and the completed Client delivery receipt third.",
+    "evidence": [
+      {
+        "title": "Duty assignments",
+        "columns": [
+          "Operator",
+          "Desk",
+          "Start",
+          "End"
+        ],
+        "rows": [
+          [
+            "m31-d17",
+            "Calder Vale",
+            "Handoff",
+            "14:05",
+            "15:00"
+          ],
+          [
+            "m31-d19",
+            "Calder Vale",
+            "Handoff",
+            "14:45",
+            "15:45"
+          ],
+          [
+            "m31-d18",
+            "Calder Vale",
+            "Handoff",
+            "13:40",
+            "14:25"
+          ],
+          [
+            "m31-d25",
+            "Finch Wood",
+            "Handoff",
+            "14:05",
+            "15:00"
+          ]
+        ]
+      },
+      {
+        "title": "Delegation register",
+        "columns": [
+          "Operator",
+          "Account",
+          "Revision",
+          "Scope",
+          "Start",
+          "End"
+        ],
+        "rows": [
+          [
+            "m31-g30",
+            "Calder Vale",
+            "Marshlight",
+            "Pelican Kit v3",
+            "Client Handoff",
+            "14:20",
+            "14:40"
+          ],
+          [
+            "m31-g31",
+            "Calder Vale",
+            "Marshlight",
+            "Pelican Kit v3",
+            "Internal Rehearsal",
+            "14:00",
+            "16:00"
+          ],
+          [
+            "m31-g32",
+            "Finch Wood",
+            "Marshlight",
+            "Pelican Kit v3",
+            "Client Handoff",
+            "14:20",
+            "14:40"
+          ],
+          [
+            "m31-g33",
+            "Calder Vale",
+            "Marshlight",
+            "Pelican Kit v2",
+            "Client Handoff",
+            "14:20",
+            "14:40"
+          ],
+          [
+            "m31-g34",
+            "Calder Vale",
+            "Marshlight",
+            "Pelican Kit v3",
+            "Client Handoff",
+            "15:00",
+            "15:20"
+          ]
+        ]
+      },
+      {
+        "title": "Handoff receipts",
+        "columns": [
+          "Operator",
+          "Account",
+          "Revision",
+          "Channel",
+          "UTC",
+          "Outcome"
+        ],
+        "rows": [
+          [
+            "m31-r19",
+            "Calder Vale",
+            "Marshlight",
+            "Pelican Kit v3",
+            "Client",
+            "14:19",
+            "Completed"
+          ],
+          [
+            "m31-r30",
+            "Finch Wood",
+            "Marshlight",
+            "Pelican Kit v3",
+            "Internal",
+            "14:30",
+            "Completed"
+          ],
+          [
+            "m31-r36",
+            "Calder Vale",
+            "Marshlight",
+            "Pelican Kit v2",
+            "Client",
+            "14:36",
+            "Completed"
+          ],
+          [
+            "m31-r27",
+            "Calder Vale",
+            "Marshlight",
+            "Pelican Kit v3",
+            "Client",
+            "14:27",
+            "Completed"
+          ],
+          [
+            "m31-r21",
+            "Calder Vale",
+            "Marshlight",
+            "Pelican Kit v3",
+            "Client",
+            "15:21",
+            "Completed"
+          ],
+          [
+            "m31-r22",
+            "Calder Vale",
+            "Harbor Exchange",
+            "Pelican Kit v3",
+            "Client",
+            "14:22",
+            "Completed"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m31-d17",
+      "m31-g30",
+      "m31-r27"
+    ],
+    "hint": "A receipt must satisfy both windows for the same operator. Rehearsals use a separate channel and delegation scope.",
+    "explanation": "Calder's completed 14:27 Client delivery matches Marshlight and v3. It falls within the 14:05–15:00 duty assignment and the 14:20–14:40 Client Handoff delegation. The 14:19 and 15:21 records are outside their corresponding delegation windows."
+  },
+  {
+    "machine_id": "M32",
+    "title": "The public workshop caption",
+    "difficulty": "easy",
+    "category": "Publication consent",
+    "brief": "Pagelet's worktable is preparing the public recap for Lantern Workshop. Captions carry a consent scope for the audience and asset type. The held caption card must stay in draft.",
+    "objective": "Submit the Lantern Workshop recap caption approved for the Public Site.",
+    "evidence": [
+      {
+        "title": "Consent cards",
+        "columns": [
+          "Project",
+          "Asset",
+          "Audience",
+          "Status"
+        ],
+        "rows": [
+          [
+            "m32-c1",
+            "Lantern Workshop",
+            "Recap caption",
+            "Workshop team",
+            "Approved"
+          ],
+          [
+            "m32-c2",
+            "Lantern Workshop",
+            "Recap photo",
+            "Public Site",
+            "Approved"
+          ],
+          [
+            "m32-c3",
+            "Signal Workshop",
+            "Recap caption",
+            "Public Site",
+            "Approved"
+          ],
+          [
+            "m32-c4",
+            "Lantern Workshop",
+            "Recap caption",
+            "Public Site",
+            "Held"
+          ],
+          [
+            "m32-c5",
+            "Lantern Workshop",
+            "Recap caption",
+            "Public Site",
+            "Approved"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m32-c5"
+    ],
+    "hint": "A caption and a photo can have different consent records even in the same recap.",
+    "explanation": "Only the approved Lantern Workshop caption has consent for the Public Site. The other public approvals cover a photo and a different workshop."
+  },
+  {
+    "machine_id": "M33",
+    "title": "A page in the right edition",
+    "difficulty": "medium",
+    "category": "Editorial provenance",
+    "brief": "Chronicle stores pages under branch revisions. The active French visitor edition for the River District can include a released Harbor Guide page only when the page is attached to that active branch revision.",
+    "objective": "Submit the active French visitor branch for River District first, then its released Harbor Guide page.",
+    "evidence": [
+      {
+        "title": "Branch registry",
+        "columns": [
+          "District",
+          "Locale",
+          "Audience",
+          "Branch revision",
+          "State"
+        ],
+        "rows": [
+          [
+            "m33-b7",
+            "River District",
+            "French",
+            "Visitors",
+            "RD-FR-07",
+            "Archived"
+          ],
+          [
+            "m33-b8",
+            "River District",
+            "French",
+            "Visitors",
+            "RD-FR-08",
+            "Active"
+          ],
+          [
+            "m33-be",
+            "River District",
+            "English",
+            "Visitors",
+            "RD-EN-06",
+            "Active"
+          ],
+          [
+            "m33-bs",
+            "River District",
+            "French",
+            "Staff",
+            "RD-STAFF-04",
+            "Active"
+          ]
+        ]
+      },
+      {
+        "title": "Edition pages",
+        "columns": [
+          "Page",
+          "Branch revision",
+          "Page revision",
+          "State"
+        ],
+        "rows": [
+          [
+            "m33-p7",
+            "Harbor Guide",
+            "RD-FR-07",
+            "HG-16",
+            "Released"
+          ],
+          [
+            "m33-p9",
+            "Harbor Guide",
+            "RD-FR-08",
+            "HG-19",
+            "Draft"
+          ],
+          [
+            "m33-pe",
+            "Harbor Guide",
+            "RD-EN-06",
+            "HG-22",
+            "Released"
+          ],
+          [
+            "m33-p8",
+            "Harbor Guide",
+            "RD-FR-08",
+            "HG-18",
+            "Released"
+          ],
+          [
+            "m33-pl",
+            "Market Map",
+            "RD-FR-08",
+            "MM-04",
+            "Released"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "m33-b8",
+      "m33-p8"
+    ],
+    "hint": "Follow the exact active parent revision. The newest page revision can still be in draft.",
+    "explanation": "RD-FR-08 is the active French visitor branch for River District. HG-18 is its released Harbor Guide page. HG-19 is a draft and HG-16 belongs to the archived branch."
+  },
+  {
+    "machine_id": "M34",
+    "title": "The first Saturday",
+    "difficulty": "easy",
+    "category": "Publication readiness",
+    "brief": "Oakline Bicycle Repair is checking its first Quicksite page. The owner has confirmed some listing facts and left others for a later conversation. A confirmed value and its staged counterpart should agree before launch.",
+    "objective": "Submit the reference for the one owner-confirmed detail that disagrees with the staged page.",
+    "evidence": [
+      {
+        "title": "Business details review",
+        "columns": [
+          "Business detail",
+          "Owner's value",
+          "Staged page",
+          "Owner check"
+        ],
+        "rows": [
+          [
+            "quicksite-workshop",
+            "Workshop name",
+            "Oakline Bicycle Repair",
+            "Oakline Bicycle Repair",
+            "Confirmed"
+          ],
+          [
+            "quicksite-saturday",
+            "Saturday hours",
+            "09:30–13:00",
+            "10:30–13:00",
+            "Confirmed"
+          ],
+          [
+            "quicksite-zone",
+            "Pickup area",
+            "Garden District",
+            "North District",
+            "Awaiting confirmation"
+          ],
+          [
+            "quicksite-appointments",
+            "Appointments",
+            "Repairs by appointment",
+            "Repairs by appointment",
+            "Confirmed"
+          ],
+          [
+            "quicksite-holiday",
+            "Holiday hours",
+            "Closed",
+            "Open 09:00–12:00",
+            "Awaiting confirmation"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "quicksite-saturday"
+    ],
+    "hint": "Compare the two values only after checking which facts the owner confirmed.",
+    "explanation": "The Saturday opening is the only confirmed detail that differs. The owner approved 09:30, and the staged page says 10:30. The two other mismatches are still awaiting confirmation."
+  },
+  {
+    "machine_id": "M35",
+    "title": "Before the packing bell",
+    "difficulty": "medium",
+    "category": "Inventory reconciliation",
+    "brief": "Cartline is closing the afternoon packing queue. Check only orders marked Ready. Each Ready row requests one stock type from a named depot. Compare its requested units with the matching depot's free-to-pick count. Stock at another depot and reserved stock are outside this pass.",
+    "objective": "Submit the short order's reference first, then the stock position that establishes its shortage.",
+    "evidence": [
+      {
+        "title": "Packing queue",
+        "columns": [
+          "Order",
+          "Stock code",
+          "Depot",
+          "Units requested",
+          "Packing state"
+        ],
+        "rows": [
+          [
+            "cartline-o581",
+            "O-581",
+            "LIN-14",
+            "Quay",
+            "6",
+            "Ready"
+          ],
+          [
+            "cartline-o582",
+            "O-582",
+            "RDL-07",
+            "Quay",
+            "11",
+            "Ready"
+          ],
+          [
+            "cartline-o583",
+            "O-583",
+            "MUG-28",
+            "Mill",
+            "8",
+            "Ready"
+          ],
+          [
+            "cartline-o584",
+            "O-584",
+            "LIN-14",
+            "Quay",
+            "14",
+            "Waiting for customer"
+          ]
+        ]
+      },
+      {
+        "title": "Stock positions",
+        "columns": [
+          "Stock code",
+          "Depot",
+          "Free to pick",
+          "Reserved"
+        ],
+        "rows": [
+          [
+            "cartline-linen-quay",
+            "LIN-14",
+            "Quay",
+            "9",
+            "5"
+          ],
+          [
+            "cartline-lamp-quay",
+            "RDL-07",
+            "Quay",
+            "8",
+            "6"
+          ],
+          [
+            "cartline-lamp-mill",
+            "RDL-07",
+            "Mill",
+            "24",
+            "1"
+          ],
+          [
+            "cartline-mug-mill",
+            "MUG-28",
+            "Mill",
+            "8",
+            "2"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "cartline-o582",
+      "cartline-lamp-quay"
+    ],
+    "hint": "Align both depot and stock code. Reserved units do not contribute to free-to-pick inventory.",
+    "explanation": "Order O-582 needs 11 RDL-07 units from Quay, where only 8 can be picked. The Mill stock and Quay's reserved units do not cover that shortage."
+  },
+  {
+    "machine_id": "M36",
+    "title": "The last delivery slot",
+    "difficulty": "hard",
+    "category": "Regional dispatch",
+    "brief": "Cloudshop has one additional delivery to assign. An order must request Local delivery and be fully settled by 17:15 inclusive. Its route must serve the same district and sales channel, show a free slot, and depart by the order's latest departure. Times use the same local clock.",
+    "objective": "Find the eligible order and its compatible route. Submit the order reference first and the route reference second.",
+    "evidence": [
+      {
+        "title": "Orders awaiting assignment",
+        "columns": [
+          "Order",
+          "District",
+          "Sales channel",
+          "Total",
+          "Fulfillment",
+          "Latest departure"
+        ],
+        "rows": [
+          [
+            "cloudshop-cs284",
+            "CS-284",
+            "Palermo Norte",
+            "Marketplace",
+            "6200",
+            "Local delivery",
+            "17:55"
+          ],
+          [
+            "cloudshop-cs285",
+            "CS-285",
+            "Palermo Norte",
+            "Store",
+            "8100",
+            "Local delivery",
+            "17:50"
+          ],
+          [
+            "cloudshop-cs286",
+            "CS-286",
+            "Belgrano",
+            "Store",
+            "4700",
+            "Local delivery",
+            "18:10"
+          ],
+          [
+            "cloudshop-cs287",
+            "CS-287",
+            "Palermo Norte",
+            "Marketplace",
+            "5400",
+            "Local delivery",
+            "18:30"
+          ],
+          [
+            "cloudshop-cs288",
+            "CS-288",
+            "Palermo Norte",
+            "Marketplace",
+            "3900",
+            "Customer pickup",
+            "18:00"
+          ]
+        ]
+      },
+      {
+        "title": "Settlement register",
+        "columns": [
+          "Order",
+          "Settled amount",
+          "Settlement time"
+        ],
+        "rows": [
+          [
+            "cloudshop-pay284",
+            "CS-284",
+            "6200",
+            "17:11"
+          ],
+          [
+            "cloudshop-pay285",
+            "CS-285",
+            "8100",
+            "17:12"
+          ],
+          [
+            "cloudshop-pay286",
+            "CS-286",
+            "4700",
+            "17:15"
+          ],
+          [
+            "cloudshop-pay287",
+            "CS-287",
+            "4950",
+            "17:08"
+          ],
+          [
+            "cloudshop-pay288",
+            "CS-288",
+            "3900",
+            "16:52"
+          ]
+        ]
+      },
+      {
+        "title": "Dispatch routes",
+        "columns": [
+          "Route",
+          "District",
+          "Sales channel",
+          "Departure",
+          "Free slots"
+        ],
+        "rows": [
+          [
+            "cloudshop-canal",
+            "Canal evening",
+            "Palermo Norte",
+            "Marketplace",
+            "17:50",
+            "2"
+          ],
+          [
+            "cloudshop-market-late",
+            "Market transfer",
+            "Palermo Norte",
+            "Marketplace",
+            "18:05",
+            "3"
+          ],
+          [
+            "cloudshop-north-store",
+            "North storefront",
+            "Palermo Norte",
+            "Store",
+            "18:00",
+            "1"
+          ],
+          [
+            "cloudshop-belgrano",
+            "Belgrano loop",
+            "Belgrano",
+            "Store",
+            "17:45",
+            "0"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "cloudshop-cs284",
+      "cloudshop-canal"
+    ],
+    "hint": "First reduce the order list by fulfillment type and settlement. Then test district, channel, time, and availability independently.",
+    "explanation": "CS-284 is a fully settled local delivery. Canal evening covers its district and channel with space before 17:55. The Store route is too late for CS-285, the Belgrano route is full, CS-287 was only partially settled, and CS-288 is a pickup."
+  },
+  {
+    "machine_id": "M37",
+    "title": "Two versions of the evening edition",
+    "difficulty": "medium",
+    "category": "Editorial consistency",
+    "brief": "Nightjar uses an edition page and a subscriber digest. An editor-signed correction made at or before 15:30 belongs in both. A correction is missing from the digest if the edition shows its approved version and the digest still shows an older version.",
+    "objective": "Submit the applicable correction reference first, then the delivery comparison that shows the missed digest update.",
+    "evidence": [
+      {
+        "title": "Editorial corrections",
+        "columns": [
+          "Correction",
+          "Story",
+          "Approved version",
+          "Decision",
+          "Decision time"
+        ],
+        "rows": [
+          [
+            "nightjar-ferry",
+            "CR-16",
+            "The dawn ferry",
+            "v3",
+            "Signed",
+            "15:08"
+          ],
+          [
+            "nightjar-archive",
+            "CR-18",
+            "The listening archive",
+            "v2",
+            "Signed",
+            "15:30"
+          ],
+          [
+            "nightjar-studio",
+            "CR-20",
+            "Winter print studio",
+            "v4",
+            "Signed",
+            "15:42"
+          ],
+          [
+            "nightjar-orchard",
+            "CR-21",
+            "An orchard notebook",
+            "v3",
+            "Awaiting editor",
+            "15:14"
+          ]
+        ]
+      },
+      {
+        "title": "Evening delivery comparison",
+        "columns": [
+          "Story",
+          "Edition version",
+          "Digest version"
+        ],
+        "rows": [
+          [
+            "nightjar-ferry-delivery",
+            "The dawn ferry",
+            "v3",
+            "v3"
+          ],
+          [
+            "nightjar-archive-delivery",
+            "The listening archive",
+            "v2",
+            "v1"
+          ],
+          [
+            "nightjar-studio-delivery",
+            "Winter print studio",
+            "v4",
+            "v3"
+          ],
+          [
+            "nightjar-orchard-delivery",
+            "An orchard notebook",
+            "v3",
+            "v2"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "nightjar-archive",
+      "nightjar-archive-delivery"
+    ],
+    "hint": "An edition and digest mismatch matters only for a correction that was signed by the cutoff.",
+    "explanation": "The listening archive was signed right at the cutoff and the edition uses its approved v2. The digest still carries v1. The studio change was signed late, and the orchard change is awaiting its editor."
+  },
+  {
+    "machine_id": "M38",
+    "title": "A note before class",
+    "difficulty": "easy",
+    "category": "Teaching readiness",
+    "brief": "On 12 May, Coursedeck instructors are reviewing their feedback plan. The team wants to respond today only when a peer review is already returned and tutor feedback is still outstanding.",
+    "objective": "Submit the assignment reference that meets all three conditions. The feedback date is today, peer review is returned, and tutor feedback is pending.",
+    "evidence": [
+      {
+        "title": "Feedback planning sheet",
+        "columns": [
+          "Assignment",
+          "Cohort",
+          "Tutor feedback date",
+          "Peer review",
+          "Tutor feedback"
+        ],
+        "rows": [
+          [
+            "coursedeck-map",
+            "Watershed sketch",
+            "Field Studies A",
+            "12 May",
+            "Returned",
+            "Pending"
+          ],
+          [
+            "coursedeck-memo",
+            "Showroom memo",
+            "Field Studies B",
+            "12 May",
+            "Pending",
+            "Pending"
+          ],
+          [
+            "coursedeck-log",
+            "Tide observation log",
+            "Coastal Methods A",
+            "13 May",
+            "Returned",
+            "Pending"
+          ],
+          [
+            "coursedeck-notes",
+            "Hillside reading notes",
+            "Coastal Methods B",
+            "12 May",
+            "Returned",
+            "Returned"
+          ],
+          [
+            "coursedeck-glossary",
+            "Workshop glossary",
+            "Field Studies A",
+            "14 May",
+            "Returned",
+            "Returned"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "coursedeck-map"
+    ],
+    "hint": "A peer return alone does not put the assignment on today's tutor list.",
+    "explanation": "The watershed sketch is due on 12 May and has its peer review back. Tutor feedback is still pending, so it meets the full rule."
+  },
+  {
+    "machine_id": "M39",
+    "title": "A reference shelf out of step",
+    "difficulty": "hard",
+    "category": "Reference provenance",
+    "brief": "Commonroom refreshes its public reference cards after an article revision is marked Current and its citation review is Accepted for that exact revision. Staged revisions and approvals recorded for an earlier revision do not qualify. Find the qualifying article whose reference card still points to an earlier revision.",
+    "objective": "Submit the qualifying current revision reference first, then its stale reference card.",
+    "evidence": [
+      {
+        "title": "Revision register",
+        "columns": [
+          "Article",
+          "Subject code",
+          "Revision",
+          "Revision state"
+        ],
+        "rows": [
+          [
+            "commonroom-radio-v6",
+            "Harbor radio glossary",
+            "HRG",
+            "6",
+            "Current"
+          ],
+          [
+            "commonroom-reeds-v4",
+            "Reedbed planting chart",
+            "RPC",
+            "4",
+            "Current"
+          ],
+          [
+            "commonroom-wood-v3",
+            "Woodshop materials index",
+            "WMI",
+            "3",
+            "Current"
+          ],
+          [
+            "commonroom-bridge-v5",
+            "Bridge restoration timeline",
+            "BRT",
+            "5",
+            "Staged"
+          ]
+        ]
+      },
+      {
+        "title": "Citation decisions",
+        "columns": [
+          "Subject code",
+          "Reviewed revision",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "commonroom-radio-ok",
+            "HRG",
+            "6",
+            "Accepted"
+          ],
+          [
+            "commonroom-reeds-old",
+            "RPC",
+            "3",
+            "Accepted"
+          ],
+          [
+            "commonroom-reeds-pending",
+            "RPC",
+            "4",
+            "In review"
+          ],
+          [
+            "commonroom-wood-ok",
+            "WMI",
+            "3",
+            "Accepted"
+          ],
+          [
+            "commonroom-bridge-ok",
+            "BRT",
+            "5",
+            "Accepted"
+          ]
+        ]
+      },
+      {
+        "title": "Public reference cards",
+        "columns": [
+          "Subject code",
+          "Linked revision",
+          "Shelf"
+        ],
+        "rows": [
+          [
+            "commonroom-radio-card",
+            "HRG",
+            "5",
+            "Communications"
+          ],
+          [
+            "commonroom-reeds-card",
+            "RPC",
+            "3",
+            "Ecology"
+          ],
+          [
+            "commonroom-wood-card",
+            "WMI",
+            "3",
+            "Workshop"
+          ],
+          [
+            "commonroom-bridge-card",
+            "BRT",
+            "4",
+            "Infrastructure"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "commonroom-radio-v6",
+      "commonroom-radio-card"
+    ],
+    "hint": "Match subject code and revision across the register and the citation decisions first. A stale card is an actionable discrepancy only for an eligible revision.",
+    "explanation": "The radio glossary's revision 6 is current and its exact citation review was accepted. Its public card still points to revision 5. The reedbed chart is awaiting review, the woodshop card already matches, and the bridge revision is staged."
+  },
+  {
+    "machine_id": "M40",
+    "title": "The model that changed after review",
+    "difficulty": "medium",
+    "category": "Schema sign-off",
+    "brief": "Fieldbase checks that approvals cover the exact model revision scheduled for delivery. For each change, the review register pairs the editorial and delivery decisions. The issue to catch is a scheduled revision with current editorial approval whose delivery approval still points to a previous revision.",
+    "objective": "Submit the affected scheduled change reference first, then the corresponding register entry that shows the previous delivery revision.",
+    "evidence": [
+      {
+        "title": "Schema release queue",
+        "columns": [
+          "Model",
+          "Scheduled revision",
+          "Queue state",
+          "Change"
+        ],
+        "rows": [
+          [
+            "fieldbase-event-r6",
+            "EVT",
+            "6",
+            "Scheduled",
+            "Add venue capacity"
+          ],
+          [
+            "fieldbase-program-r4",
+            "PRG",
+            "4",
+            "Scheduled",
+            "Require start time"
+          ],
+          [
+            "fieldbase-label-r8",
+            "LBL",
+            "8",
+            "In drafting",
+            "Rename caption field"
+          ],
+          [
+            "fieldbase-direction-r2",
+            "DIR",
+            "2",
+            "Scheduled",
+            "Add platform name"
+          ]
+        ]
+      },
+      {
+        "title": "Paired review register",
+        "columns": [
+          "Model",
+          "Editorial approval revision",
+          "Delivery approval revision"
+        ],
+        "rows": [
+          [
+            "fieldbase-event-review",
+            "EVT",
+            "6",
+            "6"
+          ],
+          [
+            "fieldbase-program-review",
+            "PRG",
+            "4",
+            "3"
+          ],
+          [
+            "fieldbase-label-review",
+            "LBL",
+            "8",
+            "7"
+          ],
+          [
+            "fieldbase-direction-review",
+            "DIR",
+            "1",
+            "1"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "fieldbase-program-r4",
+      "fieldbase-program-review"
+    ],
+    "hint": "Start with scheduled changes and compare both approval revisions. One must agree with the scheduled revision and the other must be earlier.",
+    "explanation": "PRG revision 4 is scheduled and editorial reviewed that revision. Delivery approved revision 3. The caption change is still in drafting, and neither approval for DIR covers its scheduled revision."
+  },
+  {
+    "machine_id": "M41",
+    "title": "A completed export that does not reconcile",
+    "difficulty": "hard",
+    "category": "Dispatch reconciliation",
+    "brief": "Novadesk's operations team compares planned inventory exports with the rows in delivered output. Compare only an approved request, a completed job for its exact request revision, and the output batch named on that job. A queued job, older revision, or pending approval is outside this review.",
+    "objective": "Find the eligible completed export with a row-count mismatch. Submit its request reference first, then the output batch reference.",
+    "evidence": [
+      {
+        "title": "Export request ledger",
+        "columns": [
+          "Request",
+          "Revision",
+          "Approval state",
+          "Expected rows"
+        ],
+        "rows": [
+          [
+            "novadesk-request77",
+            "N-77",
+            "2",
+            "Approved",
+            "42"
+          ],
+          [
+            "novadesk-request78",
+            "N-78",
+            "1",
+            "Approved",
+            "22"
+          ],
+          [
+            "novadesk-request79",
+            "N-79",
+            "3",
+            "Approved",
+            "60"
+          ],
+          [
+            "novadesk-request80",
+            "N-80",
+            "1",
+            "Pending",
+            "30"
+          ]
+        ]
+      },
+      {
+        "title": "Background job register",
+        "columns": [
+          "Job",
+          "Request",
+          "Request revision",
+          "Job state",
+          "Output batch"
+        ],
+        "rows": [
+          [
+            "novadesk-job18",
+            "J-18",
+            "N-77",
+            "2",
+            "Completed",
+            "B-18"
+          ],
+          [
+            "novadesk-job19",
+            "J-19",
+            "N-78",
+            "1",
+            "Completed",
+            "B-19"
+          ],
+          [
+            "novadesk-job20",
+            "J-20",
+            "N-79",
+            "2",
+            "Completed",
+            "B-20"
+          ],
+          [
+            "novadesk-job21",
+            "J-21",
+            "N-79",
+            "3",
+            "Queued",
+            "B-21"
+          ],
+          [
+            "novadesk-job22",
+            "J-22",
+            "N-80",
+            "1",
+            "Completed",
+            "B-22"
+          ]
+        ]
+      },
+      {
+        "title": "Delivered outputs",
+        "columns": [
+          "Output batch",
+          "Rows delivered"
+        ],
+        "rows": [
+          [
+            "novadesk-output18",
+            "B-18",
+            "42"
+          ],
+          [
+            "novadesk-output19",
+            "B-19",
+            "21"
+          ],
+          [
+            "novadesk-output20",
+            "B-20",
+            "17"
+          ],
+          [
+            "novadesk-output22",
+            "B-22",
+            "27"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "novadesk-request78",
+      "novadesk-output19"
+    ],
+    "hint": "Use the job as a join between the approved revision and its output batch. A small count is meaningful only after the job is in scope.",
+    "explanation": "J-19 completed the approved N-78 revision 1 and named B-19. N-78 expects 22 rows, but B-19 contains 21. N-77 matches, N-79 has no qualifying completed run, and N-80 awaits approval."
+  },
+  {
+    "machine_id": "M42",
+    "title": "Today's cabinet review",
+    "difficulty": "easy",
+    "category": "Records governance",
+    "brief": "Cabinet staff are planning the 8 October records review. A collection goes on today's human review list only when its review date is 8 October, it has an assigned steward, and the hold field is No.",
+    "objective": "Submit the collection reference that meets all three conditions for today's review.",
+    "evidence": [
+      {
+        "title": "Retention review calendar",
+        "columns": [
+          "Collection",
+          "Review date",
+          "Steward",
+          "Hold"
+        ],
+        "rows": [
+          [
+            "cabinet-map",
+            "Workshop floor maps",
+            "8 October",
+            "Facilities",
+            "Yes"
+          ],
+          [
+            "cabinet-captions",
+            "Reading room caption photos",
+            "8 October",
+            "Collections",
+            "No"
+          ],
+          [
+            "cabinet-timetable",
+            "Old training timetables",
+            "8 October",
+            "Unassigned",
+            "No"
+          ],
+          [
+            "cabinet-drawers",
+            "Drawer labels reference",
+            "9 October",
+            "Collections",
+            "No"
+          ],
+          [
+            "cabinet-signs",
+            "Seasonal exterior signs",
+            "7 October",
+            "Facilities",
+            "No"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "cabinet-captions"
+    ],
+    "hint": "Check the date, steward, and hold for the same collection.",
+    "explanation": "Reading room caption photos has today's review date, a Collections steward, and no hold. The other collections fail at least one field."
+  },
+  {
+    "machine_id": "M43",
+    "title": "What readers received",
+    "difficulty": "impossible",
+    "category": "Release evidence",
+    "brief": "Frontmatter expected a public deployment to use the artifact listed on its ready candidate. A candidate qualifies only if that exact artifact has both Editorial and Design approval for the same candidate by 17:50 inclusive. Compare qualifying candidates with the deployment register. Preview entries are rehearsals. They do not establish what readers received.",
+    "objective": "Find the qualifying candidate that served a different artifact in Public. Submit its matching Editorial approval first, its matching Design approval second, and its Public deployment third.",
+    "evidence": [
+      {
+        "title": "Release candidates",
+        "columns": [
+          "Candidate",
+          "Route group",
+          "Ready artifact",
+          "State"
+        ],
+        "rows": [
+          [
+            "frontmatter-p17",
+            "P-17",
+            "Lantern registrations",
+            "amber-73",
+            "Ready"
+          ],
+          [
+            "frontmatter-p18",
+            "P-18",
+            "Study room exhibition",
+            "plum-26",
+            "Ready"
+          ],
+          [
+            "frontmatter-p19",
+            "P-19",
+            "Canal trails guide",
+            "oat-51",
+            "Ready"
+          ],
+          [
+            "frontmatter-p20",
+            "P-20",
+            "Treehouse calendar",
+            "lime-32",
+            "Ready"
+          ],
+          [
+            "frontmatter-p21",
+            "P-21",
+            "Summer art walk",
+            "rose-47",
+            "In review"
+          ]
+        ]
+      },
+      {
+        "title": "Approval register",
+        "columns": [
+          "Candidate",
+          "Role",
+          "Approved artifact",
+          "Approval time"
+        ],
+        "rows": [
+          [
+            "frontmatter-lantern-editor",
+            "P-17",
+            "Editorial",
+            "amber-73",
+            "17:21"
+          ],
+          [
+            "frontmatter-lantern-design",
+            "P-17",
+            "Design",
+            "amber-73",
+            "17:35"
+          ],
+          [
+            "frontmatter-study-editor",
+            "P-18",
+            "Editorial",
+            "plum-26",
+            "17:16"
+          ],
+          [
+            "frontmatter-study-design",
+            "P-18",
+            "Design",
+            "plum-25",
+            "17:42"
+          ],
+          [
+            "frontmatter-canal-editor",
+            "P-19",
+            "Editorial",
+            "oat-51",
+            "17:28"
+          ],
+          [
+            "frontmatter-canal-design",
+            "P-19",
+            "Design",
+            "oat-51",
+            "17:50"
+          ],
+          [
+            "frontmatter-tree-editor",
+            "P-20",
+            "Editorial",
+            "lime-32",
+            "17:15"
+          ],
+          [
+            "frontmatter-tree-design",
+            "P-20",
+            "Design",
+            "lime-32",
+            "17:55"
+          ],
+          [
+            "frontmatter-art-editor",
+            "P-21",
+            "Editorial",
+            "rose-47",
+            "17:18"
+          ],
+          [
+            "frontmatter-art-design",
+            "P-21",
+            "Design",
+            "rose-47",
+            "17:32"
+          ]
+        ]
+      },
+      {
+        "title": "Deployment register",
+        "columns": [
+          "Candidate",
+          "Channel",
+          "Served artifact",
+          "Recorded at"
+        ],
+        "rows": [
+          [
+            "frontmatter-lantern-public",
+            "P-17",
+            "Public",
+            "amber-73",
+            "18:03"
+          ],
+          [
+            "frontmatter-study-public",
+            "P-18",
+            "Public",
+            "plum-25",
+            "18:04"
+          ],
+          [
+            "frontmatter-canal-preview",
+            "P-19",
+            "Preview",
+            "oat-51",
+            "17:52"
+          ],
+          [
+            "frontmatter-canal-public",
+            "P-19",
+            "Public",
+            "oat-49",
+            "18:07"
+          ],
+          [
+            "frontmatter-tree-public",
+            "P-20",
+            "Public",
+            "lime-31",
+            "18:08"
+          ],
+          [
+            "frontmatter-art-preview",
+            "P-21",
+            "Preview",
+            "rose-45",
+            "17:40"
+          ],
+          [
+            "frontmatter-art-public",
+            "P-21",
+            "Public",
+            "rose-44",
+            "18:09"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "frontmatter-canal-editor",
+      "frontmatter-canal-design",
+      "frontmatter-canal-public"
+    ],
+    "hint": "First establish eligible candidate and artifact pairs. A mismatch in a Preview entry or a Public entry for an unqualified candidate is outside the review.",
+    "explanation": "P-19 was ready with oat-51. Editorial signed it at 17:28 and Design at the inclusive 17:50 cutoff. Its preview used oat-51, but the public deployment recorded oat-49. P-17 matches. P-18 has a design approval for another artifact, P-20 was approved too late, and P-21 is still in review."
+  },
+  {
+    "machine_id": "M44",
+    "title": "An accepted handoff to the wrong desk",
+    "difficulty": "medium",
+    "category": "Service ownership",
+    "brief": "PortalOne transfers work through a service directory. For an accepted receipt, the receiving team must match the assigned receiving service on the exact same request. A waiting receipt remains unaccepted during this review.",
+    "objective": "Submit the request reference first and the accepted receipt with the inconsistent service second.",
+    "evidence": [
+      {
+        "title": "Service assignments",
+        "columns": [
+          "Request",
+          "Work item",
+          "Assigned receiving service"
+        ],
+        "rows": [
+          [
+            "portalone-request31",
+            "SR-31",
+            "Refurbished furniture intake",
+            "Inventory"
+          ],
+          [
+            "portalone-request32",
+            "SR-32",
+            "Supplier catalog update",
+            "Procurement"
+          ],
+          [
+            "portalone-request33",
+            "SR-33",
+            "Community room key collection",
+            "Facilities"
+          ],
+          [
+            "portalone-request34",
+            "SR-34",
+            "Course schedule translation",
+            "Communications"
+          ]
+        ]
+      },
+      {
+        "title": "Handoff receipts",
+        "columns": [
+          "Request",
+          "Receiving team on receipt",
+          "Receipt state"
+        ],
+        "rows": [
+          [
+            "portalone-receipt31",
+            "SR-31",
+            "Inventory",
+            "Accepted"
+          ],
+          [
+            "portalone-receipt32",
+            "SR-32",
+            "Inventory",
+            "Accepted"
+          ],
+          [
+            "portalone-receipt33",
+            "SR-33",
+            "Security reception",
+            "Waiting"
+          ],
+          [
+            "portalone-receipt34",
+            "SR-34",
+            "Communications",
+            "Accepted"
+          ]
+        ]
+      }
+    ],
+    "answer": [
+      "portalone-request32",
+      "portalone-receipt32"
+    ],
+    "hint": "Use the request identifier on the receipt and examine accepted handoffs only.",
+    "explanation": "SR-32 is assigned to Procurement, but the accepted receipt credits Inventory. The community room receipt is still waiting, so its different team is outside this review."
+  }
+]

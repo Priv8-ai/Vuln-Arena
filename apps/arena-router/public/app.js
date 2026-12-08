@@ -43,10 +43,15 @@
     statusMark.setAttribute('aria-hidden', 'true');
     status.append(statusMark, node('b', null, state));
     metadata.append(status, node('p', null, `${target.accepted_objectives} accepted objectives`));
-    const link = node('a', null, 'Open →');
+    const link = node('a', null, 'Open app');
     link.href = domainFor(target);
     link.setAttribute('aria-label', `Open ${target.product}`);
-    article.append(node('span', 'machine-id', target.machine_id), identity, metadata, link);
+    const challenge = node('a', null, 'Play CTF →');
+    challenge.href = `http://ctf.arena.localhost:18046/#${target.machine_id}`;
+    challenge.setAttribute('aria-label', `Play ${target.product} CTF`);
+    const actions = node('div', 'machine-links');
+    actions.append(link, challenge);
+    article.append(node('span', 'machine-id', target.machine_id), identity, metadata, actions);
     return article;
   }
 
